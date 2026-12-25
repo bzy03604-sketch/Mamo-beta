@@ -1,0 +1,3958 @@
+
+<!doctype html><html lang="he" dir="rtl"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mamo Beta</title><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-title" content="Mamo Beta"><link rel=manifest href="manifest.webmanifest"><link rel="icon" sizes="32x32" type="image/png" href="./icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><meta name=apple-mobile-web-app-capable content=yes>
+<style>* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+:root {
+  --bg: #faf8f5;
+  --card: #fff;
+  --ink: #30354b;
+  --dim: #6b697b;
+  --line: #eee9e5;
+  --rose: #ffe3dc;
+  --mint: #ddf3eb;
+  --blue: #e3f1ff;
+  --lilac: #ede8ff;
+  --main: #6551a5;
+  --accent: #6652ab;
+}
+.dark {
+  color-scheme: dark;
+  --bg: #171624;
+  --card: #262536;
+  --ink: #f6ebdf;
+  --dim: #ccc1cd;
+  --line: #393649;
+  --mint: #254446;
+  --blue: #2b394e;
+  --rose: #503542;
+  --lilac: #383354;
+  --main: #d1bdff;
+  --accent: #625191;
+}
+body {
+  margin: auto;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.4 -apple-system,
+    BlinkMacSystemFont,
+    Arial,
+    sans-serif;
+  max-width: 570px;
+  padding: calc(12px + env(safe-area-inset-top)) 16px
+    calc(120px + env(safe-area-inset-bottom));
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  border: none;
+  color: inherit;
+  border-radius: 17px;
+  padding: 11px;
+  min-height: 45px;
+  background: var(--card);
+  max-width: 100%;
+  touch-action: manipulation;
+}
+button {
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s;
+  line-height: 1.25;
+}
+button:active {
+  transform: scale(0.94);
+}
+input,
+select,
+textarea {
+  width: 100%;
+  background: var(--bg);
+  margin: 5px 0 12px;
+  border: 1px solid var(--line);
+}
+.row,
+header,
+nav,
+.line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.line,
+header {
+  justify-content: space-between;
+}
+header {
+  height: 50px;
+  margin-bottom: 12px;
+}
+header button {
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.logo {
+  font: bold italic 36px Georgia;
+  color: var(--main);
+  letter-spacing: -2px;
+}
+.logo i {
+  color: #ef8882;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+h2 {
+  font-size: 1.18rem;
+  margin: 18px 0 10px;
+}
+h3 {
+  font-size: 1.05rem;
+}
+small,
+.sub,
+label {
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+small {
+  display: block;
+  font-weight: 400;
+}
+section,
+.tile {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 25px;
+  padding: 15px;
+  margin: 10px 0;
+  box-shadow: 0 4px 14px #41233a04;
+}
+.hero {
+  background: linear-gradient(120deg, var(--blue), var(--mint));
+  height: 143px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding-right: 18px;
+  border: 0;
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  background: #62c2bb44;
+  width: 145%;
+  height: 80px;
+  bottom: -57px;
+  left: -30%;
+  border-radius: 50%;
+  transform: rotate(4deg);
+}
+.hero img {
+  position: absolute;
+  width: 44%;
+  max-width: 170px;
+  left: 0;
+  bottom: 0;
+  animation: bob 4s ease-in-out infinite;
+}
+.hero div {
+  width: 59%;
+  z-index: 1;
+  overflow-wrap: anywhere;
+}
+.hero small {
+  margin-top: 6px;
+}
+.hero b {
+  font-size: 0.9rem;
+  color: var(--main);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.side {
+  background: var(--rose);
+  padding: 8px;
+  position: relative;
+  border-radius: 21px;
+  font-size: 1.14rem;
+}
+.side + .side {
+  background: var(--lilac);
+}
+.side svg {
+  width: 90px;
+  display: block;
+  margin: auto;
+  max-width: 100%;
+}
+.side.on {
+  box-shadow: inset 0 0 0 2px var(--main);
+}
+.side.on svg {
+  animation: bob 1.8s infinite;
+}
+.on .drop {
+  animation: drop 1.6s infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-4px) rotate(-2deg);
+  }
+}
+@keyframes drop {
+  0% {
+    transform: translateY(-5px);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(9px);
+    opacity: 0;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0.3;
+    transform: translateY(12px);
+  }
+}
+.primary,
+.stop {
+  background: var(--accent);
+  color: white;
+}
+.stop {
+  background: #ad435a;
+}
+.soft {
+  background: var(--lilac);
+  color: var(--main);
+}
+.link {
+  background: none;
+  color: var(--main);
+  font-size: 0.91rem;
+  padding: 6px;
+}
+.full {
+  width: 100%;
+  margin-top: 9px;
+}
+.tile {
+  padding: 12px 9px;
+  display: flex;
+  gap: 8px;
+  text-align: right;
+  align-items: center;
+  margin: 0;
+  border-radius: 20px;
+}
+.pic {
+  width: 42px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: var(--blue);
+  border-radius: 15px;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.tile:nth-child(even) .pic {
+  background: var(--lilac);
+}
+.entry {
+  width: 100%;
+  text-align: right;
+  padding: 10px 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
+}
+.entry:last-child {
+  border: 0;
+}
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--card);
+  padding: 8px 6px calc(9px + env(safe-area-inset-bottom));
+  width: min(100%, 570px);
+  justify-content: space-around;
+  border-radius: 25px 25px 0 0;
+  box-shadow: 0 -5px 30px #3028450d;
+  z-index: 3;
+  gap: 0;
+}
+nav button {
+  font-size: 0.8rem;
+  color: var(--dim);
+  padding: 5px 1px;
+  width: 20%;
+}
+nav svg {
+  display: block;
+  margin: 0 auto 5px;
+}
+nav .active {
+  color: var(--main);
+  background: var(--lilac);
+}
+nav .add {
+  font-size: 32px;
+  width: 55px;
+  height: 55px;
+  border-radius: 20px;
+  box-shadow: 0 5px 12px #54479b35;
+}
+dialog {
+  border: 0;
+  color: inherit;
+  background: var(--card);
+  border-radius: 27px 27px 0 0;
+  padding: 16px 19px calc(26px + env(safe-area-inset-bottom));
+  margin: auto auto 0;
+  width: min(100%, 570px);
+  max-width: 100%;
+  max-height: 91dvh;
+  overflow: auto;
+}
+dialog[open] {
+  animation: pop 0.25s;
+}
+dialog::backdrop {
+  background: #1c162e66;
+  backdrop-filter: blur(3px);
+}
+#toast {
+  position: fixed;
+  bottom: calc(95px + env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50%;
+  width: max-content;
+  max-width: 94%;
+  padding: 12px 18px;
+  background: var(--ink);
+  color: var(--card);
+  border-radius: 25px;
+  z-index: 5;
+  animation: pop 0.25s;
+}
+.timer {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--main);
+  text-align: center;
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+}
+.center {
+  text-align: center;
+}
+.gap {
+  margin: 10px 0;
+}
+.tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tags button {
+  background: var(--bg);
+  font-size: 0.92rem;
+}
+.chart {
+  display: flex;
+  align-items: end;
+  gap: 7px;
+  height: 155px;
+}
+.bar {
+  background: var(--main);
+  border-radius: 8px;
+  margin: 5px auto;
+  width: 65%;
+}
+pre {
+  font: inherit;
+  white-space: pre-wrap;
+}
+button svg {
+  vertical-align: middle;
+}
+@media (max-width: 380px) {
+  body {
+    padding-inline: 10px;
+  }
+  .tile {
+    font-size: 0.94rem;
+    padding: 9px 6px;
+  }
+  .pic {
+    width: 36px;
+  }
+  h1 {
+    font-size: 1.28rem;
+  }
+}
+.hero.sleep img {
+  animation-duration: 7s;
+  filter: saturate(0.75);
+}
+.hero.sleep:after {
+  content: "ᶻ 𝗓 𐰁";
+  position: absolute;
+  left: 9%;
+  top: 5px;
+  color: var(--main);
+  animation: bob 3s infinite;
+}
+.hero.happy img {
+  animation:
+    happy 0.65s ease-in-out 2,
+    bob 4s infinite 1.3s;
+}
+.hero.happy:after {
+  content: "♥";
+  color: #d85674;
+  position: absolute;
+  left: 28%;
+  top: 30%;
+  font-size: 25px;
+  animation: rise 1.3s both;
+}
+@keyframes happy {
+  50% {
+    transform: scale(1.08) rotate(7deg) translateY(-4px);
+  }
+}
+@keyframes rise {
+  to {
+    transform: translateY(-44px) scale(1.45);
+    opacity: 0;
+  }
+}
+.milk {
+  display: inline-block;
+  width: 38px;
+  height: 57px;
+  border: 3px solid #9987c4;
+  border-radius: 9px 9px 14px 14px;
+  background: linear-gradient(
+    to top,
+    #ffcf79 var(--amount, 0%),
+    var(--lilac) 0
+  );
+  margin: 12px 0;
+  position: relative;
+}
+.milk:before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 4px;
+  width: 24px;
+  height: 9px;
+  border-radius: 6px;
+  background: #9987c4;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.daily {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  margin: 8px 0;
+  background: var(--mint);
+  padding: 13px 4px;
+}
+.daily span + span {
+  border-inline-start: 1px solid #95959544;
+}
+.daily strong {
+  font-size: 1.08rem;
+}
+.daily small {
+  margin-top: 3px;
+}
+.welcome img {
+  animation: bob 4s infinite;
+}
+.welcome h2 {
+  margin-top: 0;
+}
+.welcome p {
+  margin-bottom: 18px;
+}
+.import {
+  display: block;
+  position: relative;
+  text-align: center;
+  color: var(--main);
+  padding: 12px;
+  font-weight: 600;
+}
+.import {
+  border-radius: 18px;
+  overflow: hidden;
+}
+details summary {
+  padding: 12px;
+  cursor: pointer;
+}
+.import input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+}
+.hero img {
+  cursor: pointer;
+}
+.hero.sleep:after {
+  content: "z Z z";
+  direction: ltr;
+}
+.hero h1 {
+  font-size: clamp(18px, 5.6vw, 25px);
+}
+.hero div {
+  max-height: 129px;
+  overflow: auto;
+}
+#toast {
+  white-space: normal;
+  text-align: center;
+  pointer-events: none;
+}
+.prev {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--main);
+  display: block;
+  margin-top: 4px;
+}
+.side {
+  vertical-align: top;
+}
+.side.on .drop {
+  fill: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome img {
+    animation: none;
+  }
+}
+.rpCheck {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+.rpCheck input {
+  width: 21px;
+  height: 21px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--main);
+}
+.rpPaper {
+  direction: rtl;
+  text-align: right;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+  font-size: 14px;
+}
+.rpPaper h3 {
+  border-top: 2px solid #9989c2;
+  padding-top: 10px;
+  margin-top: 20px;
+}
+.rpPaper p {
+  margin: 6px 0;
+  font-size: 13px;
+}
+.rpRow {
+  border-bottom: 1px solid #babac455;
+  padding: 8px 0;
+  display: grid;
+  gap: 3px;
+  white-space: pre-wrap;
+}
+.rpRow bdi {
+  font-variant-numeric: tabular-nums;
+  font-weight: bold;
+}
+#rpPrint {
+  display: none;
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+  html:has(.rpPrinting),
+  body.rpPrinting {
+    background: white !important;
+    color: #222 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    overflow: visible !important;
+    height: auto !important;
+    color-scheme: light;
+  }
+  body.rpPrinting > *:not(#rpPrint),
+  dialog::backdrop {
+    display: none !important;
+  }
+  #rpPrint {
+    display: block;
+    font-size: 11pt;
+  }
+  #rpPrint * {
+    color: #222 !important;
+  }
+  #rpPrint > div {
+    break-inside: avoid;
+  }
+  #rpPrint > div:not(.rpRow) {
+    break-after: avoid;
+  }
+  #rpPrint .rpRow {
+    grid-template-columns: 55mm 1fr;
+    gap: 4mm;
+  }
+}
+.hero {
+  height: 109px;
+  margin: 4px 0;
+}
+.hero img {
+  width: 34%;
+  max-height: 109px;
+}
+.wide {
+  grid-column: 1/-1;
+}
+.wide section {
+  margin: 0;
+  padding: 12px;
+}
+.side svg {
+  width: 56px;
+}
+.act {
+  background: var(--card);
+  border-radius: 21px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+.a1,
+.live {
+  background: var(--mint);
+}
+.a2 {
+  background: var(--lilac);
+}
+.a3 {
+  background: var(--blue);
+}
+.a4 {
+  background: var(--rose);
+}
+.live {
+  box-shadow: inset 0 0 0 2px var(--main);
+}
+.hit,
+.pen {
+  background: transparent;
+}
+.hit {
+  width: 100%;
+  flex: 1;
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: 4px;
+  padding: 14px;
+  text-align: right;
+}
+.hit span {
+  font-size: 23px;
+}
+.pen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45px;
+  color: var(--main);
+  font-size: 20px;
+}
+.repeat {
+  margin: 0 6px 6px;
+  font-size: 0.84rem;
+  padding: 7px;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+}
+#toast button {
+  pointer-events: auto;
+  margin: 4px 4px 0;
+}
+.dark {
+  --bg: #161216;
+  --card: #271f24;
+  --ink: #fae7d4;
+  --main: #efbd99;
+  --dim: #cebdb7;
+  --lilac: #40303b;
+  --blue: #2b323b;
+  --mint: #253834;
+  --rose: #412b2c;
+  --accent: #874961;
+  --line: #48373c;
+}
+.dark .hero img,
+.dark .side svg {
+  filter: brightness(0.69);
+}
+.dark #toast {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+dialog,
+section,
+.entry,
+pre {
+  overflow-wrap: anywhere;
+}
+[data-side],
+[data-run] {
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+dialog img {
+  max-width: 100%;
+}
+.notice {
+  width: 100%;
+  background: var(--lilac);
+  color: var(--main);
+}
+@media (max-width: 365px) {
+  .grid {
+    gap: 7px;
+  }
+  .line {
+    flex-wrap: wrap;
+  }
+}
+</style><header></header><main></main><nav></nav><dialog></dialog><div id=toast role=status hidden></div><script>const $ = (s) => document.querySelector(s),
+  main = $("main"),
+  dlg = $("dialog"),
+  now = Date.now,
+  minute = 60000,
+  names = [
+    "הנקה",
+    "חיתול",
+    "שינה",
+    "בקבוק",
+    "שאיבה",
+    "מקלחת",
+    "גדילה",
+    "חום",
+    "תרופות וויטמינים",
+    "פליטה או הקאה",
+    "הערה",
+    "מים לאמא",
+    "איך אני מרגישה",
+    "אבן דרך",
+  ],
+  pics = [
+    "🤱",
+    "💧",
+    "🌙",
+    "🍼",
+    "🥛",
+    "🛁",
+    "🌱",
+    "🌡️",
+    "💊",
+    "🫧",
+    "📝",
+    "💦",
+    "💗",
+    "⭐",
+  ],
+  sides = ["ימין", "שמאל"],
+  tabs = ["בית", "יומן", "נתונים", "הגדרות"],
+  paths = [
+    "M3 10L12 3 21 10V21H15V14H9V21H3Z",
+    "M4 5H20V21H4ZM8 3V7M16 3V7M4 10H20M8 14H10M14 14H16M8 17H10",
+    "M5 20V13M12 20V4M19 20V9",
+    "M4 7H9M15 7H20M4 17H11M17 17H20M9 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0M11 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0",
+    "M7 17H17L20 18L18 14V10a6 6 0 0 0-12 0V14L4 18ZM10 21H14M12 2V4",
+    "M21 14A9 9 0 0 1 10 3A9 9 0 1 0 21 14Z",
+  ],
+  ico = (i) =>
+    '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+    paths[i] +
+    '"/></svg>',
+  esc = (v) =>
+    String(v ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll(">", "&gt;"),
+  b = (l, a, c = "", attr = "") =>
+    '<button type=button class="' +
+    c +
+    '" onclick="' +
+    a +
+    '" ' +
+    attr +
+    ">" +
+    l +
+    "</button>",
+  pad = (n) => String(n).padStart(2, "0"),
+  local = (t) =>
+    new Date(t - new Date(t).getTimezoneOffset() * minute).toISOString(),
+  day = (t) => local(t).slice(0, 10),
+  time = (t) => local(t).slice(11, 16),
+  date = (t) =>
+    new Date(t).toLocaleDateString("he-IL", {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+    }),
+  clock = (t) =>
+    [
+      Math.floor(t / 3600000),
+      Math.floor(t / minute) % 60,
+      Math.floor(t / 1000) % 60,
+    ]
+      .map(pad)
+      .join(":"),
+  len = (t) =>
+    t < minute
+      ? Math.floor(t / 1000) + " שנ׳"
+      : (t >= 3600000 ? Math.floor(t / 3600000) + " שע׳ " : "") +
+        (Math.floor(t / minute) % 60) +
+        " דק׳",
+  ago = (t) => (now() - t < minute ? "ממש עכשיו" : "לפני " + len(now() - t)),
+  key = "mamo_beta_3",
+  initial = {
+    events: [],
+    run: {},
+    order: [0, 1, 2, 3, 4],
+    mode: 0,
+    alerts: [],
+    created: now(),
+  };
+let page = 0,
+  focusMode = false,
+  sel = day(now()),
+  filter = -1,
+  week = false,
+  timer,
+  night = matchMedia("(prefers-color-scheme:dark)");
+let baseline = null,
+  d = structuredClone(initial),
+  broken = false;
+function loadState(raw) {
+  const state = raw === null ? structuredClone(initial) : JSON.parse(raw);
+  check(!checkBackup(state));
+  baseline = raw;
+  d = state;
+}
+function recover(raw) {
+  broken = true;
+  baseline = raw;
+  dlg.close();
+  main.innerHTML =
+    "<section><h2>לא הצלחנו לפתוח את היומן</h2><p>לא דרסנו את המידע. שמרי עותק לפני ניסיון תיקון, ואז נסי לפתוח מחדש.</p>" +
+    b("שמירת עותק של המידע המקורי", "rescue()", "primary full") +
+    (raw
+      ? '<label class="import soft full">שחזור מגיבוי מלא<input type=file accept=".json,.txt" onchange="recoverFrom(this.files[0])"></label>'
+      : "") +
+    b("פתיחה מחדש", "location.reload()", "soft full") +
+    "</section>";
+  $("nav").innerHTML = "";
+  $("header").innerHTML = "";
+}
+function rescue() {
+  if (baseline) file(baseline, "json", "application/json", "Mamo-recovery");
+}
+function refresh() {
+  if (broken) return;
+  let raw;
+  try {
+    raw = localStorage.getItem(key);
+  } catch {
+    return;
+  }
+  if (raw === baseline) return;
+  if (dlg.open) return;
+  try {
+    loadState(raw);
+    draw();
+  } catch {
+    recover(raw);
+  }
+}
+function save() {
+  if (broken) return false;
+  let latest = baseline;
+  try {
+    latest = localStorage.getItem(key);
+    if (latest !== baseline) throw Error();
+    for (const x of d.alerts) if (x.n && feed()) x.t = feed().t + x.n * minute;
+    checkBackup(d);
+    d.schema = 2;
+    const raw = JSON.stringify(d);
+    localStorage.setItem(key, raw);
+    baseline = raw;
+    return true;
+  } catch {
+    const stale = latest !== baseline;
+    try {
+      loadState(latest);
+      if (stale) dlg.close();
+      draw();
+    } catch {
+      recover(latest);
+    }
+    alert(
+      stale
+        ? "היומן השתנה בחלון אחר. העדכון שלך לא נשמר. בדקי את היומן ונסי שוב."
+        : "השמירה נכשלה. השינוי האחרון לא נשמר. בדקי מקום פנוי ונסי שוב.",
+    );
+    return false;
+  }
+}
+function markDeleted(id) {
+  const removed = d.events.find((e) => e.id === id);
+  if (removed) d.trash = [removed, ...(d.trash || [])].slice(0, 50);
+  d.deleted ??= {};
+  d.deleted[id] = now();
+  d.events = d.events.filter((e) => e.id !== id);
+}
+function events(a = sel, z = sel) {
+  const from = +new Date(a + "T00:00"),
+    end = new Date(z + "T00:00");
+  end.setDate(end.getDate() + 1);
+  const to = +end;
+  return d.events.flatMap((e) => {
+    if (e.k !== 2) return e.t >= from && e.t < to ? [e] : [];
+    if (e.end <= from || e.t >= to) return [];
+    const parts = e.parts
+      .map((p) => ({ ...p, t: Math.max(from, p.t), end: Math.min(to, p.end) }))
+      .filter((p) => p.end > p.t);
+    return parts.length
+      ? [
+          {
+            ...e,
+            parts,
+            t: Math.max(from, e.t),
+            end: Math.min(to, e.end),
+            continued: e.t < from || e.end > to,
+          },
+        ]
+      : [];
+  });
+}
+
+function chooseEnd(k) {
+  const e = d.run[k];
+  if (!e) return;
+  sheet(
+    "מתי הסתיים הטיימר?",
+    "<p>התחלה · " +
+      day(e.t) +
+      " · " +
+      time(e.t) +
+      "</p>" +
+      field("שעת סיום", "actualEnd", dt(now()), "datetime-local", "step=1") +
+      "<div class=grid>" +
+      [5, 10, 15, 30, 60]
+        .map((n) => b("לפני " + n + " דק׳", "setEnd(" + n + ")", "soft"))
+        .join("") +
+      "</div><small>הזמן אחרי השעה שנבחרה לא ייספר. זמני ההפסקות והצדדים עד אז יישמרו.</small>" +
+      b(
+        "סיום ושמירה",
+        "finish(" + k + ",+new Date(val('actualEnd')))",
+        "primary full",
+      ),
+  );
+}
+function setEnd(n) {
+  $("#actualEnd").value = dt(now() - n * minute);
+}
+function finish(k, end = now()) {
+  const e = d.run[k];
+  if (!e) return;
+  if (!Number.isFinite(end) || end <= e.t || end > now())
+    return alert("בחרי שעת סיום אחרי ההתחלה ועד עכשיו.");
+  const parts = e.parts
+    .map((p) => ({ ...p, end: Math.min(p.end ?? end, end) }))
+    .filter((p) => p.end > p.t);
+  if (!parts.length) return alert("לא נמצא זמן פעיל בטווח הזה.");
+
+  const result = { ...e, end, parts };
+  if (!commit(result, k)) return;
+  if (k === 4) {
+    edit(k, e.id);
+    $("#editForm").insertAdjacentHTML(
+      "afterbegin",
+      "<small>הזמן נשמר. אפשר להוסיף כמות וצד.</small>",
+    );
+  } else saved(result, null, e);
+}
+function commit(e, ending, advance) {
+  if (e.lot && !stockFits(e)) {
+    alert("בדקי את הכמות, שעת השאיבה ויתרת המנה");
+    return false;
+  }
+  if (
+    !d.events.some((x) => x.id === e.id) &&
+    d.events.some(
+      (x) =>
+        x.k === e.k &&
+        Math.abs(x.t - e.t) < 15000 &&
+        x.kind === e.kind &&
+        x.ml == e.ml &&
+        x.note == e.note,
+    ) &&
+    !confirm("נראה שנרשמה פעולה זהה. לשמור עוד אחת?")
+  )
+    return false;
+  if (advance)
+    scheduleMed(
+      advance,
+      Math.max(now(), d.alerts.find((x) => x.med === advance.id).t),
+    );
+  if (ending != null) delete d.run[ending];
+  e.updated = now();
+  d.events = d.events.filter((x) => x.id !== e.id);
+  d.events.push(e);
+  d.events.sort((a, b) => b.t - a.t);
+  if (!save()) return false;
+  dlg.close();
+  draw();
+  return true;
+}
+
+async function recoverFrom(f) {
+  if (!f || !broken || !baseline) return;
+  try {
+    const copy = JSON.parse(await f.text());
+    if (checkBackup(copy)) return alert("יש לבחור גיבוי מלא, לא עותק משפחתי.");
+    if (
+      !confirm(
+        "שמרת עותק של המידע המקורי? השחזור יחליף את כל המידע בגיבוי עם " +
+          copy.events.length +
+          " רשומות. להמשיך?",
+      )
+    )
+      return;
+    if (localStorage.getItem(key) !== baseline)
+      return alert("המידע השתנה. פתחי מחדש.");
+    localStorage.setItem(key, JSON.stringify(copy));
+    location.reload();
+  } catch {
+    alert("השחזור נכשל. בדקי את הקובץ ואת המקום הפנוי במכשיר.");
+  }
+}
+function toast(s) {
+  let x = $("#toast");
+  document.querySelector(".hero")?.classList.add("happy");
+  x.hidden = false;
+  x.textContent = s;
+  clearTimeout(timer);
+  timer = setTimeout(() => (x.hidden = true), 3000);
+}
+function sheet(title, html) {
+  if (title !== "ברוכה הבאה ל־Mamo") welcomeVisible = false;
+  dlg.innerHTML =
+    "<div class=line><h1>" +
+    title +
+    "</h1>" +
+    b("✕", "dlg.close()", "soft", 'aria-label="סגירה"') +
+    "</div><div class=gap>" +
+    html +
+    "</div>";
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+}
+function go(i) {
+  dlg.close();
+  page = i;
+  focusMode = false;
+  sel = day(now());
+  draw();
+  scrollTo(0, 0);
+}
+function last(...ks) {
+  return d.events.find((e) => ks.includes(e.k));
+}
+function span(e, i) {
+  return e.parts
+    .filter((p) => i == null || p.i === i)
+    .reduce((s, p) => s + Math.max(0, (p.end || now()) - p.t), 0);
+}
+function closePart(e) {
+  let p = e.parts.at(-1);
+  p.end ??= now();
+}
+function start(k, i = 0) {
+  dlg.close();
+  let t = now(),
+    e = (d.run[k] ??= { k, t, id: nextId(), parts: [] });
+  if (e.parts.length) {
+    let p = e.parts.at(-1);
+    if (t < (p.end || p.t)) return alert("בדקי את שעון המכשיר");
+    if (!p.end && i === p.i) return;
+    closePart(e);
+  }
+  e.parts.push({ i, t });
+  if (save()) goActive();
+}
+function goActive() {
+  page = 0;
+  draw();
+  scrollTo(0, 0);
+}
+function pause(k) {
+  let e = d.run[k],
+    p = e.parts.at(-1);
+  if (p.end) return start(k, p.i);
+  if (now() < p.t) return alert("בדקי את שעון המכשיר");
+  closePart(e);
+  save();
+  dlg.close();
+  draw();
+}
+function details(e) {
+  return [
+    e.kind,
+    e.k === 0
+      ? sides
+          .map((s, i) => (span(e, i) ? s + " " + len(span(e, i)) : ""))
+          .filter(Boolean)
+          .join(" · ")
+      : "",
+    e.parts ? "סה״כ " + len(span(e)) : "",
+    e.ml ? e.ml + " מ״ל" : "",
+    e.note,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
+function breast(i, on) {
+  return (
+    '<svg viewBox="0 0 108 76" aria-hidden="true"><g transform="' +
+    (i ? "translate(108 0) scale(-1 1)" : "") +
+    '"><path d="M32 9C34 30 13 28 18 48C24 75 81 71 84 37L85 13" fill="#ffbb9d" stroke="#a35a53" stroke-linecap="round" stroke-width="2.6"/><ellipse cx="35" cy="43" rx="14" ry="13" fill="#ed897d"/><circle cx="30" cy="43" r="6" fill="#c96260"/><path d="M51 54Q68 55 73 40" stroke="#ffdac4" fill="none" stroke-width="5" stroke-linecap="round"/><path class="drop" d="M13 49Q1 63 12 64Q21 64 13 49" fill="#fff" stroke="#76a6bf"/><path d="M59 14v13m-6-6h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g></svg>'
+  );
+}
+function nursing() {
+  let e = d.run[0],
+    l = last(0),
+    p = e?.parts.at(-1),
+    f = last(0, 3);
+  return (
+    '<section><div class=line style="margin-bottom:10px"><h3>הנקה</h3><small>' +
+    (e
+      ? "התחלת ב־" + time(e.t)
+      : l
+        ? "צד אחרון · " +
+          sides[l.parts.at(-1).i] +
+          " ב־" +
+          time(l.parts.at(-1).t)
+        : "לחצי על צד להתחלה") +
+    "</small></div><div class=grid>" +
+    sides
+      .map((s, i) =>
+        b(
+          breast(i) +
+            (p && p.i === i && !p.end
+              ? s + " · סיום"
+              : p && p.i === i
+                ? s + " · המשך"
+                : s) +
+            (!e && l && l.parts.at(-1).i === i
+              ? "<span class=prev>♡ הצד האחרון</span>"
+              : "") +
+            (e ? '<small data-side="' + i + '"></small>' : ""),
+          "tapSide(" + i + ")",
+          "side " + (p && p.i === i && !p.end ? "on" : ""),
+        ),
+      )
+      .join("") +
+    "</div>" +
+    (e
+      ? controls(0) + link("תיקון התחלה", "fixStart(0)")
+      : '<div class="line"><small>' +
+        (f ? "האכלה " + ago(f.t) : "") +
+        "</small>" +
+        b("הוספה בדיעבד", "edit(0)", "link") +
+        "</div>") +
+    "</section>"
+  );
+}
+function controls(k) {
+  let e = d.run[k];
+  return (
+    (now() - e.t > { 0: 90, 2: 720, 4: 90 }[k] * minute
+      ? "<small>שכחת לעצור? אפשר לבחור מתי הטיימר הסתיים.</small>"
+      : "") +
+    '<div class="timer gap" data-run="' +
+    k +
+    '"></div><div class=grid>' +
+    b(e.parts.at(-1).end ? "המשך ▶" : "השהיה Ⅱ", "pause(" + k + ")", "soft") +
+    b("סיום ושמירה", "finish(" + k + ")", "stop") +
+    "</div>" +
+    b("סיום בשעה אחרת", "chooseEnd(" + k + ")", "soft full") +
+    b("ביטול הטיימר", "discardRun(" + k + ")", "link full")
+  );
+}
+function tile(k) {
+  let l = last(k);
+  return b(
+    "<span class=pic>" +
+      pics[k] +
+      "</span><span class=grow>" +
+      names[k] +
+      "<small>" +
+      (l ? ago(l.t) : "הוספה") +
+      "</small></span>",
+    "pick(" + k + ")",
+    "tile",
+  );
+}
+function rows(es) {
+  return es.length
+    ? es
+        .map((e) =>
+          b(
+            "<span class=pic>" +
+              pics[e.k] +
+              "</span><span class=grow>" +
+              names[e.k] +
+              "<small>" +
+              (e.continued ? "חלק מהשינה ביום הזה · " : "") +
+              esc(details(e)) +
+              "</small></span><small dir=ltr>" +
+              time(e.t) +
+              (e.end ? " – " + time(e.end) : "") +
+              "</small>",
+            "edit(" + e.k + "," + e.id + ")",
+            "row entry",
+          ),
+        )
+        .join("")
+    : '<p class="sub center gap">עדיין אין רשומות ליום הזה</p>';
+}
+
+function more(back = false) {
+  sheet(
+    back ? "מה פספסתי?" : "מה תרצי לתעד?",
+    "<div class=grid>" +
+      names
+        .map((n, k) =>
+          back ? b(pics[k] + " " + n, "edit(" + k + ")", "soft") : tile(k),
+        )
+        .join("") +
+      "</div>",
+  );
+}
+function pick(k) {
+  if (d.run[k]) {
+    dlg.close();
+    return goActive();
+  }
+  if (k === 3) return bottles();
+  if (k === 8) return meds();
+  if (k === 6) return measure();
+  if (k === 0) return sheet("הנקה", nursing());
+  if (k === 2 || k === 4) return start(k);
+  if (k === 1)
+    return sheet(
+      "מה בחיתול?",
+      ["💧 פיפי", "💩 קקי", "🌈 משולב"]
+        .map((s, i) => b(s, "quick(" + i + ")", "soft full"))
+        .join("") + b("שעה אחרת או הערה", "edit(1)", "link full"),
+    );
+  edit(k);
+}
+function quick(i) {
+  const e = { k: 1, t: now(), id: nextId(), kind: options[1][i] };
+  if (commit(e)) saved(e);
+}
+
+const options = {
+  1: ["פיפי", "קקי", "משולב"],
+  3: ["חלב אם", "תמ״ל"],
+  4: ["שני הצדדים", "ימין", "שמאל"],
+  9: ["פליטה", "הקאה"],
+};
+function field(title, id, v = "", type = "text", extra = "") {
+  return (
+    "<label>" +
+    title +
+    '<input id="' +
+    id +
+    '" type="' +
+    type +
+    '" value="' +
+    esc(v) +
+    '" ' +
+    extra +
+    "></label>"
+  );
+}
+const val = (id) => $("#" + id).value,
+  dt = (t) => local(t).slice(0, 19);
+function select(id, opts, v) {
+  return (
+    '<select id="' +
+    id +
+    '">' +
+    opts
+      .map(
+        (n, i) =>
+          '<option value="' +
+          i +
+          '" ' +
+          (i == v ? "selected" : "") +
+          ">" +
+          n +
+          "</option>",
+      )
+      .join("") +
+    "</select>"
+  );
+}
+function edit(k, id) {
+  let e = d.events.find((x) => x.id === id) || {},
+    t = e.t || (sel === day(now()) ? now() : +new Date(sel + "T12:00")),
+    timed = [0, 2, 4].includes(k);
+  if (e.measure) return measure(e.id);
+  if (k === 8 && !id) return meds();
+  sheet(
+    pics[k] + " " + names[k],
+    "<form id=editForm>" +
+      (!id
+        ? '<div class="tags gap">' +
+          [5, 10, 15, 30, 60]
+            .map((n) => b("לפני " + n + " דק׳", "shiftTime(" + n + ")"))
+            .join("") +
+          "</div>"
+        : "") +
+      field(
+        timed ? "התחלה" : "מתי",
+        "from",
+        dt(t),
+        "datetime-local",
+        "step=1 required",
+      ) +
+      (timed
+        ? field(
+            "סיום",
+            "until",
+            dt(e.end || t),
+            "datetime-local",
+            "step=1 required",
+          )
+        : "") +
+      (k === 0
+        ? "<small>זמן פעיל בדקות, ללא הפסקות</small><div class=grid>" +
+          sides
+            .map((s, i) =>
+              field(
+                s,
+                "side" + i,
+                e.parts ? +(span(e, i) / minute).toFixed(4) : 0,
+                "number",
+                "min=0 step=any",
+              ),
+            )
+            .join("") +
+          "</div>צד אחרון" +
+          select("side", sides, e.parts?.at(-1).i)
+        : "") +
+      (options[k]
+        ? select("kind", options[k], options[k].indexOf(e.kind))
+        : "") +
+      ([3, 4, 11].includes(k)
+        ? '<div class=row><span class=milk style="--amount:' +
+          Math.min(100, (+e.ml || 0) / 2) +
+          '%"></span><div class=grow>' +
+          field(
+            "כמות במ״ל",
+            "ml",
+            e.ml,
+            "number",
+            'min=0 step=any oninput="fillMilk(this.value)"',
+          ) +
+          "</div></div>"
+        : "") +
+      (k === 8
+        ? select("drugOwner", ["תינוק/ת", "אמא"], e.owner || 0) +
+          select("drugStatus", ["ניתנה", "דילוג"], e.skipped ? 1 : 0)
+        : "") +
+      "<label>" +
+      ({
+        6: "משקל, אורך והיקף ראש, כולל יחידות",
+        7: "טמפרטורה במעלות",
+        8: "שם ומינון",
+        13: "מה קרה היום?",
+      }[k] || "הערות") +
+      "<textarea id=note>" +
+      esc(e.note) +
+      '</textarea></label><button class="primary full">שמירה</button>' +
+      (id ? b("מחיקת הרשומה", "removeEntry(" + id + ")", "link full") : "") +
+      "</form>",
+  );
+  $("#editForm").onsubmit = (ev) => {
+    ev.preventDefault();
+    let t = +new Date(val("from")),
+      end = timed ? +new Date(val("until")) : undefined,
+      x = {
+        ...e,
+        k,
+        t,
+        end,
+        id: id || nextId(),
+        note: val("note"),
+        kind: options[k]?.[$("#kind")?.selectedIndex],
+        ml: $("#ml")?.value,
+      };
+    if (k === 8) {
+      x.owner = +val("drugOwner");
+      x.skipped = !!+val("drugStatus");
+      x.kind = ownerName(x.owner) + (x.skipped ? " · דילוג" : " · ניתנה");
+      if (x.owner !== (e.owner || 0)) delete x.med;
+      if (
+        x.med &&
+        !x.skipped &&
+        d.events.some(
+          (y) =>
+            y.id !== x.id &&
+            y.med === x.med &&
+            !y.skipped &&
+            Math.abs(y.t - x.t) < minute,
+        )
+      )
+        return alert("כבר קיימת מנה בדקה הזו");
+    }
+    if (t > now() || end > now() || end < t)
+      return alert("בדקי את סדר הזמנים ושהשעות אינן בעתיד");
+    if (timed && k !== 0 && end === t)
+      return alert("בחרי שעת סיום מאוחרת מההתחלה");
+    if (timed) {
+      x.parts = [{ t, end, i: 0 }];
+      if (k === 0) {
+        let a = [0, 1].map((i) => Math.round(+val("side" + i) * minute)),
+          i = +val("side"),
+          sum = a[0] + a[1];
+        if (!sum) return alert("הזיני זמן הנקה לכל צד שהיה פעיל");
+        if (!a[i]) i = 1 - i;
+        if (end === t) x.end = end = t + sum;
+        if (sum > end - t + 1000 || end > now())
+          return alert("משך ההנקה לא מתאים לשעות שבחרת");
+        x.parts = [
+          { i: 1 - i, t, end: t + a[1 - i] },
+          { i, t: end - a[i], end },
+        ].filter((p) => p.end > p.t);
+      }
+      if (
+        e.parts &&
+        dt(t) === dt(e.t) &&
+        dt(end) === dt(e.end) &&
+        (k !== 0 ||
+          (sides.every((_, i) => Math.abs(span(e, i) - span(x, i)) < 1100) &&
+            x.parts.at(-1).i === e.parts.at(-1).i))
+      )
+        Object.assign(x, { t: e.t, end: e.end, parts: e.parts });
+    }
+    if (commit(x)) {
+      saved(x, id ? e : null);
+      if (k === 4 && +x.ml > 0 && !lots().some((l) => l.source === x.id))
+        $("#toast div").insertAdjacentHTML(
+          "beforeend",
+          b("למלאי", "newLot(" + x.id + ")", "soft"),
+        );
+    }
+  };
+}
+function fillMilk(n) {
+  $(".milk").style.setProperty(
+    "--amount",
+    Math.min(100, Math.max(0, n / 2)) + "%",
+  );
+}
+function shiftTime(n) {
+  $("#from").value = dt(now() - n * minute);
+  if ($("#until")) $("#until").value = dt(now());
+}
+function removeEntry(id) {
+  if (confirm("למחוק את הרשומה?")) {
+    markDeleted(id);
+    if (!save()) return;
+    dlg.close();
+    draw();
+    toast("נמחק · שחזור בהגדרות");
+  }
+}
+function move(n) {
+  let t = new Date(sel + "T12:00");
+  t.setDate(t.getDate() + n);
+  return day(+t);
+}
+function summary(es) {
+  let all = (k) => es.filter((e) => e.k === k),
+    sum = (k, fn) => all(k).reduce((a, e) => a + fn(e), 0),
+    diaper = (i) =>
+      all(1).filter((e) => [options[1][i], "משולב"].includes(e.kind)).length;
+  return [
+    "הנקות · " + all(0).length,
+    "ימין · " + len(sum(0, (e) => span(e, 0))),
+    "שמאל · " + len(sum(0, (e) => span(e, 1))),
+    "ממוצע להנקה · " + len(sum(0, (e) => span(e)) / (all(0).length || 1)),
+    "בקבוקים · " + all(3).length + " | " + sum(3, (e) => +e.ml || 0) + " מ״ל",
+    "שאיבות · " + all(4).length + " | " + sum(4, (e) => +e.ml || 0) + " מ״ל",
+    "חיתולים · " + all(1).length,
+    "פיפי · " + diaper(0) + " | קקי · " + diaper(1),
+    "שינה · " + len(sum(2, (e) => span(e))),
+  ];
+}
+
+function reportOptions() {
+  const choice = (id, label, on = false) =>
+    '<label class="rpCheck"><input type=checkbox id="' +
+    id +
+    '" ' +
+    (on ? "checked" : "") +
+    ">" +
+    label +
+    "</label>";
+  sheet(
+    "דוח לרופא או לאחות",
+    '<small>הטווח מסתיים ביום שנבחר ביומן. אפשר לשנות את שני התאריכים.</small><div class="tags gap">' +
+      [1, 3, 7, 14]
+        .map((n) =>
+          b(
+            n === 1 ? "יום אחד" : n + " ימים",
+            "reportRange(" + n + ")",
+            "soft",
+          ),
+        )
+        .join("") +
+      "</div><div class=grid>" +
+      field("מתאריך", "rpStart", move(-2), "date") +
+      field("עד תאריך", "rpEnd", sel, "date") +
+      "</div>" +
+      "עבור" +
+      select("who", ["תינוק/ת", "אמא"], 0) +
+      "סוג הדוח" +
+      select("layout", ["מלא", "סיכום בלבד", "פירוט יומי בלבד"], 0) +
+      "סינון פעולה" +
+      select("category", ["כל הפעולות", ...names], 0) +
+      choice("legacyDrugs", "לכלול תרופות ישנות ללא שיוך לתינוק/ת") +
+      choice("rpName", "שם ותאריך לידה") +
+      choice("rpMedical", "גדילה, חום ותרופות כולל הטקסט המלא", true) +
+      choice("rpNotes", "הערות נוספות וטקסט חופשי") +
+      "<small>בדקי את שיוך התרופות הישנות לפני שיתוף. דוח לאמא כולל מים ומצב רוח, עם טקסט חופשי רק לפי בחירה. טיימרים שעדיין פתוחים אינם נספרים.</small>" +
+      b("תצוגה מקדימה", "previewReport()", "primary full"),
+  );
+}
+function reportRange(n) {
+  let t = new Date((val("rpEnd") || sel) + "T12:00");
+  t.setDate(t.getDate() + 1 - n);
+  $("#rpStart").value = day(+t);
+}
+function previewReport() {
+  const a = val("rpStart"),
+    z = val("rpEnd"),
+    stamp = now();
+  if (!a || !z || a > z || z > day(stamp))
+    return alert("בחרי טווח תאריכים תקין עד היום");
+  if (Date.parse(z) - Date.parse(a) >= 366 * 86400000)
+    return alert("בחרי עד 366 ימים בכל דוח");
+  const checked = (id) => $("#" + id).checked,
+    notes = checked("rpNotes"),
+    medical = checked("rpMedical");
+  const fmt = (s) => s.split("-").reverse().join("/"),
+    at = (t) => local(t).slice(11, 19);
+  const mom = +val("who") === 1,
+    layout = +val("layout"),
+    cat = +val("category") - 1;
+  const allowed = (e) =>
+    adults(e) === mom &&
+    (cat < 0 || cat === e.k) &&
+    (medical || ![6, 7, 8].includes(e.k)) &&
+    (notes || e.k !== 10) &&
+    (e.k !== 8 || e.owner != null || checked("legacyDrugs"));
+  const identity = checked("rpName")
+    ? mom
+      ? d.mom
+      : [d.baby, d.birth ? "תאריך לידה " + fmt(d.birth) : ""]
+          .filter(Boolean)
+          .join(" · ")
+    : "";
+  const out = document.createElement("article");
+  out.className = "rpPaper";
+  function line(tag, value, parent = out) {
+    let el = document.createElement(tag);
+    el.textContent = value;
+    parent.append(el);
+    return el;
+  }
+  line(
+    "h2",
+    "Mamo · דוח מעקב · " +
+      ownerName(+mom) +
+      " · " +
+      (names[cat] || "כל הפעולות"),
+  );
+  if (identity) line("strong", identity);
+  line(
+    "p",
+    "מ־" +
+      fmt(a) +
+      " עד " +
+      fmt(z) +
+      "  |  הופק ב־" +
+      fmt(day(stamp)) +
+      " בשעה " +
+      at(stamp),
+  );
+  line(
+    "p",
+    "לפי רישומי המשפחה בשעון המכשיר. שעות ומשך מוצגים בשעות, דקות ושניות. שינה מחולקת בחצות. שאר הפעולות משויכות ליום ההתחלה. משך פעיל אינו כולל הפסקות.",
+  );
+  line(
+    "p",
+    "טיימרים פתוחים אינם כלולים. " +
+      (medical ? "" : "נתוני גדילה, חום ותרופות הושמטו. ") +
+      (notes ? "" : "הערות נוספות הושמטו."),
+  );
+  let count = 0;
+  const all = events(a, z).filter(allowed);
+  if (layout !== 2) {
+    line("h3", "סיכום התקופה");
+    if (!mom && cat < 0) line("p", summary(all).join("  |  "));
+    for (let k = 0; k < names.length; k++) {
+      const list = all.filter((e) => e.k === k);
+      if (!list.length) continue;
+      const v = [names[k] + " × " + list.length];
+      if ([0, 2, 4].includes(k))
+        v.push(
+          "משך ממוצע " +
+            clock(list.reduce((n, e) => n + span(e), 0) / list.length),
+        );
+      if ([3, 4, 11].includes(k))
+        v.push(
+          money(list.reduce((n, e) => n + (+e.ml || 0), 0)) +
+            " מ״ל לפי כמויות שהוזנו",
+        );
+      if (k === 8) v.push("דילוגים " + list.filter((e) => e.skipped).length);
+      if ([0, 3].includes(k) && list.length > 1)
+        v.push(
+          "מרווח ממוצע " +
+            clock((list[0].t - list.at(-1).t) / (list.length - 1)),
+        );
+      line("p", v.join(" · "));
+    }
+    if (a !== z)
+      line(
+        "p",
+        "רשומות לפי תאריך · " +
+          Array.from(new Set(all.map((e) => day(e.t))))
+            .sort()
+            .map(
+              (s) =>
+                fmt(s) + " (" + all.filter((e) => day(e.t) === s).length + ")",
+            )
+            .join(" · "),
+      );
+  }
+  if (layout === 1) count = all.length;
+  else
+    for (
+      let t = new Date(a + "T12:00");
+      day(+t) <= z;
+      t.setDate(t.getDate() + 1)
+    ) {
+      const s = day(+t),
+        es = events(s, s)
+          .filter(allowed)
+          .sort((x, y) => x.t - y.t);
+      const group = line("div", ""),
+        by = (k) => es.filter((e) => e.k === k);
+      line("h3", fmt(s) + (s === day(stamp) ? " · עד שעת ההפקה" : ""), group);
+      if (!es.length) {
+        line("p", "אין רשומות להצגה ביום זה", group);
+        continue;
+      }
+      count += es.length;
+      const sum = [];
+      for (const k of [0, 3, 1, 2, 4]) {
+        const list = by(k);
+        if (!list.length) continue;
+        let label = names[k] + " × " + list.length;
+        if ([0, 2, 4].includes(k))
+          label += " · " + clock(list.reduce((v, e) => v + span(e), 0));
+        if (k === 1)
+          label +=
+            " (" +
+            options[1]
+              .map((x) => x + " " + list.filter((e) => e.kind === x).length)
+              .join(", ") +
+            ")";
+        if (k === 3 || k === 4) {
+          const measured = list.filter(
+            (e) => e.ml != null && e.ml !== "" && Number.isFinite(+e.ml),
+          );
+          label +=
+            " · " +
+            (measured.length
+              ? +measured.reduce((v, e) => v + Number(e.ml), 0).toFixed(3) +
+                " מ״ל"
+              : "ללא כמות");
+          if (measured.length && measured.length < list.length)
+            label += " (חלקי)";
+        }
+        sum.push(label);
+      }
+      if (sum.length) line("p", sum.join("  |  "), group);
+      for (const e of es) {
+        const row = line("div", "");
+        row.className = "rpRow";
+        let when = at(e.t);
+        if (e.end)
+          when +=
+            " – " +
+            at(e.end) +
+            (day(e.end) !== s ? " (" + fmt(day(e.end)) + ")" : "");
+        line("bdi", when, row).dir = "ltr";
+        const info = [
+          names[e.k],
+          e.kind,
+          e.continued ? "חלק משינה שחצתה חצות" : "",
+        ];
+        if (e.parts) info.push("משך פעיל " + clock(span(e)));
+        if (e.k === 0)
+          sides.forEach((side, i) => {
+            if (span(e, i)) info.push(side + " " + clock(span(e, i)));
+          });
+        if ([3, 4, 11].includes(e.k))
+          info.push(
+            e.ml == null || e.ml === "" ? "כמות לא צוינה" : e.ml + " מ״ל",
+          );
+        if (notes || [6, 7, 8].includes(e.k)) info.push(e.note);
+        line("span", info.filter(Boolean).join(" · "), row);
+      }
+    }
+  if (!count) return alert("אין רשומות מתאימות בטווח הזה");
+  const controls = Array.from(dlg.childNodes);
+  sheet(
+    "תצוגה מקדימה",
+    "<small>בדקי את הפרטים לפני השיתוף. הקובץ מכיל מידע אישי. באייפון אפשר לפתוח את תצוגת ההדפסה ולשמור כ־PDF דרך שיתוף.</small>" +
+      b("הדפסה / שמירה כ־PDF", "printReport()", "primary full") +
+      b("שיתוף קובץ טקסט", "shareReport()", "soft full") +
+      '<button type=button class="link full" id=rpBack>שינוי אפשרויות</button>',
+  );
+  $("#rpBack").onclick = () => {
+    dlg.replaceChildren(...controls);
+    dlg.scrollTop = 0;
+  };
+  dlg.append(out);
+}
+function shareReport() {
+  const rows = Array.from($(".rpPaper").children, (x) =>
+    x.classList.contains("rpRow")
+      ? x.firstChild.textContent + "   " + x.lastChild.textContent
+      : x.innerText,
+  );
+  return file("\uFEFF" + rows.join("\n"), "txt", "text/plain", "Mamo-report");
+}
+function printReport() {
+  const paper = $(".rpPaper");
+  document.body.classList.add("rpPrinting");
+  const copy = paper.cloneNode(true);
+  copy.id = "rpPrint";
+  document.body.append(copy);
+  function cleanup() {
+    copy.remove();
+    document.body.classList.remove("rpPrinting");
+    window.removeEventListener("afterprint", cleanup);
+  }
+  window.addEventListener("afterprint", cleanup);
+  dlg.addEventListener("close", cleanup, { once: true });
+  window.print();
+}
+
+function historyPage() {
+  return (
+    "<h1 class=gap>" +
+    tabs[page] +
+    "</h1>" +
+    b("דוח לרופא או לאחות", "reportOptions()", "soft full") +
+    "<div class=line>" +
+    b("יום קודם", "change(-1)", "soft") +
+    '<input style="width:45%;margin:0" type=date value="' +
+    sel +
+    '" max="' +
+    day(now()) +
+    '" onchange="if(this.value){sel=this.value;draw()}">' +
+    b("הבא", "change(1)", "soft") +
+    "</div>" +
+    (page === 1
+      ? "<section>" +
+        select("filter", ["כל הפעולות", ...names], filter + 1).replace(
+          "<select",
+          '<select onchange="filter=this.selectedIndex-1;draw()"',
+        ) +
+        rows(events().filter((e) => filter < 0 || filter === e.k)) +
+        "</section>" +
+        b("הוספה לתאריך הזה", "more(true)", "soft full")
+      : stats())
+  );
+}
+function change(n) {
+  if (move(n) <= day(now())) sel = move(n);
+  draw();
+}
+let metric = 0;
+function stats() {
+  let es = events(week ? move(-6) : sel),
+    nums = Array.from(
+      { length: 7 },
+      (_, i) =>
+        events(move(i - 6), move(i - 6)).filter((e) => e.k === metric).length,
+    );
+  return (
+    insights(es) +
+    '<div class="grid gap">' +
+    b("יום", "week=false;draw()", week ? "soft" : "primary") +
+    b("שבוע עד התאריך", "week=true;draw()", week ? "primary" : "soft") +
+    "</div><section>" +
+    summary(es)
+      .map((s) => "<div class=gap>" + s + "</div>")
+      .join("") +
+    "<small>פעולות שהסתיימו בלבד. שינה מחולקת לפי חצות, השאר לפי יום ההתחלה. חיתול משולב נספר בשני הסוגים.</small>" +
+    b("שיתוף סיכום", "report()", "primary full") +
+    "</section><section><h3>מספר פעולות בשבעת הימים</h3>" +
+    select("metric", names, metric).replace(
+      "<select",
+      '<select onchange="metric=this.selectedIndex;draw()"',
+    ) +
+    "<div class=chart>" +
+    nums
+      .map(
+        (n, i) =>
+          '<div class="grow center">' +
+          n +
+          '<div class=bar style="height:' +
+          Math.max(2, (90 * n) / Math.max(1, ...nums)) +
+          'px"></div><small>' +
+          move(i - 6).slice(8) +
+          "</small></div>",
+      )
+      .join("") +
+    "</div></section>"
+  );
+}
+function report() {
+  let s =
+    "🦦 Mamo ♡ " +
+    (week ? move(-6) + " – " : "") +
+    sel +
+    "\n" +
+    summary(events(week ? move(-6) : sel)).join("\n");
+  sheet(
+    "סיכום לשיתוף",
+    "<pre>" + esc(s) + "</pre>" + b("שיתוף", "shareText()", "primary full"),
+  );
+}
+async function shareText() {
+  let text = $("pre").textContent;
+  try {
+    if (navigator.share) await navigator.share({ text });
+    else {
+      await navigator.clipboard.writeText(text);
+      dlg.close();
+      toast("הסיכום הועתק");
+    }
+  } catch {}
+}
+function profile() {
+  sheet(
+    "נעים להכיר ♡",
+    field("איך לפנות אלייך?", "mom", d.mom, "text", "maxlength=18") +
+      select("gender", ["תינוקת", "תינוק"], d.gender || 0) +
+      field("שם התינוק או התינוקת", "baby", d.baby, "text", "maxlength=24") +
+      field(
+        "תאריך לידה",
+        "birth",
+        d.birth,
+        "date",
+        'max="' + day(now()) + '"',
+      ) +
+      field("תמונת פרופיל", "photo", "", "file", 'accept="image/*"') +
+      b("שמירה", "profileSave()", "primary full"),
+  );
+}
+async function profileSave() {
+  if (val("birth") > day(now())) return alert("בדקי את התאריך");
+  let f = $("#photo").files[0];
+  if (f) {
+    try {
+      let img = await createImageBitmap(f),
+        c = document.createElement("canvas");
+      c.width = c.height = 144;
+      let s = Math.min(img.width, img.height);
+      c.getContext("2d").drawImage(
+        img,
+        (img.width - s) / 2,
+        (img.height - s) / 2,
+        s,
+        s,
+        0,
+        0,
+        144,
+        144,
+      );
+      d.photo = c.toDataURL("image/jpeg", 0.8);
+    } catch {
+      return alert("נסי תמונה אחרת");
+    }
+  }
+  d.gender = +val("gender");
+  for (let k of ["birth", "mom", "baby"]) d[k] = val(k);
+  if (save()) go(0);
+}
+function settings() {
+  return (
+    "<div class=line><h1>הגדרות</h1><small dir=ltr>Mamo 3.0.0 · בטא</small></div><section>" +
+    full(
+      waitingWorker ? "עדכון מוכן · פתיחה מחדש" : "בדיקה לעדכון גרסה",
+      "updateNow()",
+    ) +
+    full("תרופות", "meds()") +
+    full("מלאי חלב", "stock()") +
+    full("טיפת חלב", "clinic()") +
+    full("שחזור רשומות שנמחקו", "trash()") +
+    full(
+      d.hideMom ? "הצגת אזור אמא בבית" : "הסתרת אזור אמא בבית",
+      "d.hideMom=!d.hideMom;save();draw()",
+    ) +
+    b("הוספה למסך הבית", "installGuide()", "soft full") +
+    b("שליחת קישור לחברה ♡", "shareApp()", "soft full") +
+    b("פרטיות ומחיקת מידע", "privacy()", "link full") +
+    b("הפרופיל שלנו ♡", "profile()", "soft full") +
+    b("סידור מסך הבית", "customize()", "soft full") +
+    b("תזכורות", "reminders()", "soft full") +
+    "<h2>תצוגה</h2>" +
+    select(
+      "mode",
+      ["לפי המכשיר", "יום", "לילה", "שעות אישיות"],
+      d.mode,
+    ).replace(
+      "<select",
+      '<select onchange="d.mode=this.selectedIndex;save();draw()"',
+    ) +
+    full("שעות מצב לילה", "nightPrefs()") +
+    "</section>" +
+    transfers()
+  );
+}
+
+function customize() {
+  sheet(
+    "מסך הבית",
+    full(
+      d.noLater ? "הצגת הזכר לי בעוד" : "הסתרת הזכר לי בעוד",
+      "d.noLater=!d.noLater;save();customize()",
+    ) +
+      "<small>בחרי מה יופיע וסדרי לפי הנוחות שלך. טיימר פתוח נשאר מוצג עד לסיומו.</small>" +
+      [
+        ...d.order,
+        ...names.map((_, i) => i).filter((i) => !d.order.includes(i)),
+      ]
+        .map((k) => {
+          let j = d.order.indexOf(k);
+          return (
+            '<div class="row gap"><span class=grow>' +
+            names[k] +
+            "</span>" +
+            (j > 0 ? b("מעלה", "reorder(" + k + ",1)", "soft") : "") +
+            b(j < 0 ? "הוספה" : "הסרה", "reorder(" + k + ",0)", "link") +
+            "</div>"
+          );
+        })
+        .join(""),
+  );
+}
+function reorder(k, up) {
+  let j = d.order.indexOf(k);
+  if (j < 0) d.order.push(k);
+  else {
+    d.order.splice(j, 1);
+    if (up) d.order.splice(j - 1, 0, k);
+  }
+  save();
+  draw();
+  customize();
+}
+async function file(data, ext, type, label = "Mamo") {
+  let f = new File(
+    [data],
+    label +
+      "-" +
+      day(now()) +
+      "-" +
+      time(now()).replace(":", "") +
+      "-" +
+      (now() % 60000) +
+      "." +
+      ext,
+    { type },
+  );
+  try {
+    if (
+      ext === "json" &&
+      navigator.canShare &&
+      !navigator.canShare({ files: [f] })
+    )
+      f = new File([data], f.name.slice(0, -4) + "txt", { type: "text/plain" });
+    if (navigator.canShare?.({ files: [f] })) {
+      await navigator.share({ files: [f] });
+      return true;
+    }
+  } catch (e) {
+    if (e.name === "AbortError") return false;
+  }
+  let a = document.createElement("a");
+  a.href = URL.createObjectURL(f);
+  a.download = f.name;
+  a.click();
+  toast("ההורדה התחילה. בדקי בתיקיית ההורדות ושתפי משם.");
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  return true;
+}
+
+async function backup() {
+  let source = baseline,
+    t = now();
+  if (source !== localStorage.getItem(key)) {
+    refresh();
+    return alert("היומן התעדכן, נסי שוב");
+  }
+  if (
+    await file(JSON.stringify({ ...d, backup: t }), "json", "application/json")
+  ) {
+    if (
+      baseline === source &&
+      confirm("הקובץ נשמר במקום בטוח? אישור יעדכן את תאריך הגיבוי.")
+    ) {
+      d.backup = t;
+      save();
+      draw();
+    }
+  }
+}
+function csv() {
+  file(
+    "\ufeff" +
+      [
+        ["תאריך", "התחלה", "סיום", "סוג", "פירוט"],
+        ...d.events.map((e) => [
+          day(e.t),
+          time(e.t),
+          e.end ? time(e.end) : "",
+          names[e.k],
+          details(e),
+        ]),
+      ]
+        .map((r) =>
+          r
+            .map(
+              (v) =>
+                '"' + v.replace(/^([=+@-])/, "'$1").replaceAll('"', '""') + '"',
+            )
+            .join(","),
+        )
+        .join("\r\n"),
+    "csv",
+    "text/csv",
+  );
+}
+function importButton() {
+  return '<label class="import soft full">ייבוא מ־Lino או מ־Mamo<input aria-label="בחירת קובץ גיבוי" type=file accept=".json,.txt,application/json,text/plain" onchange="restore(this.files[0]);this.value=\'\'"></label>';
+}
+function transfers() {
+  return (
+    "<section><h2>גיבוי והעברה</h2><p class=sub>למעבר מ־Lino בחרי שם ״יצירת גיבוי״ ופתחי כאן את קובץ ה־JSON או ה־TXT. לפני השמירה תראי מה יתווסף.</p>" +
+    importButton() +
+    "<h3>עותק למשפחה</h3><p class=sub>שיתוף מקוצר כולל האכלות, חיתולים ושינה בלבד, בלי הערות. שיתוף מלא כולל גם מידע אישי. שניהם ללא פרופיל, תזכורות וטיימרים פעילים. לעדכון שולחים שוב וממזגים במכשיר השני.</p>" +
+    b("שיתוף מקוצר למשפחה", "sendDiary(true)", "soft full") +
+    b("שיתוף כל רשומות היומן", "sendDiary(false)", "link full") +
+    "<h3>גיבוי מלא</h3><p class=sub>כולל פרופיל, הגדרות וטיימרים. שמרי ב״קבצים״ או ב־Google Drive. המידע נשמר מקומית ועלול להימחק עם נתוני האתר.</p><small>יצירת גיבוי אחרונה · " +
+    (d.backup ? day(d.backup) : "טרם נוצר") +
+    "</small>" +
+    b("יצירת גיבוי", "backup()", "primary full") +
+    b("ייצוא לאקסל (CSV)", "csv()", "link full") +
+    "<small>הקבצים אינם מוצפנים. שתפי רק עם מי שאת סומכת עליו. קובץ CSV מיועד לצפייה בלבד.</small></section>"
+  );
+}
+function sendDiary(limited = false) {
+  if (baseline !== localStorage.getItem(key)) {
+    refresh();
+    return alert("היומן התעדכן, נסי שוב");
+  }
+  const events = limited
+    ? d.events
+        .filter((e) => [0, 1, 2, 3, 4].includes(e.k))
+        .map(({ id, k, t, end, kind, parts, ml }) => ({
+          id,
+          k,
+          t,
+          end,
+          kind,
+          parts,
+          ml,
+        }))
+    : d.events;
+  if (!events.length) return alert("עדיין אין רשומות מתאימות לשיתוף");
+  if (
+    confirm(
+      limited
+        ? "לשתף האכלות, שאיבות, חיתולים ושינה ללא הערות בקובץ לא מוצפן?"
+        : "לשתף את כל היומן כולל הערות ומידע אישי בקובץ לא מוצפן?",
+    )
+  )
+    return file(
+      JSON.stringify({ format: "MamoDiary1", limited, backup: now(), events }),
+      "json",
+      "application/json",
+      "Mamo-Diary",
+    );
+}
+function check(ok) {
+  if (!ok) throw Error("invalid backup");
+}
+function checkBackup(a, bad) {
+  check(a && typeof a === "object" && (!a.schema || a.schema === 2));
+  if (a.deleted != null)
+    check(
+      typeof a.deleted === "object" &&
+        !Array.isArray(a.deleted) &&
+        Object.entries(a.deleted).every(
+          ([id, t]) => /^[0-9]+$/.test(id) && Number.isFinite(t),
+        ),
+    );
+  const stamp = (t) => Number.isFinite(t) && Math.abs(t) < 8e15;
+  const diary = a.format === "MamoDiary1";
+  check(Array.isArray(a.events) && (!a.format || diary));
+  if (a.backup != null) check(stamp(a.backup));
+  if (!diary) {
+    if (a.meds != null) check(Array.isArray(a.meds) && a.meds.every(validMed));
+    if (a.lots != null)
+      check(
+        Array.isArray(a.lots) &&
+          a.lots.every(
+            (l) =>
+              Number.isSafeInteger(l.id) &&
+              stamp(l.t) &&
+              Number.isFinite(l.ml) &&
+              l.ml > 0 &&
+              [0, 1].includes(l.where),
+          ),
+      );
+    if (a.trash != null) {
+      check(Array.isArray(a.trash));
+      for (const e of a.trash)
+        checkBackup({ format: "MamoDiary1", events: [e] });
+    }
+    if (a.alerts)
+      check(
+        a.alerts.every(
+          (x) =>
+            x.med == null ||
+            (Number.isSafeInteger(x.med) &&
+              a.meds?.some((m) => m.id === x.med)),
+        ),
+      );
+    check(
+      a.run &&
+        typeof a.run === "object" &&
+        !Array.isArray(a.run) &&
+        Object.entries(a.run).every(
+          ([k, e]) => ["0", "2", "4"].includes(k) && e.k === +k,
+        ),
+    );
+    check(
+      Array.isArray(a.order) &&
+        a.order.every((k) => Number.isInteger(k) && names[k]) &&
+        stamp(a.created),
+    );
+    check(
+      Array.isArray(a.alerts) &&
+        a.alerts.every(
+          (x) =>
+            stamp(x.t) &&
+            typeof x.name === "string" &&
+            (!x.n || (Number.isFinite(x.n) && x.n > 0 && x.n * minute < 7e15)),
+        ),
+    );
+    for (const k of ["mom", "baby", "birth", "photo"])
+      check(a[k] == null || typeof a[k] === "string");
+    check(!a.photo || /^data:image\/jpeg;base64,[a-z0-9+/=]+$/i.test(a.photo));
+  }
+  const ids = new Set();
+  function validate(e, active) {
+    check(
+      Number.isSafeInteger(e.id) &&
+        e.id > 0 &&
+        !ids.has(e.id) &&
+        Number.isInteger(e.k) &&
+        names[e.k] &&
+        stamp(e.t),
+    );
+
+    for (const k of ["note", "kind"])
+      check(e[k] == null || typeof e[k] === "string");
+    check(e.owner == null || [0, 1].includes(e.owner));
+    if (e.measure)
+      check(
+        e.k === 6 &&
+          Array.isArray(e.measure) &&
+          e.measure.length === 3 &&
+          e.measure.every(Number.isFinite),
+      );
+    if (e.lot != null)
+      check(Number.isSafeInteger(e.lot) && e.k === 3 && +e.ml > 0);
+    if (e.med != null) check(Number.isSafeInteger(e.med) && e.k === 8);
+    check(e.ml == null || typeof e.ml === "string" || Number.isFinite(e.ml));
+    if ([0, 2, 4].includes(e.k)) {
+      check(
+        Array.isArray(e.parts) &&
+          e.parts.length &&
+          (active ? e.end == null : stamp(e.end) && e.end >= e.t),
+      );
+      e.parts.forEach((p, j) =>
+        check(
+          [0, 1].includes(p.i) &&
+            stamp(p.t) &&
+            ((active && j === e.parts.length - 1 && p.end == null) ||
+              (stamp(p.end) && p.end >= p.t)),
+        ),
+      );
+    } else check(!e.parts && e.end == null);
+    ids.add(e.id);
+  }
+  const count = a.events.length;
+  a.events = a.events.filter((e, i) => {
+    try {
+      validate(e, false);
+      return true;
+    } catch (err) {
+      if (!bad) throw err;
+      bad.push(i + 1);
+      return false;
+    }
+  });
+  if (count && !a.events.length && bad) throw Error();
+  if (!diary) Object.values(a.run).forEach((e) => validate(e, true));
+  a.events.sort((x, y) => y.t - x.t);
+  return diary;
+}
+function planImport(a) {
+  const local = new Map(d.events.map((e) => [e.id, e])),
+    running = new Set(Object.values(d.run).map((e) => e.id));
+  const sig = (e) =>
+    JSON.stringify([
+      e.k,
+      e.t,
+      e.end,
+      e.kind,
+      e.ml,
+      e.note,
+      e.owner,
+      e.skipped,
+      e.measure,
+      e.parts?.map((p) => [p.i, p.t, p.end]),
+    ]);
+  const add = [],
+    choices = [];
+  let same = 0,
+    busy = 0,
+    deleted = 0;
+  const bins = new Map(),
+    bin = (t) => Math.floor(t / 300000);
+  for (const e of d.events) {
+    const key = e.k + "-" + bin(e.t);
+    if (!bins.has(key)) bins.set(key, []);
+    bins.get(key).push(e);
+  }
+  for (const e of a.events) {
+    const old = local.get(e.id);
+    if (running.has(e.id)) {
+      busy++;
+      continue;
+    }
+    if (d.deleted?.[e.id]) {
+      deleted++;
+      continue;
+    }
+    if (old) {
+      const item = a.limited ? { ...e, note: old.note } : e;
+      if (sig(old) === sig(item)) same++;
+      else choices.push({ item, old, replace: true });
+      continue;
+    }
+    const near = [-1, 0, 1]
+      .flatMap((n) => bins.get(e.k + "-" + (bin(e.t) + n)) || [])
+      .find((x) => Math.abs(x.t - e.t) <= 300000);
+    if (near) choices.push({ item: e, old: near, replace: false });
+    else add.push(e);
+  }
+  return { add, choices, same, busy, deleted };
+}
+function choiceUI({ item, old, replace }, i) {
+  const line = (e) => day(e.t) + " · " + time(e.t) + " · " + esc(details(e));
+  return (
+    "<section><b>" +
+    names[item.k] +
+    " · " +
+    (replace ? "תוכן שונה" : "אולי כבר תועד") +
+    "</b><p>במכשיר · " +
+    line(old) +
+    "</p><p>בקובץ · " +
+    line(item) +
+    "</p>" +
+    select(
+      "choice" + i,
+      [
+        "להשאיר את מה שבמכשיר",
+        replace ? "לעדכן לפי הקובץ" : "להוסיף כרשומה נפרדת",
+      ],
+      0,
+    ) +
+    "</section>"
+  );
+}
+let pending;
+async function restore(f) {
+  if (!f) return;
+  pending = null;
+  try {
+    const a = JSON.parse(await f.text()),
+      bad = [];
+    const diary = checkBackup(a, bad);
+    const plan = planImport(a),
+      { add, choices, same, busy, deleted } = plan,
+      n = diary ? 0 : Object.keys(a.run).length;
+    const mismatch =
+      !diary &&
+      ((a.baby && d.baby && a.baby !== d.baby) ||
+        (a.birth && d.birth && a.birth !== d.birth));
+    pending = { a, diary, source: baseline, plan, bad, mismatch };
+    sheet(
+      "לפני הייבוא",
+      '<div class=center><img src="otter.svg" width=90 alt=""><h2>' +
+        (diary ? "עותק יומן" : "גיבוי מלא") +
+        (!diary && a.baby ? " · " + esc(a.baby) : "") +
+        "</h2><small>" +
+        (a.backup ? day(a.backup) + " · " + time(a.backup) : "") +
+        "</small></div>" +
+        (mismatch
+          ? "<p><b>פרטי התינוק שונים מהפרופיל במכשיר. בדקי שהקובץ שייך ליומן הזה.</b></p>"
+          : "") +
+        (bad.length
+          ? "<section><b>נמצאו " +
+            bad.length +
+            " רשומות לא תקינות</b><p>מיקומים בקובץ המקורי · " +
+            bad.slice(0, 15).join(", ") +
+            "</p>אפשר למזג רק את התקינות. שמרי את הקובץ המקורי לתיקון.</section>"
+          : "") +
+        "<section><h3>" +
+        add.length +
+        " חדשות · " +
+        same +
+        " כבר קיימות</h3>" +
+        (deleted
+          ? "<p>" + deleted + " נמחקו כאן בעבר ולא יתווספו במיזוג.</p>"
+          : "") +
+        (busy || n
+          ? "<p>מיזוג מדלג על טיימרים פעילים. אפשר לייבא שוב אחרי הסיום.</p>"
+          : "") +
+        "<small>הפרופיל, ההגדרות והרשומות במכשיר נשמרים. מחיקות ממכשיר אחר לא מוחקות כאן.</small></section>" +
+        (choices.length
+          ? "<h3>לבדיקה · " +
+            choices.length +
+            "</h3>" +
+            choices.map(choiceUI).join("")
+          : "") +
+        (add.length || choices.length
+          ? b("מיזוג ליומן שלי", "applyImport(false)", "primary full")
+          : "<p>אין רשומות חדשות למיזוג</p>") +
+        (diary || bad.length
+          ? ""
+          : "<details class=gap><summary>אפשרויות מתקדמות</summary>" +
+            b(
+              "שחזור מלא במקום המידע במכשיר",
+              "applyImport(true)",
+              "link full",
+            ) +
+            "</details>") +
+        b("ביטול", "dlg.close()", "soft full"),
+    );
+  } catch {
+    pending = null;
+    alert(
+      "לא ניתן לייבא את הקובץ. בחרי גיבוי JSON או TXT של Lino או Mamo. היומן לא השתנה.",
+    );
+  }
+}
+function applyImport(full) {
+  if (!pending) return;
+  const { a, diary, source, plan, bad, mismatch } = pending;
+  if (source !== baseline || source !== localStorage.getItem(key)) {
+    dlg.close();
+    refresh();
+    return alert("היומן השתנה. פתחי את הקובץ שוב.");
+  }
+  let next, notice;
+  if (full) {
+    if (diary || bad.length) return;
+    if (Object.keys(d.run).length)
+      return alert("סיימי קודם את הטיימרים במכשיר.");
+    if (
+      !confirm(
+        "שחזור מלא יחליף את כל " +
+          d.events.length +
+          " הרשומות, הפרופיל והתזכורות בגיבוי עם " +
+          a.events.length +
+          " רשומות. גם מחיקות מקומיות יבוטלו. להחליף הכול?",
+      )
+    )
+      return;
+    next = { ...a, ready: true };
+    notice = "הגיבוי שוחזר ♡";
+  } else {
+    const add = plan.add.slice(),
+      changes = new Map();
+    plan.choices.forEach(({ item, replace }, i) => {
+      if (val("choice" + i) === "1") {
+        if (replace) changes.set(item.id, item);
+        else add.push(item);
+      }
+    });
+    if (!changes.size && !add.length) return dlg.close();
+    if (
+      (changes.size || bad.length || mismatch) &&
+      !confirm(
+        "להוסיף " +
+          add.length +
+          " ולעדכן " +
+          changes.size +
+          " רשומות? " +
+          (bad.length ? "רשומות לא תקינות יישארו בקובץ בלבד." : "") +
+          (mismatch ? " פרטי התינוק שונים." : ""),
+      )
+    )
+      return;
+    const events = d.events
+      .map((e) => changes.get(e.id) || e)
+      .concat(add)
+      .sort((a, b) => b.t - a.t);
+    for (const e of events) {
+      if (e.lot && !d.events.some((o) => o.id === e.id && o.lot === e.lot))
+        delete e.lot;
+    }
+    if (
+      (d.lots || []).some(
+        (l) =>
+          events
+            .filter((e) => e.lot === l.id)
+            .reduce((n, e) => n + Number(e.ml), 0) >
+          l.ml + 0.0001,
+      )
+    )
+      return alert("המיזוג יחרוג מיתרת מלאי החלב. בדקי את הכמויות.");
+    next = { ...d, events, ready: true, backup: 0 };
+    notice = "נוספו " + add.length + " · עודכנו " + changes.size + " ♡";
+  }
+  d = next;
+  if (!save()) return;
+  pending = null;
+  filter = -1;
+  week = false;
+  go(0);
+  toast(notice);
+}
+dlg.addEventListener("close", () => {
+  if (!dlg.open) {
+    pending = null;
+    refresh();
+    if (!broken && baseline === null) {
+      if (welcomeVisible) begin(false);
+      else welcome();
+    }
+  }
+});
+function due() {
+  let x = d.alerts.find((x) => x.t <= now() && !(d.hideMom && x.owner === 1));
+  return x
+    ? b("🔔 " + esc(x.name), "reminders()", "soft full")
+    : now() - (d.backup || d.created) > 7 * 86400000
+      ? b("הגיע הזמן לגיבוי שבועי", "go(3)", "soft full")
+      : "";
+}
+
+function reminders() {
+  sheet(
+    "תזכורות",
+    "<small>התזכורות מופיעות כאן כשהאפליקציה פתוחה. למסך הנעילה ייצאי אירוע והוסיפי אותו ליומן עם התראה. אירוע שכבר יוצא לא מתעדכן אוטומטית.</small>" +
+      d.alerts
+        .map(
+          (x, i) =>
+            "<section>" +
+            esc(x.name) +
+            " · " +
+            date(x.t) +
+            " " +
+            time(x.t) +
+            (x.daily ? " · כל יום" : "") +
+            link("עריכה / שעון", "alertTools(" + i + ")") +
+            b("ליומן", "calendar(" + i + ")", "soft") +
+            (x.med ? "" : b("סיום", "dismiss(" + i + ")", "link")) +
+            b("מחיקה", "dismiss(" + i + ",true)", "link") +
+            "</section>",
+        )
+        .join("") +
+      select(
+        "what",
+        ["האכלה", "שאיבה", "ויטמין D", "מים", "גיבוי", "אישי"],
+        0,
+      ) +
+      field("כותרת מותאמת", "title") +
+      field(
+        "מועד",
+        "when",
+        local(now() + 60 * minute).slice(0, 16),
+        "datetime-local",
+      ) +
+      field(
+        "או מרווח בדקות מתחילת ההאכלה האחרונה",
+        "interval",
+        "",
+        "number",
+        "min=1",
+      ) +
+      select("repeat", ["פעם אחת", "כל יום"], 0) +
+      b("הוספה", "addReminder()", "primary full"),
+  );
+}
+function addReminder() {
+  let n = +val("interval"),
+    e = feed(),
+    t = n ? e?.t + n * minute : +new Date(val("when"));
+  if (!Number.isFinite(t) || n < 0 || t > 8e15)
+    return alert("בדקי את השעה או תעדי קודם האכלה");
+  d.alerts.push({
+    name: val("title") || $("#what").selectedOptions[0].textContent,
+    t,
+    daily: +val("repeat"),
+    n,
+  });
+  save();
+  draw();
+  reminders();
+}
+function dismiss(i, del) {
+  let x = d.alerts[i];
+  if (x.daily && !del) {
+    let a = new Date(x.t);
+    do {
+      a.setDate(a.getDate() + 1);
+    } while (+a <= now());
+    x.t = +a;
+  } else d.alerts.splice(i, 1);
+  save();
+  draw();
+  reminders();
+}
+function calendar(i) {
+  let x = d.alerts[i],
+    stamp = (t) =>
+      new Date(t).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+  file(
+    [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Mamo//HE",
+      "BEGIN:VEVENT",
+      "UID:" + now() + "@mamo",
+      "DTSTAMP:" + stamp(now()),
+      "DTSTART:" + stamp(x.t),
+      "DTEND:" + stamp(x.t + 5 * minute),
+      "SUMMARY:" + x.name.replace(/[,;\\\r\n]/g, " "),
+      ...(x.daily ? ["RRULE:FREQ=DAILY"] : []),
+      "BEGIN:VALARM",
+      "ACTION:DISPLAY",
+      "DESCRIPTION:Mamo",
+      "TRIGGER:PT0S",
+      "END:VALARM",
+      "END:VEVENT",
+      "END:VCALENDAR",
+      "",
+    ].join("\r\n"),
+    "ics",
+    "text/calendar",
+  );
+}
+function feed() {
+  return [d.run[0], last(0, 3)].filter(Boolean).sort((a, b) => b.t - a.t)[0];
+}
+
+function draw() {
+  if (broken) return;
+  if (!page) sel = day(now());
+  document.documentElement.classList.toggle("dark", nightActive());
+  $("header").innerHTML =
+    "<div class=row>" +
+    b(ico(4), "reminders()", "", 'aria-label="תזכורות"') +
+    b(
+      ico(5),
+      "d.mode=nightActive()?1:2;save();draw()",
+      "",
+      'aria-label="החלפת מצב לילה"',
+    ) +
+    (d.photo
+      ? b(
+          '<img style="width:32px;height:32px;border-radius:50%" src="' +
+            d.photo +
+            '">',
+          "profile()",
+          "",
+          'style="padding:5px" aria-label="פרופיל"',
+        )
+      : "") +
+    "</div><div class=logo>Mamo<i>.</i><small>בטא</small></div>";
+  $("nav").style.display = focusMode ? "none" : "flex";
+  $("nav").innerHTML = tabs
+    .map(
+      (s, i) =>
+        (i === 2 ? b("+", "more()", "add primary", 'aria-label="הוספה"') : "") +
+        b(ico(i) + s, "go(" + i + ")", page === i ? "active" : ""),
+    )
+    .join("");
+  main.innerHTML =
+    page === 0 ? home() : page === 3 ? settings() : historyPage();
+  tick();
+}
+let previous = 0;
+function tick() {
+  document.querySelectorAll("[data-run]").forEach((el) => {
+    const e = d.run[el.dataset.run];
+    if (e) el.textContent = clock(span(e));
+  });
+  document.querySelectorAll("[data-side]").forEach((el) => {
+    if (d.run[0]) el.textContent = clock(span(d.run[0], +el.dataset.side));
+  });
+  document
+    .querySelectorAll("[data-count]")
+    .forEach(
+      (el) => (el.textContent = clock(Math.max(0, +el.dataset.count - now()))),
+    );
+  let t = Math.floor(now() / minute);
+  if (t !== previous) {
+    let old = previous;
+    previous = t;
+    document.documentElement.classList.toggle("dark", nightActive());
+    if (old && !page && !dlg.open) {
+      sel = day(now());
+      draw();
+    }
+  }
+}
+let touch;
+main.ontouchstart = (e) => (touch = e.touches[0]);
+main.ontouchend = (e) => {
+  if (page !== 1 || !touch) return;
+  let x = e.changedTouches[0];
+  if (
+    Math.abs(x.clientY - touch.clientY) < 45 &&
+    Math.abs(x.clientX - touch.clientX) > 85
+  )
+    change(x.clientX > touch.clientX ? 1 : -1);
+};
+let welcomeVisible = false;
+function welcome() {
+  welcomeVisible = true;
+  sheet(
+    "ברוכה הבאה ל־Mamo",
+    (!window.matchMedia("(display-mode: standalone)").matches &&
+    !navigator.standalone
+      ? "<section><b>רגע לפני התיעוד הראשון</b><p>באייפון כדאי להוסיף למסך הבית דרך שיתוף בספארי ולפתוח מהסמל. אם כבר התחלת בדפדפן, שמרי גיבוי לפני המעבר.</p></section>"
+      : "") +
+      `<div class="center welcome"><img src="otter.svg" width="155" alt=""><h2>פחות לזכור. יותר לחבק.</h2><p class=sub>בלי הרשמה, בלי פרסומות ובחינם. התיעוד נשמר במכשיר הזה. אפשר לשנות הכול בהמשך.</p></div>` +
+      field(
+        "איך לפנות אלייך? (רשות)",
+        "parentName",
+        "",
+        "text",
+        "maxlength=18",
+      ) +
+      field(
+        "שם התינוק או התינוקת (רשות)",
+        "childName",
+        "",
+        "text",
+        "maxlength=20",
+      ) +
+      "מה תרצי לראות במסך הבית?" +
+      select("feeding", ["הנקה ובקבוק", "הנקה", "בקבוק", "שאיבה ובקבוק"], 0) +
+      b("מתחילים ♡", "begin(true)", "primary full") +
+      b("דילוג", "begin(false)", "link full") +
+      importButton(),
+  );
+}
+function begin(custom) {
+  navigator.storage?.persist?.().catch(() => {});
+  if (custom) {
+    d.mom = val("parentName").trim();
+    d.baby = val("childName").trim();
+    d.order = [
+      [0, 1, 2, 3, 4],
+      [0, 1, 2, 4],
+      [3, 1, 2],
+      [3, 4, 1, 2],
+    ][+val("feeding")];
+  }
+  d.ready = true;
+  if (save()) go(0);
+}
+function daily() {
+  const es = events(),
+    diapers = es.filter((e) => e.k === 1),
+    milk = es.filter((e) => [0, 3].includes(e.k));
+  const slept = es.filter((e) => e.k === 2).reduce((a, e) => a + span(e), 0);
+  return (
+    '<button class="daily" onclick="go(2)">' +
+    [
+      ["האכלות", milk.length],
+      ["חיתולים", diapers.length],
+      ["שינה", slept ? len(slept) : "–"],
+    ]
+      .map(
+        ([s, n]) =>
+          "<span><strong>" + n + "</strong><small>" + s + "</small></span>",
+      )
+      .join("") +
+    "</button>"
+  );
+}
+function childLine(age, sleep) {
+  let name = esc(d.baby || "האוצר שלי");
+  if (sleep) return name + " · זמן לישון ☾";
+  if (age == null) return name + " · עריכת פרופיל";
+  let boy = d.gender === 1;
+  return (
+    name +
+    " · " +
+    (age === 0
+      ? "יום הלידה ♡"
+      : age === 1
+        ? boy
+          ? "בן יום"
+          : "בת יום"
+        : (boy ? "בן " : "בת ") + age + " ימים")
+  );
+}
+function cuddle(ev) {
+  ev.stopPropagation();
+  const hero = $(".hero");
+  hero.classList.remove("happy");
+  void hero.offsetWidth;
+  toast(
+    [
+      "רגע קטן גם בשבילך ♡",
+      "מותר לנוח גם כשהכול עוד לא מסודר",
+      "חיבוק קטן ממני אלייך",
+      "כל יום בקצב שלך",
+    ][Math.floor(Math.random() * 4)],
+  );
+}
+function discardRun(k) {
+  if (!d.run[k] || !confirm("לבטל את הטיימר בלי לשמור את הזמן שנמדד?")) return;
+  delete d.run[k];
+  save();
+  dlg.close();
+  draw();
+}
+function privacy() {
+  sheet(
+    "Mamo · פרטיות ושיתוף",
+    `<h2>יומן אישי במכשיר</h2><p>היומן והתמונה נשמרים באחסון המקומי של האפליקציה. כל מי שיכול לפתוח אותה במכשיר יכול לראות אותם. ספק האחסון מקבל בקשות לטעינת האתר, כולל כתובת IP. האפליקציה אינה שולחת אליו את הרשומות.</p>
+ <h2>מעבר בין מכשירים</h2><p>לפני מחיקה או מעבר לכתובת אחרת, צרי גיבוי בהגדרות. הקובץ כולל את המידע האישי ואינו מוצפן. שמרי אותו במקום פרטי. סיכום לשיתוף כולל נתונים מצטברים בלבד.</p>
+ <h2>תזכורות</h2><p>התזכורות מוצגות בתוך האפליקציה. אפשר לייצא אירוע ליומן המכשיר. עדכונים ומחיקות ב־Mamo אינם משנים אירועים שכבר ייצאת.</p>
+ <h2>בחינם, באהבה</h2><p>מאמו נולדה כשאבא טרי רצה להקל על אמא אחת. היום היא כאן בשביל כולכן ♡</p><small>גרסה 3.0.0 · כלי לתיעוד אישי בלבד</small>` +
+      b("מחיקת הנתונים מהמכשיר", "eraseLocal()", "link full"),
+  );
+}
+function eraseLocal() {
+  sheet(
+    "מחיקת היומן המקומי",
+    "<p>כל הרשומות, הטיימרים והפרופיל יימחקו מהמכשיר הזה. קובצי גיבוי שכבר ייצאת יישארו במקומם. אין אפשרות לבטל.</p>" +
+      b("חזרה להגדרות", "go(3)", "soft full") +
+      b("אישור מחיקת כל היומן", "confirmErase()", "stop full"),
+  );
+}
+function confirmErase() {
+  if (localStorage.getItem(key) !== baseline)
+    return alert("היומן השתנה, פתחי מחדש");
+  localStorage.removeItem(key);
+  location.reload();
+}
+async function shareApp() {
+  const url = new URL("./", location.href).href;
+  try {
+    if (navigator.share)
+      return await navigator.share({
+        title: "Mamo",
+        text: "מאמו 🦦 יומן קטן להאכלות, חיתולים ושינה",
+        url,
+      });
+    await navigator.clipboard.writeText(url);
+    toast("הקישור הועתק ♡");
+  } catch (e) {
+    if (e.name !== "AbortError")
+      sheet(
+        "קישור לשיתוף",
+        field("רק הקישור משותף, בלי היומן", "address", url, "text", "readonly"),
+      );
+  }
+}
+function installGuide() {
+  sheet(
+    "הוספה למסך הבית",
+    "<h2>באייפון</h2><p>פתחי את הקישור בספארי. בתפריט השיתוף בחרי ״הוספה למסך הבית״, הפעילי ״פתיחה כיישום אינטרנט״ אם האפשרות מוצגת ולחצי על ״הוספה״.</p><h2>באנדרואיד</h2><p>פתחי בכרום, בתפריט שלוש הנקודות בחרי ״הוספה למסך הבית״ או ״התקנת אפליקציה״.</p><h2>לפני שמתחילים</h2><p>פתחי את מאמו מהאייקון כשהמכשיר מחובר לאינטרנט. אם כבר תיעדת בדפדפן, צרי גיבוי לפני המעבר ושחזרי אותו מההגדרות במידת הצורך.</p>",
+  );
+}
+
+const full = (label, action) => b(label, action, "soft full"),
+  link = (label, action) => b(label, action, "link"),
+  primary = (label, action) => b(label, action, "primary full");
+const adults = (e) => [11, 12].includes(e.k) || (e.k === 8 && e.owner === 1);
+const money = (n) => Math.round(n * 100) / 100;
+const nextId = () => {
+  let id = now();
+  while (
+    d.events.some((e) => e.id === id) ||
+    Object.values(d.run).some((e) => e.id === id) ||
+    d.deleted?.[id]
+  )
+    id++;
+  return id;
+};
+let rollback;
+function saved(e, old, run) {
+  rollback = { before: old, run, id: e.id, source: baseline };
+  toast("✓ " + names[e.k] + " נשמרה");
+  let node = $("#toast");
+  node.insertAdjacentHTML(
+    "beforeend",
+    "<div>" +
+      (d.noLater ? "" : b("הזכר לי בעוד…", "later(" + e.id + ")", "soft")) +
+      b("ביטול", "revert()", "soft") +
+      "</div>",
+  );
+  clearTimeout(timer);
+  timer = setTimeout(() => (node.hidden = true), 7500);
+}
+function revert() {
+  let r = rollback;
+  if (!r || r.source !== baseline)
+    return alert("היומן השתנה. ניתן לערוך ביומן.");
+  d.events = d.events.filter((x) => x.id !== r.id);
+  if (r.before) d.events.push(r.before);
+  else if (r.run) d.run[r.run.k] = r.run;
+  else markDeleted(r.id);
+  d.events.sort((x, y) => y.t - x.t);
+  if (save()) {
+    draw();
+    toast("השינוי בוטל");
+    rollback = null;
+  }
+}
+function tapSide(i) {
+  let p = d.run[0]?.parts.at(-1);
+  if (p && p.i === i && !p.end) finish(0);
+  else start(0, i);
+}
+function fastBottle(ml, kind) {
+  if (!Number.isFinite(ml) || ml <= 0) return alert("בדקי את הכמות");
+  const e = { k: 3, id: nextId(), kind: options[3][kind], ml, t: now() };
+  if (commit(e)) saved(e);
+}
+function bottles() {
+  const l = last(3);
+  sheet(
+    "בקבוק",
+    select("milkKind", options[3], options[3].indexOf(l?.kind)) +
+      '<small>לחיצה על כמות שומרת מיד במ״ל</small><div class="grid gap">' +
+      [
+        ...new Set(
+          [+l?.ml, 30, 45, 60, 75, 90, 120].filter(
+            (n) => n > 0 && Number.isFinite(n),
+          ),
+        ),
+      ]
+        .map((n) =>
+          full(
+            n + " מ״ל",
+            "fastBottle(" + n + ',+val("milkKind"))'.replaceAll('"', "'"),
+          ),
+        )
+        .join("") +
+      "</div>" +
+      full("כמות אחרת או שעה אחרת", "edit(3)") +
+      full("בחירה מהמלאי", "stock()"),
+  );
+}
+function actionTile(k) {
+  let r = d.run[k],
+    l = last(k),
+    action = r ? "finish(" + k + ")" : "pick(" + k + ")";
+  let repeat =
+    k === 3 &&
+    Number.isFinite(+l?.ml) &&
+    +l.ml > 0 &&
+    options[3].includes(l.kind);
+  return (
+    '<div class="act a' +
+    k +
+    (r ? " live" : "") +
+    '">' +
+    b(
+      "<span>" +
+        pics[k] +
+        "</span><strong>" +
+        names[k] +
+        "</strong>" +
+        (r
+          ? '<small data-run="' + k + '"></small>לחצי לסיום'
+          : "<small>" + (l ? ago(l.t) : "הוספה") + "</small>"),
+      action,
+      "hit",
+    ) +
+    b(
+      "✎",
+      "edit(" + k + ")",
+      "pen",
+      'aria-label="תיעוד ידני של ' + names[k] + '"',
+    ) +
+    (repeat
+      ? b(
+          "שוב · " + esc(l.kind) + " " + Number(l.ml) + " מ״ל",
+          "fastBottle(" + Number(l.ml) + "," + options[3].indexOf(l.kind) + ")",
+          "repeat",
+        )
+      : "") +
+    (r ? link("אפשרויות", "runMenu(" + k + ")") : "") +
+    "</div>"
+  );
+}
+function runMenu(k) {
+  sheet(names[k], controls(k) + full("תיקון שעת התחלה", "fixStart(" + k + ")"));
+}
+function fixStart(k) {
+  let r = d.run[k];
+  sheet(
+    "שעת התחלה",
+    field("התחלה", "fix", dt(r.t), "datetime-local", "step=1") +
+      "<div class=tags>" +
+      [5, 10, 15, 30, 60]
+        .map((n) =>
+          link(
+            "לפני " + n + " דק׳",
+            "$('#fix').value=dt(now()-" + n + "*minute)",
+          ),
+        )
+        .join("") +
+      "</div>" +
+      primary("שמירה", "changeStart(" + k + ")"),
+  );
+}
+function changeStart(k) {
+  let r = d.run[k],
+    t = +new Date(val("fix"));
+  if (!Number.isFinite(t) || t >= (r.parts[0].end || now()))
+    return alert("בדקי את שעת ההתחלה");
+  r.parts[0].t = r.t = t;
+  if (save()) go(0);
+}
+function home() {
+  const hr = new Date().getHours(),
+    sleep = d.run[2],
+    age = d.birth
+      ? Math.floor((Date.parse(day(now())) - Date.parse(d.birth)) / 86400000)
+      : null;
+  const order = [
+    ...new Set([...d.order, ...Object.keys(d.run).map(Number)]),
+  ].filter((k) => !d.hideMom || ![11, 12].includes(k));
+  const f = feed(),
+    suggest = sleep && f && f.t > sleep.t && f.t > (d.ignoreSleep || 0);
+  return (
+    '<section class="hero ' +
+    (sleep ? "sleep" : "") +
+    '" onclick="profile()"><div><b>' +
+    date(now()) +
+    "</b><h1>" +
+    (hr < 5 || hr >= 21
+      ? "לילה שקט"
+      : hr < 12
+        ? "בוקר טוב"
+        : hr < 17
+          ? "צהריים טובים"
+          : "ערב טוב") +
+    (d.mom ? ", " + esc(d.mom) : " ♡") +
+    "</h1><small>" +
+    childLine(age, sleep) +
+    '</small></div><img alt="לוטרה" onclick="cuddle(event)" src="' +
+    (sleep ? "sleep.svg" : "otter.svg") +
+    '"></section>' +
+    daily() +
+    nextNotice() +
+    (suggest
+      ? "<div class=line>" +
+        link(
+          "לסיים שינה בתחילת ההאכלה ב־" + time(f.t) + "?",
+          "finish(2," + f.t + ")",
+        ) +
+        link("להשאיר", "d.ignoreSleep=" + f.t + ";save();draw()") +
+        "</div>"
+      : "") +
+    "<div class=line><h3>תיעוד מהיר</h3>" +
+    link("＋ בדיעבד", "more(true)") +
+    "</div><div class=grid>" +
+    order
+      .map((k) =>
+        k === 0 ? "<div class=wide>" + nursing() + "</div>" : actionTile(k),
+      )
+      .join("") +
+    "</div>" +
+    '<div class="tools gap">' +
+    [
+      link("תרופות", "meds()"),
+      link("מלאי חלב", "stock()"),
+      link("סיכום לילה", "overnight()"),
+      link("החלפת משמרת", "handover()"),
+      link("טיפת חלב", "clinic()"),
+      d.hideMom ? "" : link("בשבילי", "mother()"),
+    ].join("") +
+    "</div>" +
+    "<div class=line><h3>פעולות אחרונות</h3>" +
+    link("ליומן", "go(1)") +
+    "</div><section>" +
+    rows(d.events.filter((e) => !d.hideMom || !adults(e)).slice(0, 4)) +
+    "</section>"
+  );
+}
+function trash() {
+  sheet(
+    "שחזור רשומות",
+    "<small>עד 50 מחיקות אחרונות במכשיר זה. גם הגיבוי המלא כולל אותן.</small>" +
+      (d.trash || [])
+        .map((e, i) =>
+          full(
+            names[e.k] + " · " + day(e.t) + " " + time(e.t) + " · שחזור",
+            "untrash(" + i + ")",
+          ),
+        )
+        .join("") || "ריק",
+  );
+}
+function untrash(i) {
+  const e = d.trash[i];
+  if (
+    d.events.some((x) => x.id === e.id) ||
+    Object.values(d.run).some((x) => x.id === e.id)
+  )
+    return alert("הרשומה כבר קיימת");
+  if (e.lot && !stockFits(e)) return alert("בדקי את יתרת החלב לפני שחזור");
+  d.trash.splice(i, 1);
+  delete d.deleted[e.id];
+  if (commit(e)) toast("שוחזר");
+}
+function nightActive() {
+  const h = time(now()),
+    a = d.nightFrom || "21:00",
+    z = d.nightTo || "06:00";
+  return d.mode === 3
+    ? a > z
+      ? h >= a || h < z
+      : h >= a && h < z
+    : d.mode === 2 || (!d.mode && night.matches);
+}
+function nightPrefs() {
+  sheet(
+    "שעות לילה",
+    field("תחילת הלילה", "na", d.nightFrom || "21:00", "time") +
+      field("סיום הלילה", "nz", d.nightTo || "06:00", "time") +
+      primary("שמירה והפעלת מצב אוטומטי", "setNight()"),
+  );
+}
+function setNight() {
+  if (!val("na") || !val("nz") || val("na") === val("nz"))
+    return alert("בדקי את השעות");
+  d.nightFrom = val("na");
+  d.nightTo = val("nz");
+  d.mode = 3;
+  if (save()) go(3);
+}
+function overnight() {
+  const a = d.nightFrom || "21:00",
+    z = d.nightTo || "06:00",
+    t = new Date(day(now()) + "T" + a);
+  if (+t > now()) t.setDate(t.getDate() - 1);
+  const end = new Date(day(+t) + "T" + z);
+  if (end <= t) end.setDate(end.getDate() + 1);
+  const stop = Math.min(now(), +end),
+    es = d.events.filter((e) => e.t >= +t && e.t < stop);
+  const durations = d.events
+    .filter((e) => e.k === 2)
+    .flatMap((e) =>
+      e.parts.map((p) =>
+        Math.max(0, Math.min(stop, p.end) - Math.max(+t, p.t)),
+      ),
+    );
+  sheet(
+    "סיכום הלילה",
+    "<p>" +
+      date(+t) +
+      " · " +
+      a +
+      " עד " +
+      time(stop) +
+      "</p><section>שינה מתועדת · " +
+      len(durations.reduce((s, n) => s + n, 0)) +
+      "<br>רצף ארוך · " +
+      len(Math.max(0, ...durations)) +
+      "<br>האכלות · " +
+      es.filter((e) => [0, 3].includes(e.k)).length +
+      "<br>חיתולים · " +
+      es.filter((e) => e.k === 1).length +
+      "</section><small>כולל פעולות שהסתיימו בלבד</small>",
+  );
+}
+
+function later(id) {
+  const e = d.events.find((x) => x.id === id);
+  if (!e) return;
+  $("#toast").hidden = true;
+  sheet(
+    "הזכר לי בעוד…",
+    field("כותרת", "laterLabel", names[e.k]) +
+      select(
+        "anchor",
+        e.end
+          ? ["מסיום הפעולה", "מתחילת הפעולה", "מעכשיו"]
+          : ["משעת התיעוד", "מעכשיו"],
+        0,
+      ) +
+      '<div class="grid gap">' +
+      [30, 60, 120, 180]
+        .map((n) => full(n + " דק׳", "scheduleLater(" + id + "," + n + ")"))
+        .join("") +
+      "</div>" +
+      field("מרווח בדקות", "delay", d.lastDelay || 60, "number", "min=1") +
+      primary("יצירת תזכורת", "scheduleLater(" + id + ",+val('delay'))"),
+  );
+}
+function scheduleLater(id, n) {
+  const e = d.events.find((x) => x.id === id),
+    base = (e.end ? [e.end, e.t, now()] : [e.t, now()])[+val("anchor")];
+  if (!(n > 0 && n <= 525600) || base + n * minute <= now())
+    return alert("בחרי זמן עתידי עד שנה מהיום");
+  d.lastDelay = n;
+  d.alerts.push({
+    name: val("laterLabel").trim() || names[e.k],
+    t: base + n * minute,
+  });
+  if (save()) {
+    draw();
+    alertTools(d.alerts.length - 1);
+  }
+}
+function nextNotice() {
+  const next = d.alerts
+    .filter((x) => !(d.hideMom && x.owner === 1))
+    .sort((a, b) => a.t - b.t)[0];
+  if (!next) return due();
+  const delta = next.t - now();
+  return b(
+    "🔔 " +
+      esc(next.name) +
+      " · " +
+      (delta <= 0
+        ? "הגיע הזמן"
+        : date(next.t) +
+          " " +
+          time(next.t) +
+          ' · <bdi data-count="' +
+          next.t +
+          '">' +
+          clock(delta) +
+          "</bdi>"),
+    "alertTools(" + d.alerts.indexOf(next) + ")",
+    "notice",
+  );
+}
+function alertTools(i) {
+  const x = d.alerts[i];
+  if (!x) return;
+  const delta = x.t - now();
+  sheet(
+    "תזכורת",
+    "<h3>" +
+      esc(x.name) +
+      "</h3><p>" +
+      date(x.t) +
+      " · " +
+      time(x.t) +
+      "</p>" +
+      (x.med
+        ? primary("תיעוד מנה או דילוג", "dose(" + x.med + "," + i + ")")
+        : "") +
+      full("דחייה ב־10 דקות", "snooze(" + i + ")") +
+      full("ייצוא ליומן האייפון", "calendar(" + i + ")") +
+      (delta > 0 && delta < 86400000
+        ? full("העברה לקיצור שעון באייפון", "openClock(" + i + ")")
+        : "<small>קיצור שעון זמין לשעה עתידית ביממה הקרובה</small>") +
+      "<details><summary>איך מחברים את השעון?</summary><p>באפליקציית קיצורים יוצרים קיצור בשם Mamo Alarm. מוסיפים קבלת תאריכים מקלט הקיצור ואז יצירת התראה בשעון עם התאריך שהתקבל ותווית Mamo. מועברת רק השעה. יש לבדוק באפליקציית השעון שהשעון נוצר בשעה הנכונה. כל הפעלה עשויה ליצור שעון נוסף.</p></details>" +
+      field("עריכת המועד", "alarmWhen", dt(x.t), "datetime-local", "step=1") +
+      full("שמירת שעה חדשה", "changeAlarm(" + i + ")") +
+      "<small>תזכורות מקומיות מוצגות במאמו כשהיא פתוחה. עריכה ומחיקה לא משנות אירועים ושעונים שכבר יוצאו. סגירה אינה רישום מנה.</small>" +
+      link("מחיקת התזכורת", "dismiss(" + i + ",true)") +
+      link("כל התזכורות", "reminders()"),
+  );
+}
+function openClock(i) {
+  const x = d.alerts[i];
+  if (x.t <= now() || x.t - now() >= 86400000) return alert("בדקי את המועד");
+  location.href =
+    "shortcuts://run-shortcut?name=Mamo%20Alarm&input=text&text=" +
+    encodeURIComponent(time(x.t));
+}
+function changeAlarm(i) {
+  let t = +new Date(val("alarmWhen"));
+  if (!(t > now())) return alert("בחרי שעה עתידית");
+  Object.assign(d.alerts[i], { t, n: 0 });
+  if (save()) {
+    draw();
+    alertTools(i);
+  }
+}
+function snooze(i) {
+  Object.assign(d.alerts[i], { t: now() + 10 * minute, n: 0 });
+  if (save()) go(0);
+}
+const ownerName = (o) => (o === 1 ? "אמא" : "תינוק/ת");
+function meds(o = 0) {
+  let list = (d.meds || []).filter((m) => m.owner === o);
+  sheet(
+    "תרופות · " + ownerName(o),
+    "<div class=grid>" +
+      full("תינוק/ת", "meds(0)") +
+      full("אמא", "meds(1)") +
+      "</div>" +
+      primary("＋ תרופה חדשה", "newMed(" + o + ")") +
+      list
+        .map(
+          (m) =>
+            "<section>" +
+            (m.image
+              ? '<img width=66 alt="תמונה" src="' + m.image + '">'
+              : "") +
+            "<h3>" +
+            esc(m.name) +
+            " · " +
+            esc(m.amount) +
+            "</h3><p>" +
+            esc(m.info) +
+            "</p><small>" +
+            m.start +
+            " — " +
+            (m.until || "ללא תאריך סיום") +
+            "</small>" +
+            (m.archived
+              ? "הופסק המעקב"
+              : full("תיעוד מנה / דילוג", "dose(" + m.id + ")") +
+                link("עריכה", "newMed(" + o + "," + m.id + ")") +
+                link("הפסקת מעקב", "stopMed(" + m.id + ")")) +
+            "</section>",
+        )
+        .join("") +
+      "<h2>היסטוריית תרופות</h2>" +
+      rows(d.events.filter((e) => e.k === 8 && e.owner === o)) +
+      (o === 0 && d.events.some((e) => e.k === 8 && e.owner == null)
+        ? "<h3>רשומות ישנות ללא שיוך</h3><small>בחרי רשומה לשיוך ידני</small>" +
+          rows(d.events.filter((e) => e.k === 8 && e.owner == null))
+        : "") +
+      full("דוח תרופות", "medReport(" + o + ")"),
+  );
+}
+function medReport(o) {
+  reportOptions();
+  $("#who").value = o;
+  $("#category").value = "9";
+}
+function newMed(o, id) {
+  const m = d.meds?.find((x) => x.id === id) || {};
+  sheet(
+    "תרופה · " + ownerName(o),
+    "<form id=medForm>" +
+      field("שם התרופה", "drug", m.name, "text", "required maxlength=80") +
+      field(
+        "מנה ויחידות לפי ההנחיות שקיבלת",
+        "amt",
+        m.amount,
+        "text",
+        "required maxlength=80",
+      ) +
+      field("הוראות נוספות", "info", m.info) +
+      field("תמונה לבחירה", "drugPhoto", "", "file", 'accept="image/*"') +
+      field("מתאריך", "medStart", m.start || day(now()), "date", "required") +
+      field("עד תאריך כולל (רשות)", "medEnd", m.until, "date") +
+      select(
+        "freq",
+        ["לפי הצורך ללא תזכורת", "שעות קבועות בכל יום", "מרווח קבוע בדקות"],
+        m.freq || 0,
+      ) +
+      field(
+        "שעות מופרדות בפסיק או שעת התחלה למרווח",
+        "hours",
+        m.hours || "",
+        "text",
+        'placeholder="08:00, 20:00" dir=ltr',
+      ) +
+      field(
+        "מרווח בדקות",
+        "every",
+        m.every || "",
+        "number",
+        "min=1 max=525600",
+      ) +
+      '<small>הזמנים נקבעים לפי ההנחיות שהזנת. תזכורת למועד הבא תיווצר לאחר תיעוד המנה או הדילוג. שמירת עריכה מחשבת מחדש את המועד הבא.</small><button class="primary full">שמירה</button></form>',
+  );
+  $("#medForm").onsubmit = async (ev) => {
+    ev.preventDefault();
+    let item = {
+      id: id || nextId(),
+      owner: o,
+      name: val("drug").trim(),
+      amount: val("amt").trim(),
+      info: val("info"),
+      start: val("medStart"),
+      until: val("medEnd"),
+      freq: +val("freq"),
+      hours: val("hours").trim(),
+      every: +val("every"),
+      image: m.image,
+    };
+    if (!validMed(item))
+      return alert(
+        "בדקי שם, מנה, תאריכים ושעות בפורמט 08:00. למרווח נדרשת שעת התחלה אחת ומספר דקות.",
+      );
+    let f = $("#drugPhoto").files[0],
+      source = baseline,
+      form = ev.target;
+    if (f)
+      try {
+        let img = await createImageBitmap(f),
+          c = document.createElement("canvas");
+        c.width = 200;
+        c.height = Math.max(
+          1,
+          Math.min(300, Math.round((200 * img.height) / img.width)),
+        );
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        item.image = c.toDataURL("image/jpeg", 0.75);
+        img.close();
+      } catch {
+        return alert("לא ניתן לטעון תמונה");
+      }
+    if (!dlg.open || !form.isConnected || source !== baseline) return;
+    d.meds = (d.meds || []).filter((x) => x.id !== id).concat(item);
+    scheduleMed(item, now() - 1);
+    if (save()) {
+      draw();
+      meds(o);
+    }
+  };
+}
+function validMed(m) {
+  return (
+    m &&
+    Number.isSafeInteger(m.id) &&
+    [0, 1].includes(m.owner) &&
+    typeof m.name === "string" &&
+    m.name.trim() &&
+    typeof m.amount === "string" &&
+    m.amount.trim() &&
+    /^\d{4}-\d\d-\d\d$/.test(m.start) &&
+    Number.isFinite(Date.parse(m.start)) &&
+    (!m.until || (/^\d{4}-\d\d-\d\d$/.test(m.until) && m.until >= m.start)) &&
+    (!m.image || /^data:image\/jpeg;base64,[a-z0-9+/=]+$/i.test(m.image)) &&
+    [0, 1, 2].includes(m.freq) &&
+    (!m.freq ||
+      (typeof m.hours === "string" &&
+        m.hours
+          .split(",")
+          .every((t) => /^([01]\d|2[0-3]):[0-5]\d$/.test(t.trim())) &&
+        (m.freq === 1 ||
+          (!m.hours.includes(",") &&
+            Number.isInteger(m.every) &&
+            m.every > 0 &&
+            m.every <= 525600))))
+  );
+}
+function scheduleMed(m, after) {
+  d.alerts = d.alerts.filter((x) => x.med !== m.id);
+  if (!m.freq || m.archived) return;
+  let t;
+  if (m.freq === 1) {
+    t = Math.min(
+      ...m.hours.split(",").map((h) => {
+        const a = new Date(
+          (m.start > day(after) ? m.start : day(after)) + "T" + h.trim(),
+        );
+        if (+a <= after) a.setDate(a.getDate() + 1);
+        return +a;
+      }),
+    );
+  } else {
+    const start = +new Date(m.start + "T" + m.hours),
+      step = m.every * minute;
+    t = start + Math.max(0, Math.floor((after - start) / step) + 1) * step;
+  }
+  if (Number.isFinite(t) && (!m.until || day(t) <= m.until))
+    d.alerts.push({
+      name: ownerName(m.owner) + " · " + m.name,
+      med: m.id,
+      owner: m.owner,
+      t,
+    });
+}
+function stopMed(id) {
+  let m = d.meds.find((x) => x.id === id);
+  if (!confirm("להפסיק תזכורות לתרופה? ההיסטוריה תישמר.")) return;
+  m.archived = true;
+  scheduleMed(m, now());
+  if (save()) {
+    draw();
+    meds(m.owner);
+  }
+}
+function dose(id, i) {
+  const m = d.meds.find((x) => x.id === id),
+    x = d.alerts.find((y) => y.med === id),
+    last = d.events.find((e) => e.med === id && !e.skipped);
+  sheet(
+    ownerName(m.owner) + " · " + esc(m.name),
+    "<h2>" +
+      esc(m.amount) +
+      "</h2><p>" +
+      esc(m.info) +
+      "</p><small>" +
+      (last
+        ? "מנה אחרונה · " + day(last.t) + " " + time(last.t)
+        : "טרם תועדה מנה") +
+      "</small>" +
+      (x ? "<p>מועד התזכורת · " + date(x.t) + " " + time(x.t) + "</p>" : "") +
+      field("זמן בפועל", "given", dt(now()), "datetime-local", "step=1") +
+      field("הערה", "doseNote") +
+      primary("אישור שניתנה מנה", "recordDose(" + id + ",false)") +
+      full("סימון דילוג", "recordDose(" + id + ",true)"),
+  );
+}
+function recordDose(id, skip) {
+  const m = d.meds.find((x) => x.id === id),
+    t = +new Date(val("given")),
+    x = d.alerts.find((y) => y.med === id);
+  if (
+    !Number.isFinite(t) ||
+    t > now() ||
+    day(t) < m.start ||
+    (m.until && day(t) > m.until)
+  )
+    return alert("בדקי את מועד התיעוד ואת טווח המעקב");
+  if (
+    !skip &&
+    d.events.some(
+      (e) => e.med === id && !e.skipped && Math.abs(e.t - t) < minute,
+    )
+  )
+    return alert("כבר תועדה מנה בדקה הזאת. בדקי את ההיסטוריה.");
+  const linked =
+    x &&
+    confirm(
+      "לשייך את התיעוד לתזכורת של " +
+        date(x.t) +
+        " " +
+        time(x.t) +
+        " ולעבור למועד הבא? ביטול ישמור תיעוד בלבד.",
+    );
+  if (
+    !skip &&
+    d.events.some((e) => e.med === id && !e.skipped && day(e.t) === day(t)) &&
+    !confirm("כבר יש תיעוד למנה של תרופה זו היום. בדקת שזו מנה נפרדת?")
+  )
+    return;
+
+  const e = {
+    k: 8,
+    t,
+    id: nextId(),
+    owner: m.owner,
+    med: id,
+    skipped: skip,
+    kind: ownerName(m.owner) + (skip ? " · דילוג" : " · ניתנה"),
+    note: [m.name, m.amount, val("doseNote")].filter(Boolean).join(" · "),
+  };
+  if (commit(e, undefined, linked ? m : null))
+    toast(skip ? "הדילוג תועד" : "המנה תועדה");
+}
+
+const lots = () => d.lots || [],
+  left = (l) =>
+    money(
+      l.ml -
+        d.events
+          .filter((e) => e.k === 3 && e.lot === l.id)
+          .reduce((n, e) => n + Number(e.ml), 0),
+    );
+const available = () =>
+  lots()
+    .filter((l) => !l.out && left(l) > 0)
+    .sort((a, b) => a.t - b.t);
+function stockFits(e) {
+  const l = lots().find((x) => x.id === e.lot);
+  return (
+    l &&
+    !l.out &&
+    +e.ml > 0 &&
+    e.kind === options[3][0] &&
+    e.t >= l.t &&
+    +e.ml <=
+      money(
+        left(l) +
+          Number(
+            d.events.find((y) => y.id === e.id && y.lot === l.id)?.ml || 0,
+          ),
+      )
+  );
+}
+function stock() {
+  const rows = available(),
+    total = (where) =>
+      money(
+        rows.filter((l) => l.where === where).reduce((s, l) => s + left(l), 0),
+      );
+  sheet(
+    "מלאי חלב",
+    "<section>מקרר · " +
+      total(0) +
+      " מ״ל<br>מקפיא · " +
+      total(1) +
+      " מ״ל</section>" +
+      primary("הוספת מנה", "newLot()") +
+      d.events
+        .filter(
+          (e) =>
+            e.k === 4 && +e.ml > 0 && !lots().some((l) => l.source === e.id),
+        )
+        .slice(0, 4)
+        .map((e) =>
+          full(
+            "מהשאיבה ב־" +
+              date(e.t) +
+              " " +
+              time(e.t) +
+              " · " +
+              Number(e.ml) +
+              " מ״ל",
+            "newLot(" + e.id + ")",
+          ),
+        )
+        .join("") +
+      "<small>מנות לפי שעת השאיבה. המלאי מנוהל בנפרד מעריכת שאיבות.</small>" +
+      rows
+        .map(
+          (l, i) =>
+            "<section><b>" +
+            (i === 0 ? "הוותיקה ביותר · " : "") +
+            left(l) +
+            " מ״ל · " +
+            (l.where ? "מקפיא" : "מקרר") +
+            "</b><p>" +
+            date(l.t) +
+            " " +
+            time(l.t) +
+            "</p>" +
+            full("תיעוד בקבוק מהמנה", "useLot(" + l.id + ")") +
+            link(
+              "העברה ל" + (l.where ? "מקרר" : "מקפיא"),
+              "moveLot(" + l.id + ")",
+            ) +
+            link("הוצאה מהמלאי", "moveLot(" + l.id + ",true)") +
+            "</section>",
+        )
+        .join(""),
+  );
+}
+function newLot(id) {
+  const e = d.events.find((x) => x.id === id);
+  sheet(
+    "מנה חדשה",
+    field(
+      "שעת השאיבה",
+      "lotTime",
+      dt(e?.t || now()),
+      "datetime-local",
+      "step=1",
+    ) +
+      field("כמות במ״ל", "lotML", e?.ml || "", "number", "min=0 step=any") +
+      select("where", ["מקרר", "מקפיא"], 0) +
+      primary("הוספה", "addLot(" + (id || 0) + ")"),
+  );
+}
+function addLot(source) {
+  const ml = +val("lotML"),
+    t = +new Date(val("lotTime"));
+  if (
+    !(ml > 0 && ml <= 100000 && t <= now()) ||
+    (source && lots().some((l) => l.source === source))
+  )
+    return alert("בדקי את השעה והכמות או אם המנה כבר נוספה");
+  (d.lots ??= []).push({ id: nextId(), where: +val("where"), ml, t, source });
+  if (save()) stock();
+}
+function moveLot(id, out = false) {
+  let l = lots().find((x) => x.id === id);
+  if (out) {
+    if (!confirm("להוציא את היתרה מהמלאי?")) return;
+    l.out = true;
+  } else l.where = 1 - l.where;
+  if (save()) stock();
+}
+function useLot(id) {
+  const l = lots().find((x) => x.id === id);
+  sheet(
+    "בקבוק מהמלאי",
+    field(
+      "כמות במ״ל · עד " + left(l),
+      "lotUse",
+      left(l),
+      "number",
+      "step=any",
+    ) + primary("שמירה והפחתה מהמלאי", "drink(" + id + ")"),
+  );
+}
+function drink(id) {
+  const e = {
+    k: 3,
+    t: now(),
+    id: nextId(),
+    ml: +val("lotUse"),
+    kind: options[3][0],
+    lot: id,
+  };
+  if (!stockFits(e)) return alert("בדקי את היתרה ואת הכמות");
+  if (commit(e)) saved(e);
+}
+function mother() {
+  sheet(
+    "בשבילי",
+    full("התרופות שלי", "meds(1)") +
+      full("מים", "edit(11)") +
+      full("מצב רוח והחלמה", "edit(12)") +
+      full(
+        "דוח אישי",
+        "reportOptions();document.querySelector('#who').value=1",
+      ) +
+      rows(d.events.filter(adults).slice(0, 15)),
+  );
+}
+function clinic() {
+  let growth = d.events
+    .filter((e) => e.k === 6 && e.measure)
+    .slice(0, 8)
+    .reverse();
+  sheet(
+    "טיפת חלב",
+    primary("מדידה חדשה", "measure()") +
+      full(
+        "תיעוד חיסון",
+        "edit(13);document.querySelector('#note').value='חיסון · '",
+      ) +
+      full("חום", "edit(7)") +
+      full("תורים ותזכורות", "reminders()") +
+      "<label>שאלות לביקור הבא<textarea id=questions>" +
+      esc(d.questions) +
+      "</textarea></label>" +
+      full(
+        "שמירת שאלות",
+        "d.questions=val('questions');if(save())toastClose()",
+      ) +
+      (growth.length
+        ? ["משקל בק״ג", "אורך בס״מ", "היקף ראש בס״מ"]
+            .map((s, i) => {
+              let a = growth.filter((e) => e.measure[i] > 0);
+              return a.length
+                ? "<h3>" +
+                    s +
+                    "</h3><div class=chart>" +
+                    a
+                      .map(
+                        (e) =>
+                          '<div class="grow center"><small>' +
+                          Number(e.measure[i]) +
+                          '</small><div class=bar style="height:' +
+                          (85 * e.measure[i]) /
+                            Math.max(...a.map((x) => x.measure[i])) +
+                          'px"></div><small>' +
+                          day(e.t).slice(5) +
+                          "</small></div>",
+                      )
+                      .join("") +
+                    "</div>"
+                : "";
+            })
+            .join("")
+        : "") +
+      rows(d.events.filter((e) => [6, 7, 13].includes(e.k)).slice(0, 15)),
+  );
+}
+function toastClose() {
+  dlg.close();
+  draw();
+  toast("נשמר");
+}
+function measure(id) {
+  const e = d.events.find((x) => x.id === id);
+  sheet(
+    "מדידות גדילה",
+    field("מתי", "measured", dt(e?.t || now()), "datetime-local", "step=1") +
+      ["משקל בק״ג", "אורך בס״מ", "היקף ראש בס״מ"]
+        .map((s, i) =>
+          field(s, "g" + i, e?.measure[i] || "", "number", "min=0 step=any"),
+        )
+        .join("") +
+      primary("שמירה", "storeMeasure(" + (id || 0) + ")") +
+      (id ? link("מחיקה", "removeEntry(" + id + ")") : ""),
+  );
+}
+function storeMeasure(id) {
+  let measure = [0, 1, 2].map((i) => +val("g" + i)),
+    t = +new Date(val("measured"));
+  if (!measure.some(Boolean) || measure.some((v) => v < 0) || !(t <= now()))
+    return alert("בדקי ערכים ושעה");
+  let e = {
+    id: id || nextId(),
+    k: 6,
+    t,
+    measure,
+    note: measure
+      .map((n, i) => (n ? n + [" ק״ג", " ס״מ אורך", " ס״מ היקף ראש"][i] : ""))
+      .filter(Boolean)
+      .join(" · "),
+  };
+  let old = d.events.find((x) => x.id === id);
+  if (commit(e)) saved(e, old);
+}
+function handover() {
+  let txt = ["סיכום משמרת · " + date(now()) + " " + time(now())];
+  for (const k of [0, 3, 1, 2]) {
+    const e = last(k),
+      r = d.run[k];
+    if (r) txt.push(names[k] + " · טיימר פתוח מ־" + time(r.t));
+    if (e)
+      txt.push(
+        names[k] +
+          " · " +
+          date(e.t) +
+          " " +
+          time(e.t) +
+          " · " +
+          details({ ...e, note: "" }),
+      );
+  }
+  txt.push(
+    "במלאי " + money(available().reduce((s, l) => s + left(l), 0)) + " מ״ל",
+  );
+  let med = d.events.find((e) => e.k === 8 && e.owner === 0 && !e.skipped);
+  if (med)
+    txt.push(
+      "תיעוד תרופה אחרון · " +
+        date(med.t) +
+        " " +
+        time(med.t) +
+        " " +
+        (med.note || ""),
+    );
+  d.alerts
+    .filter((x) => x.owner === 0)
+    .forEach((x) =>
+      txt.push("תזכורת · " + x.name + " " + date(x.t) + " " + time(x.t)),
+    );
+  sheet(
+    "החלפת משמרת",
+    "<small>בדקי את המידע לפני שיתוף. הסיכום כולל תיעוד תרופות של התינוק ותזכורות שמסומנות עבורו.</small><pre>" +
+      esc(txt.join("\n")) +
+      "</pre>" +
+      primary("שיתוף הסיכום", "shareText()"),
+  );
+}
+function insights(es) {
+  const f = es.filter((e) => [0, 3].includes(e.k)).sort((x, y) => x.t - y.t);
+  const count = (s) => events(s, s).filter((e) => [0, 3].includes(e.k)).length;
+  const max = es
+    .filter((e) => e.k === 2)
+    .flatMap((e) => e.parts.map((p) => p.end - p.t))
+    .reduce((x, y) => Math.max(x, y), 0);
+  return (
+    "<section><h3>מה תועד?</h3><p>האכלות ביום הנבחר · " +
+    count(sel) +
+    " לעומת " +
+    count(move(-1)) +
+    " ביום הקודם</p><p>מרווח ממוצע בין התחלות האכלה · " +
+    (f.length > 1 ? len((f.at(-1).t - f[0].t) / (f.length - 1)) : "—") +
+    "</p><p>רצף שינה ארוך · " +
+    (max ? len(max) : "—") +
+    "</p></section>"
+  );
+}
+
+let waitingWorker;
+function offerUpdate(reg) {
+  const w = reg.waiting;
+  if (!w || !navigator.serviceWorker.controller) return;
+  waitingWorker = w;
+  if (page === 3 && !dlg.open) draw();
+}
+async function installShell() {
+  if (!("serviceWorker" in navigator) || location.protocol === "file:") return;
+  try {
+    const reg = await navigator.serviceWorker.register("./sw.js", {
+      updateViaCache: "none",
+    });
+    offerUpdate(reg);
+    reg.addEventListener("updatefound", () => {
+      const worker = reg.installing;
+      worker?.addEventListener("statechange", () => {
+        if (worker.state === "installed")
+          setTimeout(() => offerUpdate(reg), 150);
+      });
+    });
+    if (reg.active) reg.update().catch(() => {});
+  } catch {
+    console.warn("Offline support unavailable");
+  }
+}
+async function updateNow() {
+  const reg = await navigator.serviceWorker?.getRegistration();
+  if (!reg) return alert("עדכון זמין רק בגרסה המותקנת מהאתר.");
+  try {
+    await reg.update();
+  } catch {
+    return alert("אין חיבור לעדכונים כרגע");
+  }
+  offerUpdate(reg);
+  if (!waitingWorker)
+    return alert(
+      reg.installing
+        ? "העדכון בהורדה. נסי שוב בעוד רגע."
+        : "אין עדכון ממתין כרגע.",
+    );
+  if (!confirm("להפעיל את העדכון ולפתוח מחדש? מומלץ לשמור גיבוי לפני עדכון."))
+    return;
+  navigator.serviceWorker.addEventListener(
+    "controllerchange",
+    () => location.reload(),
+    { once: true },
+  );
+  waitingWorker.postMessage("activate");
+}
+
+function bootApp() {
+  let raw;
+  try {
+    raw = localStorage.getItem(key);
+    loadState(raw);
+  } catch {
+    return recover(raw);
+  }
+  night.onchange = draw;
+  setInterval(tick, 500);
+  draw();
+  if (raw === null) welcome();
+  window.addEventListener("storage", (e) => {
+    if (!e.key || e.key === key) refresh();
+  });
+  window.addEventListener("pageshow", refresh);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refresh();
+  });
+}
+bootApp();
+installShell();
+</script></html>
