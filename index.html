@@ -1,5 +1,5 @@
 
-<!doctype html><html lang="he" dir="rtl"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mamo Beta</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#241729"><meta name="apple-mobile-web-app-title" content="Mamo Beta"><link rel=manifest href="manifest.webmanifest"><link rel="icon" sizes="32x32" type="image/png" href="./icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><meta name=apple-mobile-web-app-capable content=yes>
+<!doctype html><html lang="he" dir="rtl"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mamo Beta</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#241729"><meta name="apple-mobile-web-app-title" content="Mamo"><link rel=manifest href="manifest.webmanifest"><link rel="icon" sizes="32x32" type="image/png" href="./icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><meta name=apple-mobile-web-app-capable content=yes>
 <style>* {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
@@ -906,6 +906,36 @@ body:not(.front){padding-top:env(safe-area-inset-top)}
 body:not(.front) header{margin-inline:-1px}
 body:not(.front) header button{border:0;background:transparent;color:var(--ink);padding:9px}
 }
+
+.acts button.hit,.acts .live.hit:has(small),.sides button.side{height:auto;min-height:82px;padding:7px 3px;line-height:1.15}
+.sides button.side small,.acts button.hit small{display:block;font:500 clamp(12px,3.45vw,15px)/1.32 Rubik,Arial,sans-serif;color:inherit;opacity:.94;white-space:normal;overflow-wrap:anywhere}
+.acts .hit svg{height:28px;width:28px}
+.acts .waterTile{display:grid;gap:5px;min-width:0}
+.acts .waterTile .cup{height:auto;min-height:44px;font-size:15px;background:var(--go);color:var(--goink)}
+.waterSummary{display:flex;align-items:center;justify-content:center;gap:22px;margin:15px 0}
+.waterSummary strong{font-size:24px}
+.flask{display:inline-block;position:relative;width:46px;height:79px;border:2px solid #6dbad2;background:#89d6f329;border-radius:16px 16px 12px 12px;margin-top:9px}
+.flask:before{content:"";position:absolute;left:22%;width:56%;top:-9px;height:8px;background:#6dbad2;border-radius:4px}
+.flask i{position:absolute;inset:auto 0 0;background:linear-gradient(#91e5fb,#399fcc);border-radius:inherit}
+.waterTile .flask{height:23px;width:15px;border-width:1px;margin-top:5px}
+.waterTile .flask:before{height:4px;top:-4px}
+.pumpRing{--rem:100%;width:180px;aspect-ratio:1;display:grid;place-items:center;background:conic-gradient(var(--go) var(--rem),var(--card) 0);border-radius:50%;margin:16px auto}
+.pumpRing bdi{display:grid;place-items:center;width:90%;height:90%;border-radius:50%;background:var(--card);font:600 38px Fredoka,Arial;direction:ltr}
+#bothPump[hidden],#onePump[hidden]{display:none}
+#bothPump input{text-align:center}
+.step button:disabled{opacity:.25}
+.sky.compact32{height:clamp(290px,calc(100svh - 495px),460px)}
+@media(min-height:701px){.compact32 .mid{bottom:61px}.compact32 .land{height:81px}}
+.deck .notice{margin:6px 0}
+.medCard{padding:12px 14px;margin:7px 0;text-align:right;overflow-wrap:anywhere}
+.medCard .medWhen{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;justify-content:space-between;background:none;color:inherit;width:100%;padding:0;box-shadow:none;font-size:17px}
+.medWhen strong{display:flex;align-items:center;gap:6px}
+.medWhen svg{height:27px;width:27px;flex:none}
+.medCard>small{display:block;line-height:1.5}
+.medCard .segments{margin-top:8px}
+.medCard .segments button{min-height:44px;margin:0;padding:6px;font-size:14px}
+.dueMed{border:2px solid var(--go)}
+.moreMeds summary{padding:12px}
 </style><header></header><main></main><nav></nav><dialog></dialog><div id=toast role=status hidden></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="i-bottle" viewBox="0 0 32 32"><path d="M13 3h6v4h-6zM11 8h10l1 4H10zM10 13h12v13a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3zM10 18h5M10 23h5"/></symbol>
   <symbol id="i-diaper" viewBox="0 0 32 32"><path d="M4 8h24v5c-6 0-8 5-8 11h-8C12 18 10 13 4 13zM8 8v5M24 8v5"/></symbol>
@@ -1253,6 +1283,7 @@ function finish(k, end = now()) {
   const result = { ...e, end, parts };
   if (!commit(result, k)) return;
   if (k === 4) {
+    if(e.target)return pumpAmount(result);
     edit(k, e.id);
     $("#editForm").insertAdjacentHTML(
       "afterbegin",
@@ -1260,7 +1291,7 @@ function finish(k, end = now()) {
     );
   } else saved(result, null, e);
 }
-function commit(e, ending, advance) {
+function commit(e, ending, advance, newLot) {
   if (e.lot && !stockFits(e)) {
     alert("בדקי את הכמות, שעת השאיבה ויתרת המנה");
     return false;
@@ -1283,6 +1314,7 @@ function commit(e, ending, advance) {
       advance,
       Math.max(now(), d.alerts.find((x) => x.med === advance.id).t),
     );
+  if(newLot)(d.lots??=[]).push(newLot)
   if (ending != null) delete d.run[ending];
   e.updated = now();
   d.events = d.events.filter((x) => x.id !== e.id);
@@ -1393,7 +1425,7 @@ function details(e) {
           .filter(Boolean)
           .join(" · ")
       : "",
-    e.parts ? "סה״כ " + len(span(e)) : "",
+    e.parts && !(e.k===4&&e.end===e.t) ? "סה״כ " + len(span(e)) : "",
     e.ml ? e.ml + " מ״ל" : "",
     e.note,
   ]
@@ -1519,6 +1551,8 @@ function more(back = false) {
   );
 }
 function pick(k) {
+  if(k===11)return waterView();
+  if(k===4)return pumpView();
   if (d.run[k]) {
     dlg.close();
     return goActive();
@@ -1700,7 +1734,7 @@ function edit(k, id) {
     }
     if (t > now() || end > now() || end < t)
       return alert("בדקי את סדר הזמנים ושהשעות אינן בעתיד");
-    if (timed && k !== 0 && end === t)
+    if (timed && k !== 0 && k!==4 && end === t)
       return alert("בחרי שעת סיום מאוחרת מההתחלה");
     if (timed) {
       x.parts = [{ t, end, i: 0 }];
@@ -2277,7 +2311,7 @@ async function profileSave() {
 }
 function settings() {
   return (
-    "<div class=line><h1>הגדרות</h1><small dir=ltr>Mamo 3.1.1 · בטא</small></div><section>" +
+    "<div class=line><h1>הגדרות</h1><small dir=ltr>Mamo 3.2.0 · בטא</small></div><section>" +
     full(
       waitingWorker ? "עדכון מוכן · פתיחה מחדש" : "בדיקה לעדכון גרסה",
       "updateNow()",
@@ -2320,11 +2354,11 @@ function customize() {
     ) +
       "<small>בחרי מה יופיע וסדרי לפי הנוחות שלך. טיימר פתוח נשאר מוצג עד לסיומו.</small>" +
       [
-        ...d.order,
-        ...names.map((_, i) => i).filter((i) => !d.order.includes(i)),
+        ...homeOrder(),
+        ...names.map((_, i) => i).filter((i) => !homeOrder().includes(i)),
       ]
         .map((k) => {
-          let j = d.order.indexOf(k);
+          let j = homeOrder().indexOf(k);
           return (
             '<div class="row gap"><span class=grow>' +
             names[k] +
@@ -2338,7 +2372,8 @@ function customize() {
   );
 }
 function reorder(k, up) {
-  let j = d.order.indexOf(k);
+  d.order=homeOrder();d.custom32=true;
+  let j = homeOrder().indexOf(k);
   if (j < 0) d.order.push(k);
   else {
     d.order.splice(j, 1);
@@ -2993,6 +3028,7 @@ function draw() {
 }
 let previous = 0;
 function tick() {
+  pumpTick();
   document.querySelectorAll("[data-run]").forEach((el) => {
     const e = d.run[el.dataset.run];
     if (e) el.textContent = clock(span(e));
@@ -3011,8 +3047,10 @@ function tick() {
     previous = t;
     themeMoon();
     if (old && !page && !dlg.open) {
+      const openMeds=$(".moreMeds")?.open;
       sel = day(now());
       draw();
+      if(openMeds&&$(".moreMeds"))$(".moreMeds").open=true;
     }
   }
 }
@@ -3137,7 +3175,7 @@ function privacy() {
     `<h2>יומן אישי במכשיר</h2><p>היומן והתמונה נשמרים באחסון המקומי של האפליקציה. כל מי שיכול לפתוח אותה במכשיר יכול לראות אותם. ספק האחסון מקבל בקשות לטעינת האתר, כולל כתובת IP. האפליקציה אינה שולחת אליו את הרשומות.</p>
  <h2>מעבר בין מכשירים</h2><p>לפני מחיקה או מעבר לכתובת אחרת, צרי גיבוי בהגדרות. הקובץ כולל את המידע האישי ואינו מוצפן. שמרי אותו במקום פרטי. סיכום לשיתוף כולל נתונים מצטברים בלבד.</p>
  <h2>תזכורות</h2><p>התזכורות מוצגות בתוך האפליקציה. אפשר לייצא אירוע ליומן המכשיר. עדכונים ומחיקות ב־Mamo אינם משנים אירועים שכבר ייצאת.</p>
- <h2>בחינם, באהבה</h2><p>מאמו נולדה כשאבא טרי רצה להקל על אמא אחת. היום היא כאן בשביל כולכן ♡</p><small>גרסה 3.1.1 · כלי לתיעוד אישי בלבד</small>` +
+ <h2>בחינם, באהבה</h2><p>מאמו נולדה כשאבא טרי רצה להקל על אמא אחת. היום היא כאן בשביל כולכן ♡</p><small>גרסה 3.2.0 · כלי לתיעוד אישי בלבד</small>` +
       b("מחיקת הנתונים מהמכשיר", "eraseLocal()", "link full"),
   );
 }
@@ -3208,6 +3246,8 @@ function saved(e, old, run) {
       b("ביטול", "revert()", "soft") +
       "</div>",
   );
+  if(!old && [0,4].includes(e.k) && d.drinkPrompt && !d.hideMom)
+    node.insertAdjacentHTML("afterbegin",'<div>זמן לשתות מים? '+b('שתיתי 250 מ״ל','drinkWater(250)','soft')+'</div>');
   clearTimeout(timer);
   timer = setTimeout(() => (node.hidden = true), 7500);
 }
@@ -3237,6 +3277,7 @@ function fastBottle(ml, kind) {
   if (commit(e)) saved(e);
 }
 function runMenu(k) {
+  if(k===4 && d.run[4]?.target)return pumpView();
   sheet(names[k], controls(k) + full("תיקון שעת התחלה", "fixStart(" + k + ")"));
 }
 function fixStart(k) {
@@ -3373,9 +3414,10 @@ function extras(){
 }
 function home(){
  const nurse=d.run[0],sleep=d.run[2],l=last(0,3),prev=last(0),nap=last(2),diaper=last(1),btl=last(3)
- const order=[...new Set([...d.order,...Object.keys(d.run).map(Number)])].filter(k=>!d.hideMom||![11,12].includes(k))
+ const order=[...new Set([...homeOrder(),...Object.keys(d.run).map(Number)])].filter(k=>!d.hideMom||![11,12].includes(k))
  const active=nurse||sleep, name=esc(d.baby||(d.gender===1?'התינוק':'התינוקת')),boy=d.gender===1
  const sky=$('#art').content.firstElementChild.cloneNode(true)
+ if(order.length>4)sky.classList.add('compact32')
  sky.classList.add(nurse?'nursing':sleep?'sleeping':'awake')
  sky.querySelector('#stars').innerHTML=Array.from({length:31},(_,i)=>'<circle cx="'+(i*137%391+5)+'" cy="'+(i*73%227+9)+'" r="'+(1+i%3*.45)+'" opacity=".45"/>').join('')+[[50,99],[326,76],[377,188],[92,36],[294,22]].map(([x,y])=>'<path transform="translate('+x+' '+y+')" d="M0-9Q1-1 9 0Q1 1 0 9Q-1 1-9 0Q-1-1 0-9"/>').join('')
  const put=(id,s)=>sky.querySelector('#'+id).innerHTML=s
@@ -3388,12 +3430,10 @@ function home(){
  }else put('num',nightActive()?'לילה טוב':'יום נעים')
  sky.querySelector('#num').className=active?'clock':!l||elapsed<1?'word':''
  put('sub',active?'התחלה ב־'+time(active.t):l?'ב־'+time(l.t)+' · '+esc(details({...l,note:''}).split(" · סה״כ")[0]||names[l.k]):'בחרי פעולה כדי להתחיל')
- const fact=(ic,title,v,fn)=>b(symbol(ic)+'<span><small>'+title+'</small><b>'+v+'</b></span>',fn)
- const facts='<div class=facts>'+fact(sleep?'bottle':'sleep',sleep?'האכלה אחרונה':nap?(boy?'ער כבר':'ערה כבר'):'שינה',sleep?(l?ago(l.t):'טרם תועדה'):nap?len(Math.max(0,now()-nap.end)):'טרם תועדה','go(1)')+fact('diaper','חיתול',diaper?ago(diaper.t).replace(" 0 דק׳",""):'טרם תועד','pick(1)')+'</div>'
  const sideUI='<div class=sides>'+sides.map((side,i)=>{
  let p=nurse?.parts.at(-1),on=p?.i===i&&!p.end,next=!nurse&&prev&&prev.parts.at(-1).i!==i
  let text=nurse?(on?'סיום':p.i===i?'המשך':'מעבר')+' · <bdi data-side="'+i+'"></bdi>':next?'הצד הבא':prev?'צד אחרון':'להתחיל'
- return b('<b>'+side+'</b><span>'+text+'</span>','tapSide('+i+')','side '+(on?'on':next?'next':''))
+ return b('<b>'+side+'</b><span>'+text+'</span>'+sideLast(i),'tapSide('+i+')','side '+(on?'on':next?'next':''))
  }).join('')+'</div>'
  let tiles='',grid=[]
  function flush(){
@@ -3404,14 +3444,14 @@ function home(){
  if(k===0){flush();tiles+=sideUI;continue}
  let ic=['nurse','diaper','sleep','bottle','pump','bath','grow','temp','med','note','note','pee','note','grow'][k]
  let r=d.run[k],title=r?(k===2?'סיום שינה':'סיום שאיבה'):k===2?(boy?'נרדם':'נרדמה'):names[k]
- grid.push(b(symbol(ic)+title+(r&&k===4?'<small data-run="4"></small>':''),r?'finish('+k+')':'pick('+k+')','hit '+(r?'live':' ')))
+ grid.push(action32(k,ic,title,r))
  if(grid.length===3)flush()
  }
  flush()
  const tools=Object.values(d.run).map(e=>link(names[e.k]+' · השהיה ועריכה','runMenu('+e.k+')')).join('')
  const f=feed(),suggest=sleep&&f&&f.t>sleep.t&&f.t>(d.ignoreSleep||0)
  const quickRepeat=order.includes(3)&&+btl?.ml>0&&Number.isFinite(+btl.ml)&&options[3].includes(btl.kind)?link('שוב · '+esc(btl.kind)+' '+Number(btl.ml)+' מ״ל','fastBottle('+Number(btl.ml)+','+options[3].indexOf(btl.kind)+')'):''
- return sky.outerHTML+'<div class=deck>'+nextNotice()+facts+tiles+'<div class=rail>'+tools+'</div>'+
+ return sky.outerHTML+'<div class=deck>'+medicineCards()+nextNotice()+tiles+'<div class=rail>'+tools+'</div>'+
  (suggest?full('לסיים שינה בתחילת ההאכלה ב־'+time(f.t)+'?','finish(2,'+f.t+')')+link('להשאיר','d.ignoreSleep='+f.t+';save();draw()'):'')+
  '<div class="line shortcuts">'+quickRepeat+link('＋ בדיעבד','more(true)')+link('דוח לאחות','reportOptions()')+'</div>'+daily()+'<div class=line><h3>פעולות אחרונות</h3>'+link('ליומן','go(1)')+'</div><section>'+rows(d.events.filter(e=>!d.hideMom||!adults(e)).slice(0,4))+'</section></div>'
 }
@@ -3475,9 +3515,9 @@ function scheduleLater(id, n) {
 }
 function nextNotice() {
   const next = d.alerts
-    .filter((x) => !(d.hideMom && x.owner === 1))
+    .filter((x) => !x.med && !(d.hideMom && x.owner === 1))
     .sort((a, b) => a.t - b.t)[0];
-  if (!next) return due();
+  if (!next) return d.alerts.some(x=>x.med && !(d.hideMom&&x.owner===1)) ? "" : due();
   const delta = next.t - now();
   return b(
     "🔔 " +
@@ -3536,6 +3576,7 @@ function openClock(i) {
 function changeAlarm(i) {
   let t = +new Date(val("alarmWhen"));
   if (!(t > now())) return alert("בחרי שעה עתידית");
+  delete d.alerts[i].originalTime;
   Object.assign(d.alerts[i], { t, n: 0 });
   if (save()) {
     draw();
@@ -3543,6 +3584,7 @@ function changeAlarm(i) {
   }
 }
 function snooze(i) {
+  if(d.alerts[i].med)d.alerts[i].originalTime??=d.alerts[i].t;
   Object.assign(d.alerts[i], { t: now() + 10 * minute, n: 0 });
   if (save()) go(0);
 }
@@ -3760,6 +3802,7 @@ function dose(id, i) {
         : "טרם תועדה מנה") +
       "</small>" +
       (x ? "<p>מועד התזכורת · " + date(x.t) + " " + time(x.t) + "</p>" : "") +
+      (Number.isFinite(x?.originalTime)&&Math.abs(x.originalTime)<8e15?'<p>מועד מקורי · '+date(x.originalTime)+' '+time(x.originalTime)+'</p>':'')+
       field("זמן בפועל", "given", dt(now()), "datetime-local", "step=1") +
       field("הערה", "doseNote") +
       primary("אישור שניתנה מנה", "recordDose(" + id + ",false)") +
@@ -3965,7 +4008,7 @@ function mother() {
   sheet(
     "בשבילי",
     full("התרופות שלי", "meds(1)") +
-      full("מים", "edit(11)") +
+      full("מים", "waterView()") +
       full("מצב רוח והחלמה", "edit(12)") +
       full(
         "דוח אישי",
@@ -4121,6 +4164,545 @@ function insights(es) {
     "</p><p>רצף שינה ארוך · " +
     (max ? len(max) : "—") +
     "</p></section>"
+  );
+}
+
+function homeOrder() {
+  const a = d.order;
+  return !d.custom32 && a.join() === "0,3,1,2" ? [...a, 4, 11] : [...a];
+}
+function recentTime(t) {
+  const mins = Math.floor((now() - t) / minute);
+  return mins < 1
+    ? "עכשיו"
+    : mins < 60
+      ? "לפני " + mins + " דק׳"
+      : "לפני <bdi>" +
+        Math.floor(mins / 60) +
+        ":" +
+        pad(mins % 60) +
+        "</bdi> שע׳";
+}
+function sideLast(i) {
+  const e = d.events.find((x) => x.k === 0 && x.parts.some((p) => p.i === i));
+  if (!e) return "";
+  const t = e.parts.filter((p) => p.i === i).at(-1).t;
+  return (
+    "<small>" +
+    time(t) +
+    " · " +
+    len(span(e, i)) +
+    "<br>" +
+    recentTime(t) +
+    "</small>"
+  );
+}
+function awake32(t) {
+  const mins = Math.max(0, Math.floor((now() - t) / minute));
+  return mins < 1
+    ? "מעכשיו"
+    : mins < 60
+      ? mins + " דק׳"
+      : "<bdi>" + Math.floor(mins / 60) + ":" + pad(mins % 60) + "</bdi> שע׳";
+}
+function action32(k, ic, title, r) {
+  if (k === 11) return waterTile();
+  let e = d.events.find(
+    (x) => x.k === k && !x.skipped && !(d.hideMom && adults(x)),
+  );
+  let info = "";
+  if (r && k === 4) {
+    title = r.target ? "שאיבה" : "סיום שאיבה";
+    info = r.target ? "<bdi data-pump></bdi>" : '<bdi data-run="4"></bdi>';
+  } else if (r)
+    info =
+      (r.parts.at(-1).end ? "בהשהיה · " : "") +
+      time(r.t) +
+      '<br><bdi data-run="' +
+      k +
+      '"></bdi>';
+  else if (!e && [1, 2].includes(k)) info = k === 2 ? "טרם תועדה" : "טרם תועד";
+  else if (e) {
+    let extra =
+      [3, 4].includes(k) && +e.ml > 0
+        ? Number(e.ml) + " מ״ל"
+        : k === 1
+          ? esc(e.kind)
+          : k === 8
+            ? e.owner === 1
+              ? "אמא"
+              : e.owner === 0
+                ? "תינוק/ת"
+                : ""
+            : "";
+    info =
+      k === 2
+        ? "<bdi>" +
+          time(e.t) +
+          "–" +
+          time(e.end) +
+          "</bdi><br>" +
+          (d.gender === 1 ? "ער " : "ערה ") +
+          awake32(e.end)
+        : time(e.t) + (extra ? " · " + extra : "") + "<br>" + recentTime(e.t);
+  }
+  let fn =
+    r && !(k === 4 && r.target) ? "finish(" + k + ")" : "pick(" + k + ")";
+  return b(
+    symbol(ic) + title + (info ? "<small>" + info + "</small>" : ""),
+    fn,
+    "hit " + (r ? "live" : ""),
+  );
+}
+function waterStats() {
+  const today = day(now()),
+    ml = money(
+      d.events.reduce(
+        (s, e) =>
+          s +
+          (e.k === 11 && day(e.t) === today && +e.ml > 0 ? Number(e.ml) : 0),
+        0,
+      ),
+    );
+  const goal =
+    Number.isInteger(d.waterGoal) && d.waterGoal > 0 ? d.waterGoal : 0;
+  return { ml, goal, pct: goal ? Math.floor((ml * 100) / goal) : 0 };
+}
+function flask(pct) {
+  return (
+    '<span class="flask" aria-hidden="true"><i style="height:' +
+    Math.min(100, pct) +
+    '%"></i></span>'
+  );
+}
+function waterTile() {
+  const { ml, goal, pct } = waterStats(),
+    e = last(11);
+  return (
+    '<div class="waterTile">' +
+    b(
+      flask(pct) +
+        "מים לאמא<small>" +
+        ml +
+        (goal ? " מתוך " + goal : "") +
+        " מ״ל" +
+        (goal ? " · " + pct + "%" : "") +
+        (e ? "<br>" + time(e.t) + " · " + recentTime(e.t) : "") +
+        "</small>",
+      "waterView()",
+      "hit",
+    ) +
+    b("＋ 250 מ״ל", "drinkWater(250)", "cup") +
+    "</div>"
+  );
+}
+function drinkWater(ml) {
+  const e = { k: 11, id: nextId(), t: now(), ml };
+  if (commit(e)) saved(e);
+}
+function waterView() {
+  const { ml, goal, pct } = waterStats();
+  sheet(
+    "מים לאמא",
+    '<div class="waterSummary">' +
+      flask(pct) +
+      "<div><strong>" +
+      ml +
+      " מ״ל היום</strong><br>" +
+      (goal ? pct + "% מתוך " + goal + " מ״ל" : "אפשר להגדיר יעד אישי") +
+      "</div></div>" +
+      '<div class="tags amounts">' +
+      [150, 250, 500, 750]
+        .map((n) => b("＋ " + n, "drinkWater(" + n + ")"))
+        .join("") +
+      "</div><small>לחיצה רושמת שתייה במ״ל עכשיו</small>" +
+      full("כמות או שעה אחרת", "edit(11)") +
+      field(
+        "יעד יומי במ״ל · ריק לביטול",
+        "goalWater",
+        goal || "",
+        "number",
+        "min=1 inputmode=numeric",
+      ) +
+      "<label class=row><input type=checkbox id=drinkPrompt " +
+      (d.drinkPrompt ? "checked" : "") +
+      "> להזכיר לי לשתות בסיום הנקה או שאיבה</label>" +
+      primary("שמירת הגדרות", "waterPrefs()") +
+      link("סידור הבית", "customize()"),
+  );
+}
+function waterPrefs() {
+  const n = +val("goalWater");
+  if (
+    $("#goalWater").validity.badInput ||
+    (val("goalWater") && (!Number.isSafeInteger(n) || n < 1))
+  )
+    return alert("הזיני יעד חיובי במ״ל");
+  d.waterGoal = n;
+  d.drinkPrompt = $("#drinkPrompt").checked;
+  if (save()) {
+    dlg.close();
+    draw();
+    toast("ההגדרות נשמרו");
+  }
+}
+let pumpSound,
+  soundedId,
+  endingPump = false;
+function pumpView() {
+  const e = d.run[4];
+  if (e && !e.target) return runMenu(4);
+  if (!e) {
+    const n = Number(d.pumpMinutes) || 15;
+    sheet(
+      symbol("pump") + " שאיבה",
+      '<p>כמה דקות לשאוב?</p><div class="segments times">' +
+        [10, 15, 20, 30]
+          .map((x) =>
+            b(
+              x,
+              "chooseChip(this);$('#minutesPump').value=" + x,
+              "",
+              'aria-pressed="' + (x === n) + '"',
+            ),
+          )
+          .join("") +
+        "</div>" +
+        field(
+          "משך בדקות",
+          "minutesPump",
+          n,
+          "number",
+          "min=1 max=720 inputmode=numeric oninput=\"document.querySelectorAll('.times button').forEach(x=>x.setAttribute('aria-pressed',x.textContent===this.value))\"",
+        ) +
+        primary("התחלת שאיבה", "pumpStart()") +
+        full("כבר שאבתי · הזנת כמות", "pumpAmount()") +
+        "<small>צליל הסיום זמין כשהאפליקציה פתוחה והשמע פעיל.</small>",
+    );
+    return;
+  }
+  const paused = !!e.parts.at(-1).end;
+  sheet(
+    "שאיבה · " + (paused ? "בהשהיה" : "זמן שנותר"),
+    '<div class="pumpRing"><bdi data-pump></bdi></div><div class=segments>' +
+      full(paused ? "המשך" : "השהיה", "pumpToggle()") +
+      full("עוד 5 דקות", "pumpMore()") +
+      "</div>" +
+      primary("סיום והזנת כמות", "pumpEnd()") +
+      link("חזרה לבית", "dlg.close()") +
+      link("ביטול שאיבה", "pumpCancel()"),
+  );
+  pumpTick();
+}
+function pumpStart() {
+  const n = +val("minutesPump");
+  if (!Number.isInteger(n) || n < 1 || n > 720)
+    return alert("בחרי בין דקה ל־720 דקות");
+  if (d.run[4]) return pumpView();
+  try {
+    pumpSound ??= new AudioContext();
+    pumpSound.resume().catch(() => {});
+  } catch {}
+  const t = now();
+  d.pumpMinutes = n;
+  d.run[4] = {
+    id: nextId(),
+    k: 4,
+    t,
+    parts: [{ t, i: 0 }],
+    target: n * minute,
+  };
+  if (save()) {
+    dlg.close();
+    goActive();
+    pumpView();
+  }
+}
+function pumpToggle() {
+  if (span(d.run[4]) >= d.run[4].target) return pumpEnd();
+  pause(4);
+  pumpView();
+}
+function pumpMore() {
+  d.run[4].target += 5 * minute;
+  if (save()) pumpTick();
+}
+function pumpCancel() {
+  if (confirm("לבטל את הטיימר בלי לשמור שאיבה?")) {
+    delete d.run[4];
+    if (save()) {
+      dlg.close();
+      draw();
+    }
+  }
+}
+function pumpEnd() {
+  const r = d.run[4],
+    p = r.parts.at(-1);
+  finish(
+    4,
+    Math.min(
+      p.end || now(),
+      p.t + r.target - span({ ...r, parts: r.parts.slice(0, -1) }),
+    ),
+  );
+}
+function pumpTick() {
+  const r = d.run[4];
+  if (!Number.isSafeInteger(r?.target) || r.target <= 0 || broken) return;
+  const left = Math.max(0, r.target - span(r)),
+    paused = r.parts.at(-1).end;
+  document
+    .querySelectorAll("[data-pump]")
+    .forEach(
+      (el) =>
+        (el.textContent = left
+          ? (paused && !el.closest("dialog") ? "בהשהיה · " : "") +
+            clock(Math.ceil(left / 1000) * 1000).replace(/^00:/, "")
+          : "הזנת כמות"),
+    );
+  const ring = $(".pumpRing");
+  if (ring) ring.style.setProperty("--rem", (left / r.target) * 100 + "%");
+  if (left || document.hidden || paused) return;
+  if (soundedId !== r.id) {
+    soundedId = r.id;
+    try {
+      const ctx = pumpSound,
+        o = ctx.createOscillator(),
+        g = ctx.createGain();
+      o.frequency.value = 740;
+      g.gain.value = 0.12;
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
+      o.connect(g).connect(ctx.destination);
+      o.start();
+      o.stop(ctx.currentTime + 0.8);
+    } catch {}
+  }
+  if (!endingPump && (!dlg.open || ring)) {
+    endingPump = true;
+    try {
+      pumpEnd();
+    } finally {
+      endingPump = false;
+    }
+  }
+}
+function pumpAmount(e) {
+  const t = now(),
+    id = e?.id || 0;
+  sheet(
+    symbol("pump") + " כמה שאבת?",
+    (e
+      ? "<small>הזמן נשמר · " +
+        time(e.t) +
+        " עד " +
+        time(e.end) +
+        " · " +
+        len(span(e)) +
+        "</small>"
+      : "") +
+      "<div class=segments>" +
+      b("כמות כוללת", "pumpMode(this,false)", "", "aria-pressed=true") +
+      b("לפי צד", "pumpMode(this,true)", "", "aria-pressed=false") +
+      "</div>" +
+      "<div class=pour>" +
+      jar(0) +
+      "<div class=step>" +
+      b("−10", "adjustMilk(-10)") +
+      '<input id=vol type=number min=0 placeholder=0 inputmode=decimal aria-label="מ״ל" oninput="paintMilk()">' +
+      b("+10", "adjustMilk(10)") +
+      "</div></div><p class=center>מ״ל</p>" +
+      "<div id=bothPump hidden><div class=segments>" +
+      sides
+        .map((s, i) =>
+          field(
+            s + " · מ״ל",
+            "qty" + i,
+            "",
+            "number",
+            'inputmode=decimal min=0 oninput="sumPump()"',
+          ),
+        )
+        .join("") +
+      "</div></div>" +
+      '<div id=onePump><div class="tags amounts">' +
+      [30, 60, 90, 120].map((n) => b(n, "adjustMilk(0," + n + ")")).join("") +
+      "</div>" +
+      select("pumpSide", options[4], 0) +
+      "</div>" +
+      (e
+        ? ""
+        : field("סיום השאיבה", "pumpDate", dt(t), "datetime-local", "step=1") +
+          field(
+            "משך בדקות",
+            "pDur",
+            "",
+            "number",
+            'min=1 placeholder="לא חובה"',
+          )) +
+      "<label>מלאי חלב" +
+      select("pumpLot", ["ללא הוספה", "מקרר", "מקפיא"], 0) +
+      "</label>" +
+      primary("שמירה", "pumpStore(" + id + ")"),
+  );
+}
+function pumpMode(btn, split) {
+  chooseChip(btn);
+  $("#bothPump").hidden = !split;
+  $("#onePump").hidden = split;
+  document
+    .querySelectorAll(".step button")
+    .forEach((x) => (x.disabled = split));
+  $("#vol").readOnly = split;
+  if (split) sumPump();
+}
+function sumPump() {
+  adjustMilk(0, money(+val("qty0") + +val("qty1")));
+}
+function pumpStore(id) {
+  const old = d.events.find((e) => e.id === id),
+    ml = +val("vol"),
+    split = !$("#bothPump").hidden;
+  if (id && !old) return alert("הרשומה השתנתה. בדקי ביומן");
+  if (
+    !(ml > 0 && ml <= 100000) ||
+    (split &&
+      [0, 1].some(
+        (i) => +val("qty" + i) < 0 || $("#qty" + i).validity.badInput,
+      ))
+  )
+    return alert("בדקי את הכמות במ״ל");
+  let e;
+  if (old) e = { ...old };
+  else {
+    const end = +new Date(val("pumpDate")),
+      mins = +val("pDur"),
+      t = end - mins * minute;
+    if (
+      !Number.isFinite(end) ||
+      end > now() ||
+      !Number.isInteger(mins) ||
+      mins < 0 ||
+      mins > 1440 ||
+      $("#pDur").validity.badInput
+    )
+      return alert("בדקי את השעה ואת משך השאיבה");
+    e = { k: 4, id: nextId(), t, end, parts: [{ t, end, i: 0 }] };
+  }
+  e.ml = ml;
+  e.kind = split
+    ? +val("qty0") && +val("qty1")
+      ? options[4][0]
+      : +val("qty0")
+        ? "ימין"
+        : "שמאל"
+    : options[4][+val("pumpSide")];
+  if (split)
+    e.note = sides
+      .map((s, i) => s + " " + Number(val("qty" + i)) + " מ״ל")
+      .join(" · ");
+  let newStock;
+  const where = +val("pumpLot") - 1;
+  if (where >= 0) {
+    if (lots().some((l) => l.source === e.id)) return alert("המנה כבר במלאי");
+    let lotId = nextId();
+    while (lots().some((l) => l.id === lotId) || lotId === e.id) lotId++;
+    newStock = { id: lotId, source: e.id, t: e.t, where, ml };
+  }
+  if (commit(e, null, null, newStock)) {
+    saved(e, null);
+    if (where >= 0) {
+      $('#toast button[onclick="revert()"]')?.remove();
+      $("#toast").insertAdjacentHTML(
+        "beforeend",
+        "<div>נוסף ל" + (where ? "מקפיא" : "מקרר") + "</div>",
+      );
+    } else if (old) rollback.before = old;
+  }
+}
+function medicineCards() {
+  const today = day(now());
+  const list = (d.meds || [])
+    .filter((m) => !m.archived && !(d.hideMom && m.owner === 1))
+    .map((m) => ({ m, x: d.alerts.find((a) => a.med === m.id) }))
+    .filter(
+      ({ m, x }) => x || ((!m.until || m.until >= today) && m.start <= today),
+    )
+    .sort((a, b) => (a.x?.t ?? Infinity) - (b.x?.t ?? Infinity));
+  if (!list.length) return "";
+  function card({ m, x }) {
+    const i = d.alerts.indexOf(x),
+      past = x && x.t <= now(),
+      prev = d.events.find((e) => e.med === m.id && !e.skipped);
+    const when = x
+      ? (day(x.t) === today ? "היום" : date(x.t)) +
+        " · <bdi>" +
+        time(x.t) +
+        "</bdi>"
+      : m.freq
+        ? "אין תזכורת פעילה"
+        : "לפי הצורך · ללא תזכורת";
+    return (
+      '<section class="medCard ' +
+      (past ? "dueMed" : "") +
+      '">' +
+      b(
+        "<strong>" +
+          symbol("med") +
+          esc(m.name) +
+          " · " +
+          ownerName(m.owner) +
+          "</strong><span>" +
+          when +
+          "</span>" +
+          (past
+            ? "<strong>מועד התזכורת הגיע</strong>"
+            : x
+              ? '<small>בעוד <bdi data-count="' +
+                x.t +
+                '">' +
+                clock(x.t - now()) +
+                "</bdi></small>"
+              : ""),
+        x ? "alertTools(" + i + ")" : "meds(" + m.owner + ")",
+        "medWhen",
+      ) +
+      (Number.isFinite(x?.originalTime) && Math.abs(x.originalTime) < 8e15
+        ? "<small>תזכורת נדחתה · מועד מקורי " +
+          date(x.originalTime) +
+          " " +
+          time(x.originalTime) +
+          "</small>"
+        : "") +
+      "<small>מנה שהוגדרה · " +
+      esc(m.amount) +
+      "</small>" +
+      "<small>" +
+      (prev
+        ? "מתן אחרון · " +
+          (day(prev.t) === today ? "היום" : date(prev.t)) +
+          " " +
+          time(prev.t)
+        : "טרם תועדה מנה") +
+      "</small>" +
+      '<div class="segments">' +
+      full("תיעוד מנה / דילוג", "dose(" + m.id + ")") +
+      (x
+        ? full("הזכר לי בעוד 10 דק׳", "snooze(" + i + ")")
+        : full("הגדרת תזכורת", "newMed(" + m.owner + "," + m.id + ")")) +
+      "</div></section>"
+    );
+  }
+  const n = Math.max(1, list.filter((a) => a.x && a.x.t <= now()).length);
+  return (
+    list.slice(0, n).map(card).join("") +
+    (list.length > n
+      ? "<details class=moreMeds><summary>עוד תרופות (" +
+        (list.length - n) +
+        ")</summary>" +
+        list.slice(n).map(card).join("") +
+        "</details>"
+      : "")
   );
 }
 
