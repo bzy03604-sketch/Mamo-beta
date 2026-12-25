@@ -1,4 +1,4 @@
-const prefix='mamo-beta-'+self.registration.scope+'-',cacheName=prefix+'3.1.0-b1'
+const prefix='mamo-beta-'+self.registration.scope+'-',cacheName=prefix+'3.1.1-b1'
 const files=['./','index.html','manifest.webmanifest','otter.svg','sleep.svg','icon-32.png','apple-touch-icon.png','icon-192.png','icon-512.png']
 const urls=files.map(f=>new URL(f,self.registration.scope).href)
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(c=>c.addAll(urls.map(url=>new Request(url,{cache:'reload'}))))))

@@ -61,11 +61,11 @@ textarea {
 button {
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.16s;
+  transition: background-color 0.12s;
   line-height: 1.25;
 }
 button:active {
-  transform: scale(0.94);
+  opacity: .86;
 }
 input,
 select,
@@ -235,12 +235,6 @@ section,
     opacity: 0;
   }
 }
-@keyframes pop {
-  from {
-    opacity: 0.3;
-    transform: translateY(12px);
-  }
-}
 .primary,
 .stop {
   background: var(--accent);
@@ -299,8 +293,8 @@ section,
 nav {
   position: fixed;
   bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  inset-inline: 0;
+  margin-inline: auto;
   background: var(--card);
   padding: 8px 6px calc(9px + env(safe-area-inset-bottom));
   width: min(100%, 570px);
@@ -343,9 +337,7 @@ dialog {
   max-height: 91dvh;
   overflow: auto;
 }
-dialog[open] {
-  animation: pop 0.25s;
-}
+
 dialog::backdrop {
   background: #1c162e66;
   backdrop-filter: blur(3px);
@@ -362,7 +354,7 @@ dialog::backdrop {
   color: var(--card);
   border-radius: 25px;
   z-index: 5;
-  animation: pop 0.25s;
+
 }
 .timer {
   font-size: 2rem;
@@ -801,7 +793,6 @@ dialog img {
 :root.day{--l0:#f1b9a0;--l1:#dc957f;--l2:#c57a70;--l3:#fff6ec;--house:#8c4a50;--roof:#a85a58;--key:#e3bda8;--card2:#fdeee2;--gokey:#7a2b2a;--go2:#c4574c;color-scheme:light;--sky1:#f3bfa6;--sky2:#fbe6d4;--hill1:#eabfa8;--deck:#fff6ec;--card:#f8e3d3;--line:#e5c4b1;--ink:#3d2331;--dim:#76535f;--go:#a83f3b;--goink:#fff6ec;--sleep:#8562a3;--feed:#c4574c;--dia:#2f8073;--num:#3d2331}
 .sky{position:relative;flex:1;min-height:250px;overflow:hidden;width:100%;background:linear-gradient(var(--sky1),var(--sky2))}
 #stars{position:absolute;inset:0;width:100%;height:100%;stroke:none;fill:var(--num)}
-.pop{animation:pop .9s both}@keyframes pop{0%{transform:translateY(-14px) scale(0)}60%{transform:none;transform:scale(2.2)}}
 #stars circle{transform-box:fill-box;transform-origin:center}
 #moon{flex:0 0 44%;max-width:200px;position:relative;border-radius:40%}
 #moon>svg{display:block;width:100%;height:100%;stroke:none;overflow:visible}
@@ -906,6 +897,15 @@ dialog>.line:first-child .soft{border-radius:50%;background:#8882;min-width:46px
 .sky .now{min-width:0}
 .front .deck{position:relative}
 #sheets{overflow-wrap:anywhere}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+input:not(.step input),select,textarea{font-size:max(16px,1rem)}
+dialog{overscroll-behavior:contain}
+nav button,nav button:active{transform:none;transition:none}
+@media screen{
+body:not(.front){padding-top:env(safe-area-inset-top)}
+body:not(.front) header{margin-inline:-1px}
+body:not(.front) header button{border:0;background:transparent;color:var(--ink);padding:9px}
+}
 </style><header></header><main></main><nav></nav><dialog></dialog><div id=toast role=status hidden></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="i-bottle" viewBox="0 0 32 32"><path d="M13 3h6v4h-6zM11 8h10l1 4H10zM10 13h12v13a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3zM10 18h5M10 23h5"/></symbol>
   <symbol id="i-diaper" viewBox="0 0 32 32"><path d="M4 8h24v5c-6 0-8 5-8 11h-8C12 18 10 13 4 13zM8 8v5M24 8v5"/></symbol>
@@ -2277,7 +2277,7 @@ async function profileSave() {
 }
 function settings() {
   return (
-    "<div class=line><h1>הגדרות</h1><small dir=ltr>Mamo 3.1.0 · בטא</small></div><section>" +
+    "<div class=line><h1>הגדרות</h1><small dir=ltr>Mamo 3.1.1 · בטא</small></div><section>" +
     full(
       waitingWorker ? "עדכון מוכן · פתיחה מחדש" : "בדיקה לעדכון גרסה",
       "updateNow()",
@@ -3137,7 +3137,7 @@ function privacy() {
     `<h2>יומן אישי במכשיר</h2><p>היומן והתמונה נשמרים באחסון המקומי של האפליקציה. כל מי שיכול לפתוח אותה במכשיר יכול לראות אותם. ספק האחסון מקבל בקשות לטעינת האתר, כולל כתובת IP. האפליקציה אינה שולחת אליו את הרשומות.</p>
  <h2>מעבר בין מכשירים</h2><p>לפני מחיקה או מעבר לכתובת אחרת, צרי גיבוי בהגדרות. הקובץ כולל את המידע האישי ואינו מוצפן. שמרי אותו במקום פרטי. סיכום לשיתוף כולל נתונים מצטברים בלבד.</p>
  <h2>תזכורות</h2><p>התזכורות מוצגות בתוך האפליקציה. אפשר לייצא אירוע ליומן המכשיר. עדכונים ומחיקות ב־Mamo אינם משנים אירועים שכבר ייצאת.</p>
- <h2>בחינם, באהבה</h2><p>מאמו נולדה כשאבא טרי רצה להקל על אמא אחת. היום היא כאן בשביל כולכן ♡</p><small>גרסה 3.1.0 · כלי לתיעוד אישי בלבד</small>` +
+ <h2>בחינם, באהבה</h2><p>מאמו נולדה כשאבא טרי רצה להקל על אמא אחת. היום היא כאן בשביל כולכן ♡</p><small>גרסה 3.1.1 · כלי לתיעוד אישי בלבד</small>` +
       b("מחיקת הנתונים מהמכשיר", "eraseLocal()", "link full"),
   );
 }
@@ -3364,7 +3364,9 @@ function themeMoon(){
 }
 function moonNav(){
  document.body.classList.toggle('front',page===0)
- $('nav').innerHTML=[['moon','עכשיו','go(0)'],['log','יומן','go(1)'],['shift','משמרת','handover()'],['more','עוד','extras()']].map(([icon,title,fn],i)=>b(symbol(icon,true)+title,fn,i===(page>1?3:page)?'active':'')).join('')
+ const bar=$('nav')
+ if(!bar.childElementCount)bar.innerHTML=[['moon','עכשיו','go(0)'],['log','יומן','go(1)'],['shift','משמרת','handover()'],['more','עוד','extras()']].map(([icon,title,fn],i)=>b(symbol(icon,true)+title,fn,'')).join('')
+ Array.from(bar.children).forEach((btn,i)=>{const selected=i===(page>1?3:page);btn.classList.toggle('active',selected);if(selected)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current')})
 }
 function extras(){
  sheet('עוד במאמו','<div class="grid utilities">'+[['report','דוח לאחות','reportOptions()'],['log','נתונים','go(2)'],['bell','תזכורות','reminders()'],['med','תרופות','meds()'],['pump','שאיבה','pick(4)'],['bottle','מלאי חלב','stock()'],['grow','טיפת חלב','clinic()'],['moon','סיכום לילה','overnight()'],['note','תיעוד ידני','more(true)'],['gear','הגדרות','go(3)']].map(([n,s,f])=>full(symbol(n,true)+s,f)).join('')+'</div>'+(!d.hideMom?full('בשבילי','mother()'):'')+link('כל הפעולות','more()')+link('סידור הבית','customize()')+link('פרופיל','profile()'))
