@@ -936,6 +936,23 @@ body:not(.front) header button{border:0;background:transparent;color:var(--ink);
 .medCard .segments button{min-height:44px;margin:0;padding:6px;font-size:14px}
 .dueMed{border:2px solid var(--go)}
 .moreMeds summary{padding:12px}
+.quick33,.values33,.tabs33{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;text-align:center;align-items:center;margin:10px 0}
+.quick33 input,.quick33 button,.tabs33 button{min-width:0;text-align:center;font-size:18px;min-height:46px;margin:0;padding:6px;border-radius:16px}
+.tabs33{grid-template-columns:1fr 1.8fr 1fr;gap:4px;margin-top:0}
+.tabs33 button{font-size:14px;padding:4px}
+.tabs33 button[aria-pressed=true]{background:var(--go);color:var(--goink)}
+#summary33{padding:13px;margin-top:14px}
+#summary33 h3{font-size:16px;margin:13px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.values33 strong{font-size:20px;line-height:1.3;display:block;overflow-wrap:anywhere}
+.values33 small,.safe33 small,#summary33>small{display:block;line-height:1.5;font-size:13px}
+#summary33 button.full{margin:10px 0 0}
+progress{width:100%;height:16px;accent-color:var(--go)}
+.safe33{border:1px solid var(--go);padding:12px}
+dialog:has(#vol)>.gap>.primary,dialog:has(#gap33)>.gap>.primary{
+ position:sticky;bottom:env(safe-area-inset-bottom,0px);z-index:2;
+ outline:5px solid var(--deck);margin-top:12px
+}
+dialog:has(#vol),dialog:has(#gap33){scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 </style><header></header><main></main><nav></nav><dialog></dialog><div id=toast role=status hidden></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="i-bottle" viewBox="0 0 32 32"><path d="M13 3h6v4h-6zM11 8h10l1 4H10zM10 13h12v13a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3zM10 18h5M10 23h5"/></symbol>
   <symbol id="i-diaper" viewBox="0 0 32 32"><path d="M4 8h24v5c-6 0-8 5-8 11h-8C12 18 10 13 4 13zM8 8v5M24 8v5"/></symbol>
@@ -1189,6 +1206,7 @@ function save() {
     latest = localStorage.getItem(key);
     if (latest !== baseline) throw Error();
     for (const x of d.alerts) if (x.n && feed()) x.t = feed().t + x.n * minute;
+    syncPump33();
     checkBackup(d);
     d.schema = 2;
     const raw = JSON.stringify(d);
@@ -2311,12 +2329,12 @@ async function profileSave() {
 }
 function settings() {
   return (
-    "<div class=line><h1>הגדרות</h1><small dir=ltr>Mamo 3.2.0 · בטא</small></div><section>" +
+    "<div class=line><h1>הגדרות</h1><small dir=ltr>Mamo 3.3.0 · בטא</small></div><section>" +
     full(
       waitingWorker ? "עדכון מוכן · פתיחה מחדש" : "בדיקה לעדכון גרסה",
       "updateNow()",
     ) +
-    full("תרופות", "meds()") +
+    full("בקבוק ושאיבה · כמויות ותזכורת","milkSettings()")+full("אחסון וגיבוי · "+backupStatus33(),"storageView33()")+full("תרופות", "meds()") +
     full("מלאי חלב", "stock()") +
     full("טיפת חלב", "clinic()") +
     full("שחזור רשומות שנמחקו", "trash()") +
@@ -2907,7 +2925,7 @@ function reminders() {
             link("עריכה / שעון", "alertTools(" + i + ")") +
             b("ליומן", "calendar(" + i + ")", "soft") +
             (x.med ? "" : b("סיום", "dismiss(" + i + ")", "link")) +
-            b("מחיקה", "dismiss(" + i + ",true)", "link") +
+            b(x.autoPump33?"ביטול התזכורת הקבועה":"מחיקה", "dismiss(" + i + ",true)", "link") +
             "</section>",
         )
         .join("") +
@@ -2952,6 +2970,7 @@ function addReminder() {
 }
 function dismiss(i, del) {
   let x = d.alerts[i];
+  if(x.autoPump33&&!x.med){if(del)d.pumpGap33=0;else x.t=now()+pumpGap33()*minute;if(save()){draw();reminders()}return}
   if (x.daily && !del) {
     let a = new Date(x.t);
     do {
@@ -3111,26 +3130,6 @@ function begin(custom) {
   d.ready = true;
   if (save()) go(0);
 }
-function daily() {
-  const es = events(),
-    diapers = es.filter((e) => e.k === 1),
-    milk = es.filter((e) => [0, 3].includes(e.k));
-  const slept = es.filter((e) => e.k === 2).reduce((a, e) => a + span(e), 0);
-  return (
-    '<button class="daily" onclick="go(2)">' +
-    [
-      ["האכלות", milk.length],
-      ["חיתולים", diapers.length],
-      ["שינה", slept ? len(slept) : "–"],
-    ]
-      .map(
-        ([s, n]) =>
-          "<span><strong>" + n + "</strong><small>" + s + "</small></span>",
-      )
-      .join("") +
-    "</button>"
-  );
-}
 function childLine(age, sleep) {
   let name = esc(d.baby || "האוצר שלי");
   if (sleep) return name + " · זמן לישון ☾";
@@ -3175,7 +3174,7 @@ function privacy() {
     `<h2>יומן אישי במכשיר</h2><p>היומן והתמונה נשמרים באחסון המקומי של האפליקציה. כל מי שיכול לפתוח אותה במכשיר יכול לראות אותם. ספק האחסון מקבל בקשות לטעינת האתר, כולל כתובת IP. האפליקציה אינה שולחת אליו את הרשומות.</p>
  <h2>מעבר בין מכשירים</h2><p>לפני מחיקה או מעבר לכתובת אחרת, צרי גיבוי בהגדרות. הקובץ כולל את המידע האישי ואינו מוצפן. שמרי אותו במקום פרטי. סיכום לשיתוף כולל נתונים מצטברים בלבד.</p>
  <h2>תזכורות</h2><p>התזכורות מוצגות בתוך האפליקציה. אפשר לייצא אירוע ליומן המכשיר. עדכונים ומחיקות ב־Mamo אינם משנים אירועים שכבר ייצאת.</p>
- <h2>בחינם, באהבה</h2><p>מאמו נולדה כשאבא טרי רצה להקל על אמא אחת. היום היא כאן בשביל כולכן ♡</p><small>גרסה 3.2.0 · כלי לתיעוד אישי בלבד</small>` +
+ <h2>בחינם, באהבה</h2><p>מאמו נולדה כשאבא טרי רצה להקל על אמא אחת. היום היא כאן בשביל כולכן ♡</p><small>גרסה 3.3.0 · כלי לתיעוד אישי בלבד</small>` +
       b("מחיקת הנתונים מהמכשיר", "eraseLocal()", "link full"),
   );
 }
@@ -3453,13 +3452,13 @@ function home(){
  const quickRepeat=order.includes(3)&&+btl?.ml>0&&Number.isFinite(+btl.ml)&&options[3].includes(btl.kind)?link('שוב · '+esc(btl.kind)+' '+Number(btl.ml)+' מ״ל','fastBottle('+Number(btl.ml)+','+options[3].indexOf(btl.kind)+')'):''
  return sky.outerHTML+'<div class=deck>'+medicineCards()+nextNotice()+tiles+'<div class=rail>'+tools+'</div>'+
  (suggest?full('לסיים שינה בתחילת ההאכלה ב־'+time(f.t)+'?','finish(2,'+f.t+')')+link('להשאיר','d.ignoreSleep='+f.t+';save();draw()'):'')+
- '<div class="line shortcuts">'+quickRepeat+link('＋ בדיעבד','more(true)')+link('דוח לאחות','reportOptions()')+'</div>'+daily()+'<div class=line><h3>פעולות אחרונות</h3>'+link('ליומן','go(1)')+'</div><section>'+rows(d.events.filter(e=>!d.hideMom||!adults(e)).slice(0,4))+'</section></div>'
+ '<div class="line shortcuts">'+quickRepeat+link('＋ בדיעבד','more(true)')+link('דוח לאחות','reportOptions()')+'</div>'+daily()+safety33()+'<div class=line><h3>פעולות אחרונות</h3>'+link('ליומן','go(1)')+'</div><section>'+rows(d.events.filter(e=>!d.hideMom||!adults(e)).slice(0,4))+'</section></div>'
 }
 function chooseChip(el){for(let x of el.parentElement.children)x.setAttribute('aria-pressed',String(x===el))}
 function bottles(){
  const l=last(3),qty=Number(l?.ml)||0,kind=Math.max(0,options[3].indexOf(l?.kind))
  sheet(symbol('bottle')+' בקבוק','<div class=segments>'+options[3].map((s,i)=>b(s,'chooseChip(this)','milkChoice','aria-pressed="'+(i===kind)+'" data-value="'+i+'"')).join('')+'</div>'+
- '<div class=pour>'+jar(qty)+'<div class=step>'+b('−10','adjustMilk(-10)')+'<input type=number inputmode=decimal aria-label="כמות במ״ל" placeholder="0" min=0 id=vol value="'+(qty||'')+'" oninput="paintMilk()">'+b('+10','adjustMilk(10)')+'</div></div><p class=center>מ״ל</p><div class="tags amounts">'+[30,60,90,120].map(n=>b(n,'adjustMilk(0,'+n+')')).join('')+'</div><p>מתי?</p><div class="segments times">'+['עכשיו','לפני 10 דק׳','20 דק׳','30 דק׳','שעה אחרת'].map((s,i)=>b(s,"chooseChip(this);$('#specific').hidden="+(i!==4),'','data-delay="'+[0,10,20,30,-1][i]+'" aria-pressed="'+(!i)+'"')).join('')+'</div><div id=specific hidden>'+field('שעה ותאריך','specialTime',dt(now()),'datetime-local','step=1')+'</div>'+primary('שמירה','storeBottle()')+'<div class=line>'+link('בקבוק מהמלאי','stock()')+link('תיעוד עם הערה','bottleNote()')+'</div>')
+ '<div class=pour>'+jar(qty)+'<div class=step>'+b('−5','adjustMilk(-5)')+'<input type=number inputmode=decimal aria-label="כמות במ״ל" placeholder="0" min=0 id=vol value="'+(qty||'')+'" oninput="paintMilk()">'+b('+5','adjustMilk(5)')+'</div></div><p class=center>מ״ל</p>'+quickMl33(3)+'<p>מתי?</p><div class="segments times">'+['עכשיו','לפני 10 דק׳','20 דק׳','30 דק׳','שעה אחרת'].map((s,i)=>b(s,"chooseChip(this);$('#specific').hidden="+(i!==4),'','data-delay="'+[0,10,20,30,-1][i]+'" aria-pressed="'+(!i)+'"')).join('')+'</div><div id=specific hidden>'+field('שעה ותאריך','specialTime',dt(now()),'datetime-local','step=1')+'</div>'+'<div class=line>'+link('בקבוק מהמלאי','stock()')+link('תיעוד עם הערה','bottleNote()')+'</div>'+link('התאמת כמויות מהירות','milkSettings()')+primary('שמירה','storeBottle()'))
 }
 function paintMilk(){$('#milk').style.transform='translateY('+level(Math.max(0,+val('vol')))+'px)'}
 function adjustMilk(by,v){$('#vol').value=v??Math.max(0,+val('vol')+by);paintMilk()}
@@ -3517,7 +3516,7 @@ function nextNotice() {
   const next = d.alerts
     .filter((x) => !x.med && !(d.hideMom && x.owner === 1))
     .sort((a, b) => a.t - b.t)[0];
-  if (!next) return d.alerts.some(x=>x.med && !(d.hideMom&&x.owner===1)) ? "" : due();
+  if (!next) return "";
   const delta = next.t - now();
   return b(
     "🔔 " +
@@ -3553,7 +3552,7 @@ function alertTools(i) {
       (x.med
         ? primary("תיעוד מנה או דילוג", "dose(" + x.med + "," + i + ")")
         : "") +
-      full("דחייה ב־10 דקות", "snooze(" + i + ")") +
+      (x.autoPump33?full("שינוי מרווח השאיבה","milkSettings()"):"")+full("דחייה ב־10 דקות", "snooze(" + i + ")") +
       full("ייצוא ליומן האייפון", "calendar(" + i + ")") +
       (delta > 0 && delta < 86400000
         ? full("העברה לקיצור שעון באייפון", "openClock(" + i + ")")
@@ -3562,7 +3561,7 @@ function alertTools(i) {
       field("עריכת המועד", "alarmWhen", dt(x.t), "datetime-local", "step=1") +
       full("שמירת שעה חדשה", "changeAlarm(" + i + ")") +
       "<small>תזכורות מקומיות מוצגות במאמו כשהיא פתוחה. עריכה ומחיקה לא משנות אירועים ושעונים שכבר יוצאו. סגירה אינה רישום מנה.</small>" +
-      link("מחיקת התזכורת", "dismiss(" + i + ",true)") +
+      link(x.autoPump33?"ביטול התזכורת הקבועה":"מחיקת התזכורת", "dismiss(" + i + ",true)") +
       link("כל התזכורות", "reminders()"),
   );
 }
@@ -4246,6 +4245,7 @@ function action32(k, ic, title, r) {
           awake32(e.end)
         : time(e.t) + (extra ? " · " + extra : "") + "<br>" + recentTime(e.t);
   }
+  if(!r&&k===4&&e&&span(e)>0)info=time(e.t)+" · "+len(span(e))+"<br>"+(+e.ml>0?Number(e.ml)+" מ״ל<br>":"")+recentTime(e.t);
   let fn =
     r && !(k === 4 && r.target) ? "finish(" + k + ")" : "pick(" + k + ")";
   return b(
@@ -4377,6 +4377,7 @@ function pumpView() {
         ) +
         primary("התחלת שאיבה", "pumpStart()") +
         full("כבר שאבתי · הזנת כמות", "pumpAmount()") +
+        link("כמויות ותזכורת קבועה","milkSettings()")+
         "<small>צליל הסיום זמין כשהאפליקציה פתוחה והשמע פעיל.</small>",
     );
     return;
@@ -4488,6 +4489,7 @@ function pumpTick() {
   }
 }
 function pumpAmount(e) {
+  const prev=d.rememberPump33===false?0:Number(d.events.find(x=>x.k===4&&x.id!==e?.id&&+x.ml>0&&+x.ml<=100000)?.ml)||0;
   const t = now(),
     id = e?.id || 0;
   sheet(
@@ -4506,11 +4508,11 @@ function pumpAmount(e) {
       b("לפי צד", "pumpMode(this,true)", "", "aria-pressed=false") +
       "</div>" +
       "<div class=pour>" +
-      jar(0) +
+      jar(prev) +
       "<div class=step>" +
-      b("−10", "adjustMilk(-10)") +
-      '<input id=vol type=number min=0 placeholder=0 inputmode=decimal aria-label="מ״ל" oninput="paintMilk()">' +
-      b("+10", "adjustMilk(10)") +
+      b("−5", "adjustMilk(-5)") +
+      '<input id=vol value="'+(prev||'')+'" type=number min=0 placeholder=0 inputmode=decimal aria-label="מ״ל" oninput="paintMilk()">' +
+      b("+5", "adjustMilk(5)") +
       "</div></div><p class=center>מ״ל</p>" +
       "<div id=bothPump hidden><div class=segments>" +
       sides
@@ -4525,9 +4527,7 @@ function pumpAmount(e) {
         )
         .join("") +
       "</div></div>" +
-      '<div id=onePump><div class="tags amounts">' +
-      [30, 60, 90, 120].map((n) => b(n, "adjustMilk(0," + n + ")")).join("") +
-      "</div>" +
+      '<div id=onePump>' + (prev?'<small>בשאיבה הקודמת · '+prev+' מ״ל</small>':'')+quickMl33(4)+
       select("pumpSide", options[4], 0) +
       "</div>" +
       (e
@@ -4547,6 +4547,7 @@ function pumpAmount(e) {
   );
 }
 function pumpMode(btn, split) {
+  if(split===$("#vol").readOnly)return;
   chooseChip(btn);
   $("#bothPump").hidden = !split;
   $("#onePump").hidden = split;
@@ -4554,7 +4555,7 @@ function pumpMode(btn, split) {
     .querySelectorAll(".step button")
     .forEach((x) => (x.disabled = split));
   $("#vol").readOnly = split;
-  if (split) sumPump();
+  if (split) { $("#vol").dataset.original=val("vol");sumPump() } else if(!+val("vol"))adjustMilk(0,Number($("#vol").dataset.original)||0);
 }
 function sumPump() {
   adjustMilk(0, money(+val("qty0") + +val("qty1")));
@@ -4704,6 +4705,311 @@ function medicineCards() {
         "</details>"
       : "")
   );
+}
+
+let milkWindow = 0;
+const defaults33 = {
+  3: [30, 60, 75, 90, 120, 150],
+  4: [30, 60, 90, 120, 170, 200],
+};
+function amounts33(k) {
+  const a = d["quickMl" + k];
+  return Array.isArray(a) &&
+    a.length === 6 &&
+    a.every((n) => Number.isInteger(n) && n > 0 && n <= 9999)
+    ? a
+    : defaults33[k];
+}
+function quickMl33(k) {
+  return (
+    '<div class="quick33">' +
+    amounts33(k)
+      .map((n) =>
+        b(n, "adjustMilk(0," + n + ")", "", 'aria-label="' + n + ' מ״ל"'),
+      )
+      .join("") +
+    "</div>"
+  );
+}
+function pumpGap33() {
+  return Number.isInteger(d.pumpGap33) && d.pumpGap33 > 0 && d.pumpGap33 <= 1440
+    ? d.pumpGap33
+    : 0;
+}
+function milkSettings() {
+  sheet(
+    "בקבוק ושאיבה",
+    [3, 4]
+      .map(
+        (k) =>
+          "<h3>" +
+          names[k] +
+          ' · מ״ל</h3><div class="quick33">' +
+          amounts33(k)
+            .map(
+              (v, i) =>
+                '<input aria-label="' +
+                names[k] +
+                " " +
+                (i + 1) +
+                ' במ״ל" id="preset' +
+                k +
+                i +
+                '" type=number min=1 max=9999 inputmode=numeric value="' +
+                v +
+                '">',
+            )
+            .join("") +
+          "</div>",
+      )
+      .join("") +
+      link("איפוס הכמויות בטופס", "resetMl33()") +
+      "<label class=row><input type=checkbox id=remember33 " +
+      (d.rememberPump33 !== false ? "checked" : "") +
+      "> להציג את הכמות האחרונה בשאיבה</label>" +
+      "<h3>תזכורת לשאיבה</h3>" +
+      field(
+        "דקות מתחילת השאיבה האחרונה",
+        "gap33",
+        pumpGap33() || "",
+        "number",
+        'min=1 max=1440 inputmode=numeric placeholder="ריק לביטול"',
+      ) +
+      "<small>התזכורת מופיעה במאמו כשהיא פתוחה. בכל התחלת שאיבה המועד מתעדכן מחדש. ללא תיעוד קודם, הספירה מתחילה בשמירה.</small>" +
+      primary("שמירת הגדרות", "saveMilk33()"),
+  );
+}
+function resetMl33() {
+  for (const k of [3, 4])
+    defaults33[k].forEach((n, i) => ($("#preset" + k + i).value = n));
+}
+function saveMilk33() {
+  const next = {};
+  for (const k of [3, 4]) {
+    const a = defaults33[k].map((_, i) => +val("preset" + k + i));
+    if (
+      !a.every((n) => Number.isInteger(n) && n > 0 && n <= 9999) ||
+      new Set(a).size !== 6
+    )
+      return alert(
+        "בכל שורה הזיני שש כמויות שונות, במספרים שלמים בין 1 ל־9999.",
+      );
+    next["quickMl" + k] = a;
+  }
+  if (!$("#gap33").checkValidity())
+    return alert("בחרי מרווח של 1 עד 1440 דקות או השאירי ריק.");
+  Object.assign(d, next, {
+    rememberPump33: $("#remember33").checked,
+    pumpGap33: +val("gap33"),
+  });
+  if (save()) {
+    dlg.close();
+    draw();
+    toast("ההגדרות נשמרו");
+  }
+}
+function syncPump33() {
+  const n = pumpGap33();
+  const a = d.alerts.find((x) => x.autoPump33 === true && !x.med);
+  if (!n) {
+    if (a) d.alerts.splice(d.alerts.indexOf(a), 1);
+    return;
+  }
+  const anchor = Math.max(d.run[4]?.t || 0, last(4)?.t || 0);
+  if (a && a.anchor33 === anchor && a.gap33 === n) return;
+  const item = {
+    autoPump33: true,
+    name: "שאיבה",
+    owner: 1,
+    t: (anchor || now()) + n * minute,
+    gap33: n,
+    anchor33: anchor,
+  };
+  if (a) Object.assign(a, item);
+  else d.alerts.push(item);
+}
+function milkRange33() {
+  const end = now(),
+    start = new Date(end);
+  start.setHours(0, 0, 0, 0);
+  if (milkWindow === 1) return [end - 86400000, end + 1];
+  if (milkWindow === 2) {
+    const midnight = +start;
+    start.setDate(start.getDate() - 1);
+    return [+start, midnight];
+  }
+  return [+start, end + 1];
+}
+function balance33() {
+  const [lo, hi] = milkRange33();
+  const used = new Map();
+  let pumped = 0,
+    drunk = 0,
+    unknown = 0,
+    feeds = 0,
+    diapers = 0,
+    sleep = 0;
+  for (const e of d.events) {
+    const ml = Number(e.ml);
+    if (e.k === 3 && e.lot && ml > 0)
+      used.set(e.lot, (used.get(e.lot) || 0) + ml);
+    if (e.k === 2 && e.end > lo && e.t < hi)
+      for (const p of e.parts)
+        sleep += Math.max(0, Math.min(hi, p.end) - Math.max(lo, p.t));
+    if (e.t < lo || e.t >= hi) continue;
+    if (e.k === 3 || e.k === 0) feeds++;
+    if (e.k === 1) diapers++;
+    if (e.k === 4 || (e.k === 3 && e.kind === options[3][0])) {
+      if (!(ml > 0 && Number.isFinite(ml))) unknown++;
+      else if (e.k === 4) pumped += ml;
+      else drunk += ml;
+    } else if (e.k === 3 && !options[3].includes(e.kind)) unknown++;
+  }
+  const fridge = lots()
+    .filter((l) => !l.out && l.where === 0)
+    .reduce((s, l) => s + Math.max(0, l.ml - (used.get(l.id) || 0)), 0);
+  return {
+    pumped: money(pumped),
+    drunk: money(drunk),
+    net: money(pumped - drunk),
+    fridge: money(fridge),
+    unknown,
+    feeds,
+    diapers,
+    sleep,
+  };
+}
+function daily() {
+  const s = balance33();
+  const tabs = ["היום", "24 שעות אחרונות", "אתמול"];
+  const row = (items) =>
+    '<div class="values33">' +
+    items
+      .map(
+        ([label, n]) =>
+          "<div><strong dir=auto>" +
+          n +
+          "</strong><small>" +
+          label +
+          "</small></div>",
+      )
+      .join("") +
+    "</div>";
+  return (
+    '<section id="summary33"><div class="tabs33">' +
+    tabs
+      .map((label, i) =>
+        b(
+          label,
+          "setWindow33(" + i + ")",
+          "",
+          'aria-pressed="' + (milkWindow === i) + '"',
+        ),
+      )
+      .join("") +
+    "</div>" +
+    row([
+      ["האכלות", s.feeds],
+      ["חיתולים", s.diapers],
+      ["שינה", s.sleep ? len(s.sleep) : "–"],
+    ]) +
+    "<h3>מאזן חלב אם · מ״ל</h3>" +
+    row([
+      ["נשאב", s.pumped],
+      ["בבקבוקים", s.drunk],
+      ["הפרש", (s.net > 0 ? "+" : "") + s.net],
+    ]) +
+    (s.unknown
+      ? "<small>נתונים חלקיים · " +
+        s.unknown +
+        " רשומות ללא כמות או סוג חלב מזוהה</small>"
+      : "") +
+    "<small>לפי שעת ההתחלה. ההפרש לא כולל תמ״ל או הנקה ישירה.</small>" +
+    full("במקרר עכשיו · " + s.fridge + " מ״ל  ‹", "stock()") +
+    "</section>"
+  );
+}
+function setWindow33(i) {
+  milkWindow = i;
+  $("#summary33").outerHTML = daily();
+  $("#summary33 [aria-pressed=true]").focus({ preventScroll: true });
+}
+function storage33() {
+  const bytes = 2 * ((baseline || "").length + key.length);
+  return { bytes, pct: Math.floor((bytes * 100) / (5 * 1024 * 1024)) };
+}
+function backupStatus33() {
+  return d.backup
+    ? "גיבוי אחרון שאושר · " + day(d.backup) + " בשעה " + time(d.backup)
+    : "טרם אושר גיבוי";
+}
+function safety33() {
+  const { pct } = storage33();
+  const weekly = now() - (d.backup || d.created) >= 604800000;
+  if (!weekly && pct < 80) return "";
+  return b(
+    (pct >= 80
+      ? "האחסון המקומי מתקרב למגבלה · " + pct + "% משוערים"
+      : "זמן לגיבוי השבועי") +
+      "<small>" +
+      backupStatus33() +
+      " · גיבוי ובדיקה ‹</small>",
+    "storageView33()",
+    "soft full safe33",
+  );
+}
+function storageView33() {
+  const { bytes, pct } = storage33();
+  const label =
+    bytes < 1048576
+      ? Math.ceil(bytes / 1024) + " KB"
+      : (bytes / 1048576).toFixed(2) + " MiB";
+  sheet(
+    "אחסון וגיבוי",
+    "<h2>" +
+      d.events.length +
+      ' רשומות ביומן</h2><progress max=100 value="' +
+      Math.min(pct, 100) +
+      '"></progress>' +
+      "<p><bdi>" +
+      label +
+      "</bdi> · " +
+      (pct || "פחות מ־1") +
+      "% משוערים</p><small>הערכה לפי נפח היומן ביחס ל־5 MiB. המגבלה בפועל עשויה להשתנות. זה אינו מד המקום הפנוי באייפון.</small>" +
+      (pct >= 80
+        ? "<p>מומלץ ליצור גיבוי עכשיו. כשלא יישאר מקום, תיעוד חדש עלול שלא להישמר.</p>"
+        : "") +
+      '<p id="audit33" role="status"></p>' +
+      full("בדיקת תקינות היומן", "audit33()") +
+      "<p>" +
+      backupStatus33() +
+      "</p><small>המידע נמצא במכשיר הזה. תזכורת תופיע במסך הבית אחרי שבוע ללא גיבוי מאושר.</small>" +
+      primary("יצירת גיבוי", "dlg.close();backup()"),
+  );
+  audit33();
+}
+function audit33() {
+  const el = $("#audit33");
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw !== baseline) {
+      el.textContent = "היומן השתנה בחלון אחר. סגרי ופתחי מחדש לבדיקה.";
+      return;
+    }
+    if (!raw) {
+      el.textContent = "אין עדיין יומן שמור";
+      return;
+    }
+    const copy = JSON.parse(raw);
+    check(!checkBackup(copy));
+    el.textContent =
+      "✓ מבנה היומן תקין · נבדקו " +
+      copy.events.length +
+      " רשומות בשעה " +
+      time(now());
+  } catch {
+    el.textContent = "לא ניתן לאמת את היומן. הנתונים לא שונו.";
+  }
 }
 
 let waitingWorker;
