@@ -953,6 +953,46 @@ dialog:has(#vol)>.gap>.primary,dialog:has(#gap33)>.gap>.primary{
  outline:5px solid var(--deck);margin-top:12px
 }
 dialog:has(#vol),dialog:has(#gap33){scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.sky.heroSky{height:clamp(218px,calc(100svh - 542px),345px);min-height:218px}
+.heroSky .mid{bottom:54px}
+.heroSky .land{height:68px}
+.heroSky #moon{max-height:150px}
+.acts button.hit,.acts .live.hit:has(small),.sides button.side{min-height:104px;font-size:18px;padding:8px 3px;gap:4px}
+.acts .hit svg{width:34px;height:34px}
+.acts button.hit small,.sides button.side small{font-size:clamp(13px,3.65vw,16px);font-weight:500}
+.acts .waterTile .hit{min-height:76px}
+@media(max-height:790px){
+.heroSky .mid{flex-direction:row;gap:5px;bottom:46px}.heroSky #moon{max-width:36%;flex:0 1 36%}.heroSky .now{max-width:61%}.heroSky #num{font-size:48px}.heroSky #num.clock{font-size:34px}
+}
+#strip34{display:flex;align-items:center;gap:2px;background:var(--card);border-radius:19px;padding:1px 3px;margin:6px 0 0;box-shadow:0 2px 0 var(--key);border:1px solid var(--line)}
+#strip34 button{margin:0;min-height:44px;padding:3px;background:none;color:inherit;box-shadow:none;font-size:15px}
+#strip34 .main34{display:flex;flex:1;gap:7px;min-width:0;align-items:center;padding-inline:8px;justify-content:flex-start;touch-action:pan-y;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#strip34 small{color:inherit;font-size:13px;white-space:nowrap}
+#strip34 .count34{font-size:16px;min-width:40px;direction:ltr;background:#8882;border-radius:15px}
+#strip34 .arrow34{font-size:26px;min-width:36px}
+#strip34.due34{background:var(--go);color:var(--goink);border-color:var(--gokey)}
+.clip34{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank34,.dur34,#offset34{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:7px 0}
+.dur34,#offset34{grid-template-columns:repeat(5,minmax(0,1fr))}
+.rank34 button,.dur34 button,#offset34 button,.dur34 input{min-height:44px;padding:3px;font-size:15px;text-align:center;margin:0;border-radius:14px}
+.dur34 input{font-size:17px;border:1px solid var(--line);min-width:0}
+.label34{font-weight:600;margin-top:8px}
+#pump34 .pour .jar{height:65px}
+#pump34 .step button{height:54px}
+#pump34 .step input{font-size:42px}
+#pump34 p.center{margin:0}
+#pump34 .segments button{min-height:44px;padding:5px}
+#pump34 .segments{margin:9px 0}
+#pump34 .quick33 button{min-height:44px}
+#pump34 summary{padding:12px 0}
+#pump34 .running34{display:flex;align-items:center;gap:10px}
+.running34 .pumpRing{width:104px;flex:none;margin:0}
+.running34 .pumpRing bdi{font-size:23px}
+.actions34{position:sticky;bottom:env(safe-area-inset-bottom,0px);background:var(--deck);z-index:3;padding:5px 0;box-shadow:0 8px 0 8px var(--deck)}
+.actions34 button.full{font-size:16px;min-height:57px;line-height:1.15;margin:0;padding:7px}
+.actions34 .primary{font-size:17px}
+@media(max-width:355px){#offset34 button{font-size:13px}#strip34 .main34{gap:4px;padding-inline:4px}}
+.rank34 button[aria-pressed=true],.dur34 button[aria-pressed=true],#offset34 button[aria-pressed=true]{color:var(--deck);background:var(--ink)}
 </style><header></header><main></main><nav></nav><dialog></dialog><div id=toast role=status hidden></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="i-bottle" viewBox="0 0 32 32"><path d="M13 3h6v4h-6zM11 8h10l1 4H10zM10 13h12v13a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3zM10 18h5M10 23h5"/></symbol>
   <symbol id="i-diaper" viewBox="0 0 32 32"><path d="M4 8h24v5c-6 0-8 5-8 11h-8C12 18 10 13 4 13zM8 8v5M24 8v5"/></symbol>
@@ -2329,7 +2369,7 @@ async function profileSave() {
 }
 function settings() {
   return (
-    "<div class=line><h1>הגדרות</h1><small dir=ltr>Mamo 3.3.0 · בטא</small></div><section>" +
+    "<div class=line><h1>הגדרות</h1><small dir=ltr>Mamo 3.4.0 · בטא</small></div><section>" +
     full(
       waitingWorker ? "עדכון מוכן · פתיחה מחדש" : "בדיקה לעדכון גרסה",
       "updateNow()",
@@ -2347,7 +2387,7 @@ function settings() {
     b("פרטיות ומחיקת מידע", "privacy()", "link full") +
     b("הפרופיל שלנו ♡", "profile()", "soft full") +
     b("סידור מסך הבית", "customize()", "soft full") +
-    b("תזכורות", "reminders()", "soft full") +
+    b("תזכורות", "reminders()", "soft full") + (d.alerts.length?full("סדר ועדיפות לתזכורות","order34()"):"")+
     "<h2>תצוגה</h2>" +
     select(
       "mode",
@@ -2912,7 +2952,7 @@ function reminders() {
   sheet(
     "תזכורות",
     "<small>התזכורות מופיעות כאן כשהאפליקציה פתוחה. למסך הנעילה ייצאי אירוע והוסיפי אותו ליומן עם התראה. אירוע שכבר יוצא לא מתעדכן אוטומטית.</small>" +
-      d.alerts
+      (d.alerts.length?full("נעיצה וסדר עדיפויות","order34()"):"")+d.alerts
         .map(
           (x, i) =>
             "<section>" +
@@ -3047,7 +3087,7 @@ function draw() {
 }
 let previous = 0;
 function tick() {
-  pumpTick();
+  pumpTick();tick34();
   document.querySelectorAll("[data-run]").forEach((el) => {
     const e = d.run[el.dataset.run];
     if (e) el.textContent = clock(span(e));
@@ -3066,10 +3106,10 @@ function tick() {
     previous = t;
     themeMoon();
     if (old && !page && !dlg.open) {
-      const openMeds=$(".moreMeds")?.open;
+
       sel = day(now());
       draw();
-      if(openMeds&&$(".moreMeds"))$(".moreMeds").open=true;
+
     }
   }
 }
@@ -3174,7 +3214,7 @@ function privacy() {
     `<h2>יומן אישי במכשיר</h2><p>היומן והתמונה נשמרים באחסון המקומי של האפליקציה. כל מי שיכול לפתוח אותה במכשיר יכול לראות אותם. ספק האחסון מקבל בקשות לטעינת האתר, כולל כתובת IP. האפליקציה אינה שולחת אליו את הרשומות.</p>
  <h2>מעבר בין מכשירים</h2><p>לפני מחיקה או מעבר לכתובת אחרת, צרי גיבוי בהגדרות. הקובץ כולל את המידע האישי ואינו מוצפן. שמרי אותו במקום פרטי. סיכום לשיתוף כולל נתונים מצטברים בלבד.</p>
  <h2>תזכורות</h2><p>התזכורות מוצגות בתוך האפליקציה. אפשר לייצא אירוע ליומן המכשיר. עדכונים ומחיקות ב־Mamo אינם משנים אירועים שכבר ייצאת.</p>
- <h2>בחינם, באהבה</h2><p>מאמו נולדה כשאבא טרי רצה להקל על אמא אחת. היום היא כאן בשביל כולכן ♡</p><small>גרסה 3.3.0 · כלי לתיעוד אישי בלבד</small>` +
+ <h2>בחינם, באהבה</h2><p>מאמו נולדה כשאבא טרי רצה להקל על אמא אחת. היום היא כאן בשביל כולכן ♡</p><small>גרסה 3.4.0 · כלי לתיעוד אישי בלבד</small>` +
       b("מחיקת הנתונים מהמכשיר", "eraseLocal()", "link full"),
   );
 }
@@ -3450,7 +3490,7 @@ function home(){
  const tools=Object.values(d.run).map(e=>link(names[e.k]+' · השהיה ועריכה','runMenu('+e.k+')')).join('')
  const f=feed(),suggest=sleep&&f&&f.t>sleep.t&&f.t>(d.ignoreSleep||0)
  const quickRepeat=order.includes(3)&&+btl?.ml>0&&Number.isFinite(+btl.ml)&&options[3].includes(btl.kind)?link('שוב · '+esc(btl.kind)+' '+Number(btl.ml)+' מ״ל','fastBottle('+Number(btl.ml)+','+options[3].indexOf(btl.kind)+')'):''
- return sky.outerHTML+'<div class=deck>'+medicineCards()+nextNotice()+tiles+'<div class=rail>'+tools+'</div>'+
+ return sky.outerHTML+'<div class=deck>'+strip34()+tiles+'<div class=rail>'+tools+'</div>'+
  (suggest?full('לסיים שינה בתחילת ההאכלה ב־'+time(f.t)+'?','finish(2,'+f.t+')')+link('להשאיר','d.ignoreSleep='+f.t+';save();draw()'):'')+
  '<div class="line shortcuts">'+quickRepeat+link('＋ בדיעבד','more(true)')+link('דוח לאחות','reportOptions()')+'</div>'+daily()+safety33()+'<div class=line><h3>פעולות אחרונות</h3>'+link('ליומן','go(1)')+'</div><section>'+rows(d.events.filter(e=>!d.hideMom||!adults(e)).slice(0,4))+'</section></div>'
 }
@@ -3512,34 +3552,11 @@ function scheduleLater(id, n) {
     alertTools(d.alerts.length - 1);
   }
 }
-function nextNotice() {
-  const next = d.alerts
-    .filter((x) => !x.med && !(d.hideMom && x.owner === 1))
-    .sort((a, b) => a.t - b.t)[0];
-  if (!next) return "";
-  const delta = next.t - now();
-  return b(
-    "🔔 " +
-      esc(next.name) +
-      " · " +
-      (delta <= 0
-        ? "הגיע הזמן"
-        : date(next.t) +
-          " " +
-          time(next.t) +
-          ' · <bdi data-count="' +
-          next.t +
-          '">' +
-          clock(delta) +
-          "</bdi>"),
-    "alertTools(" + d.alerts.indexOf(next) + ")",
-    "notice",
-  );
-}
 function alertTools(i) {
   const x = d.alerts[i];
   if (!x) return;
   const delta = x.t - now();
+  const med=x.med&&d.meds?.find(m=>m.id===x.med),previousDose=med&&d.events.find(e=>e.med===med.id&&!e.skipped);
   sheet(
     "תזכורת",
     "<h3>" +
@@ -3549,11 +3566,14 @@ function alertTools(i) {
       " · " +
       time(x.t) +
       "</p>" +
+      (Number.isFinite(x.originalTime)&&Math.abs(x.originalTime)<8e15?'<small>מועד מקורי · '+date(x.originalTime)+' '+time(x.originalTime)+'</small>':'')+
+      (med?'<p>מנה שהוגדרה · '+esc(med.amount)+'</p><small>'+(previousDose?'מתן אחרון · '+date(previousDose.t)+' '+time(previousDose.t):'טרם תועדה מנה')+'</small>':'')+
+      (!x.med?full(x.autoPump33?'סיום והזכרה בעוד מרווח':'סיום','dismiss('+i+')'):'')+
       (x.med
         ? primary("תיעוד מנה או דילוג", "dose(" + x.med + "," + i + ")")
         : "") +
       (x.autoPump33?full("שינוי מרווח השאיבה","milkSettings()"):"")+full("דחייה ב־10 דקות", "snooze(" + i + ")") +
-      full("ייצוא ליומן האייפון", "calendar(" + i + ")") +
+      full("עדיפות · "+levels34[level34(x)],"priority34("+i+")")+full("ייצוא ליומן האייפון", "calendar(" + i + ")") +
       (delta > 0 && delta < 86400000
         ? full("העברה לקיצור שעון באייפון", "openClock(" + i + ")")
         : "<small>קיצור שעון זמין לשעה עתידית ביממה הקרובה</small>") +
@@ -3749,6 +3769,7 @@ function validMed(m) {
   );
 }
 function scheduleMed(m, after) {
+  const prior=d.alerts.find(x=>x.med===m.id);
   d.alerts = d.alerts.filter((x) => x.med !== m.id);
   if (!m.freq || m.archived) return;
   let t;
@@ -3771,6 +3792,7 @@ function scheduleMed(m, after) {
     d.alerts.push({
       name: ownerName(m.owner) + " · " + m.name,
       med: m.id,
+      priority34:prior?.priority34,rank34:prior?.rank34,
       owner: m.owner,
       t,
     });
@@ -4245,7 +4267,14 @@ function action32(k, ic, title, r) {
           awake32(e.end)
         : time(e.t) + (extra ? " · " + extra : "") + "<br>" + recentTime(e.t);
   }
-  if(!r&&k===4&&e&&span(e)>0)info=time(e.t)+" · "+len(span(e))+"<br>"+(+e.ml>0?Number(e.ml)+" מ״ל<br>":"")+recentTime(e.t);
+  if (!r && k === 4 && e && span(e) > 0)
+    info =
+      time(e.t) +
+      " · " +
+      len(span(e)) +
+      "<br>" +
+      (+e.ml > 0 ? Number(e.ml) + " מ״ל<br>" : "") +
+      recentTime(e.t);
   let fn =
     r && !(k === 4 && r.target) ? "finish(" + k + ")" : "pick(" + k + ")";
   return b(
@@ -4349,62 +4378,124 @@ function waterPrefs() {
 let pumpSound,
   soundedId,
   endingPump = false;
+let draft34 = null;
+function capture34() {
+  if (!$("#pump34") || !d.run[4]) return;
+  draft34 = {
+    id: d.run[4].id,
+    split: !$("#bothPump").hidden,
+    fields: ["vol", "qty0", "qty1", "pumpLot", "pumpSide"].map((k) => [
+      k,
+      val(k),
+    ]),
+  };
+}
 function pumpView() {
   const e = d.run[4];
   if (e && !e.target) return runMenu(4);
-  if (!e) {
-    const n = Number(d.pumpMinutes) || 15;
-    sheet(
-      symbol("pump") + " שאיבה",
-      '<p>כמה דקות לשאוב?</p><div class="segments times">' +
-        [10, 15, 20, 30]
-          .map((x) =>
-            b(
-              x,
-              "chooseChip(this);$('#minutesPump').value=" + x,
-              "",
-              'aria-pressed="' + (x === n) + '"',
-            ),
-          )
-          .join("") +
-        "</div>" +
-        field(
-          "משך בדקות",
-          "minutesPump",
-          n,
-          "number",
-          "min=1 max=720 inputmode=numeric oninput=\"document.querySelectorAll('.times button').forEach(x=>x.setAttribute('aria-pressed',x.textContent===this.value))\"",
-        ) +
-        primary("התחלת שאיבה", "pumpStart()") +
-        full("כבר שאבתי · הזנת כמות", "pumpAmount()") +
-        link("כמויות ותזכורת קבועה","milkSettings()")+
-        "<small>צליל הסיום זמין כשהאפליקציה פתוחה והשמע פעיל.</small>",
+  pumpAmount();
+}
+function startTime34() {
+  const n = +$("#offset34 [aria-pressed=true]").dataset.offset;
+  return n < 0 ? +new Date(val("start34")) : now() - n * minute;
+}
+function timePanel34(e) {
+  if (e)
+    return (
+      '<div class="end34">הזמן נשמר · ' +
+      time(e.t) +
+      " עד " +
+      time(e.end) +
+      " · " +
+      len(span(e)) +
+      "</div>"
     );
-    return;
-  }
-  const paused = !!e.parts.at(-1).end;
-  sheet(
-    "שאיבה · " + (paused ? "בהשהיה" : "זמן שנותר"),
-    '<div class="pumpRing"><bdi data-pump></bdi></div><div class=segments>' +
+  const r = d.run[4];
+  if (r) {
+    const paused = !!r.parts.at(-1).end;
+    return (
+      '<div class="running34"><div class="pumpRing"><bdi data-pump></bdi></div><div><strong>' +
+      (paused ? "בהשהיה" : "זמן שנותר") +
+      " · התחלה " +
+      time(r.t) +
+      "</strong><div class=segments>" +
       full(paused ? "המשך" : "השהיה", "pumpToggle()") +
-      full("עוד 5 דקות", "pumpMore()") +
-      "</div>" +
-      primary("סיום והזנת כמות", "pumpEnd()") +
-      link("חזרה לבית", "dlg.close()") +
-      link("ביטול שאיבה", "pumpCancel()"),
+      full("עוד 5 דק׳", "pumpMore()") +
+      "</div></div></div>"
+    );
+  }
+  const n = Number(d.pumpMinutes) || 15;
+  return (
+    '<div class="label34">מתי התחלת? · לפני כמה דקות</div><div id=offset34>' +
+    [0, 5, 10, 15, -1]
+      .map((v, i) =>
+        b(
+          ["עכשיו", "5 דק׳", "10 דק׳", "15 דק׳", "אחרת"][i],
+          "chooseChip(this);$('#manual34').hidden=" +
+            (v !== -1) +
+            ";preview34()",
+          "",
+          'data-offset="' + v + '" aria-pressed="' + !i + '"',
+        ),
+      )
+      .join("") +
+    "</div>" +
+    "<div id=manual34 hidden>" +
+    field(
+      "שעת התחלה",
+      "start34",
+      dt(now()),
+      "datetime-local",
+      'step=1 onchange="preview34()"',
+    ) +
+    "</div>" +
+    '<div class="label34">משך הטיימר בדקות</div><div class="dur34">' +
+    [10, 15, 20, 30]
+      .map((x) =>
+        b(
+          x,
+          "$('#minutesPump').dataset.selected=" +
+            x +
+            ";$('#minutesPump').value='';preview34()",
+          "",
+          'data-min="' + x + '" aria-pressed="' + (x === n) + '"',
+        ),
+      )
+      .join("") +
+    '<input id=minutesPump type=number aria-label="משך מותאם בדקות" placeholder="אחר" data-selected="' +
+    n +
+    '" value="' +
+    ([10, 15, 20, 30].includes(n) ? "" : n) +
+    '" min=1 max=720 inputmode=numeric onfocus="this.select()" oninput="preview34()"></div>'
   );
-  pumpTick();
+}
+function preview34() {
+  if (!$("#minutesPump")) return;
+  const n = +(val("minutesPump") || $("#minutesPump").dataset.selected);
+  document
+    .querySelectorAll("[data-min]")
+    .forEach((el) =>
+      el.setAttribute("aria-pressed", Number(el.dataset.min) === n),
+    );
+  const rest = Math.ceil((startTime34() + n * minute - now()) / minute);
+  $("#begin34").textContent =
+    rest > 0 && rest <= n ? "התחלת טיימר · " + rest + " דק׳" : "התחלת טיימר";
 }
 function pumpStart() {
-  const n = +val("minutesPump");
+  const n = +(val("minutesPump") || $("#minutesPump").dataset.selected),
+    t = startTime34();
   if (!Number.isInteger(n) || n < 1 || n > 720)
     return alert("בחרי בין דקה ל־720 דקות");
+  if (!Number.isFinite(t) || t > now()) return alert("בחרי שעת התחלה עד עכשיו");
+  if (t + n * minute <= now())
+    return alert(
+      "הזמן שבחרת כבר עבר. אפשר לשמור שאיבה שהסתיימה או להאריך את הטיימר.",
+    );
   if (d.run[4]) return pumpView();
   try {
     pumpSound ??= new AudioContext();
     pumpSound.resume().catch(() => {});
   } catch {}
-  const t = now();
   d.pumpMinutes = n;
   d.run[4] = {
     id: nextId(),
@@ -4414,15 +4505,59 @@ function pumpStart() {
     target: n * minute,
   };
   if (save()) {
-    dlg.close();
+    capture34();
     goActive();
     pumpView();
   }
 }
 function pumpToggle() {
-  if (span(d.run[4]) >= d.run[4].target) return pumpEnd();
-  pause(4);
-  pumpView();
+  const r = d.run[4];
+  if (!r) return;
+  if (span(r) >= r.target) return pumpEnd();
+  const p = r.parts.at(-1);
+  if (p.end) r.parts.push({ t: now(), i: 0 });
+  else closePart(r);
+  capture34();
+  if (save()) {
+    draw();
+    pumpView();
+  }
+}
+function manualEnd34() {
+  return (
+    "<details id=done34><summary>שעת סיום אחרת או משך ידני</summary>" +
+    field(
+      "סיום · ברירת מחדל עכשיו",
+      "pumpDate",
+      "",
+      "datetime-local",
+      "step=1",
+    ) +
+    field(
+      "משך בדקות · במקום שעת התחלה",
+      "pDur",
+      "",
+      "number",
+      'min=1 max=1440 placeholder="לא חובה"',
+    ) +
+    "</details>"
+  );
+}
+function actions34(e) {
+  if (e) return primary("שמירת כמות", "pumpStore(" + e.id + ")");
+  if (d.run[4])
+    return (
+      "<div class=segments>" +
+      full("חזרה לבית", "capture34();dlg.close()") +
+      primary("סיום שאיבה", "pumpEnd()") +
+      "</div>"
+    );
+  return (
+    "<div class=segments>" +
+    b("התחלת טיימר", "pumpStart()", "soft full", "id=begin34") +
+    primary("שמירת שאיבה שהסתיימה", "pumpStore(0)") +
+    "</div>"
+  );
 }
 function pumpMore() {
   d.run[4].target += 5 * minute;
@@ -4438,6 +4573,7 @@ function pumpCancel() {
   }
 }
 function pumpEnd() {
+  capture34();
   const r = d.run[4],
     p = r.parts.at(-1);
   finish(
@@ -4489,20 +4625,19 @@ function pumpTick() {
   }
 }
 function pumpAmount(e) {
-  const prev=d.rememberPump33===false?0:Number(d.events.find(x=>x.k===4&&x.id!==e?.id&&+x.ml>0&&+x.ml<=100000)?.ml)||0;
-  const t = now(),
-    id = e?.id || 0;
+  const prev =
+    d.rememberPump33 === false
+      ? 0
+      : Number(
+          d.events.find(
+            (x) => x.k === 4 && x.id !== e?.id && +x.ml > 0 && +x.ml <= 100000,
+          )?.ml,
+        ) || 0;
+  const id = e?.id || 0;
   sheet(
-    symbol("pump") + " כמה שאבת?",
-    (e
-      ? "<small>הזמן נשמר · " +
-        time(e.t) +
-        " עד " +
-        time(e.end) +
-        " · " +
-        len(span(e)) +
-        "</small>"
-      : "") +
+    symbol("pump") + " שאיבה",
+    "<div id=pump34>" +
+      timePanel34(e) +
       "<div class=segments>" +
       b("כמות כוללת", "pumpMode(this,false)", "", "aria-pressed=true") +
       b("לפי צד", "pumpMode(this,true)", "", "aria-pressed=false") +
@@ -4511,7 +4646,9 @@ function pumpAmount(e) {
       jar(prev) +
       "<div class=step>" +
       b("−5", "adjustMilk(-5)") +
-      '<input id=vol value="'+(prev||'')+'" type=number min=0 placeholder=0 inputmode=decimal aria-label="מ״ל" oninput="paintMilk()">' +
+      '<input id=vol value="' +
+      (prev || "") +
+      '" type=number min=0 placeholder=0 inputmode=decimal aria-label="מ״ל" oninput="paintMilk()">' +
       b("+5", "adjustMilk(5)") +
       "</div></div><p class=center>מ״ל</p>" +
       "<div id=bothPump hidden><div class=segments>" +
@@ -4527,27 +4664,39 @@ function pumpAmount(e) {
         )
         .join("") +
       "</div></div>" +
-      '<div id=onePump>' + (prev?'<small>בשאיבה הקודמת · '+prev+' מ״ל</small>':'')+quickMl33(4)+
+      "<div id=onePump>" +
+      (prev ? "<small>בשאיבה הקודמת · " + prev + " מ״ל</small>" : "") +
+      quickMl33(4) +
       select("pumpSide", options[4], 0) +
       "</div>" +
-      (e
-        ? ""
-        : field("סיום השאיבה", "pumpDate", dt(t), "datetime-local", "step=1") +
-          field(
-            "משך בדקות",
-            "pDur",
-            "",
-            "number",
-            'min=1 placeholder="לא חובה"',
-          )) +
+      (!e && !d.run[4] ? manualEnd34() : "") +
       "<label>מלאי חלב" +
       select("pumpLot", ["ללא הוספה", "מקרר", "מקפיא"], 0) +
       "</label>" +
-      primary("שמירה", "pumpStore(" + id + ")"),
+      (d.run[4]
+        ? link("ביטול שאיבה", "pumpCancel()")
+        : e
+          ? ""
+          : link("כמויות ותזכורת קבועה", "milkSettings()")) +
+      '</div><div class="actions34">' +
+      actions34(e) +
+      "</div>",
   );
+  const id34 = e?.id || d.run[4]?.id;
+  if (draft34 && draft34.id === id34) {
+    for (const [k, v] of draft34.fields) $("#" + k).value = v;
+    if (draft34.split)
+      pumpMode($("#pump34 [onclick^=pumpMode]:nth-child(2)"), true);
+    paintMilk();
+  }
+  if (d.run[4]) {
+    $("#pump34").addEventListener("input", capture34);
+    $("#pump34").addEventListener("click", capture34);
+    pumpTick();
+  } else preview34();
 }
 function pumpMode(btn, split) {
-  if(split===$("#vol").readOnly)return;
+  if (split === $("#vol").readOnly) return;
   chooseChip(btn);
   $("#bothPump").hidden = !split;
   $("#onePump").hidden = split;
@@ -4555,7 +4704,11 @@ function pumpMode(btn, split) {
     .querySelectorAll(".step button")
     .forEach((x) => (x.disabled = split));
   $("#vol").readOnly = split;
-  if (split) { $("#vol").dataset.original=val("vol");sumPump() } else if(!+val("vol"))adjustMilk(0,Number($("#vol").dataset.original)||0);
+  if (split) {
+    $("#vol").dataset.original = val("vol");
+    sumPump();
+  } else if (!+val("vol"))
+    adjustMilk(0, Number($("#vol").dataset.original) || 0);
 }
 function sumPump() {
   adjustMilk(0, money(+val("qty0") + +val("qty1")));
@@ -4576,14 +4729,20 @@ function pumpStore(id) {
   let e;
   if (old) e = { ...old };
   else {
-    const end = +new Date(val("pumpDate")),
+    const end = val("pumpDate") ? +new Date(val("pumpDate")) : now(),
       mins = +val("pDur"),
-      t = end - mins * minute;
+      t = mins
+        ? end - mins * minute
+        : $("#offset34 [aria-pressed=true]").dataset.offset === "0"
+          ? end
+          : startTime34();
     if (
+      !Number.isFinite(t) ||
+      t > end ||
       !Number.isFinite(end) ||
       end > now() ||
       !Number.isInteger(mins) ||
-      mins < 0 ||
+      (val("pDur") && mins < 1) ||
       mins > 1440 ||
       $("#pDur").validity.badInput
     )
@@ -4611,6 +4770,7 @@ function pumpStore(id) {
     newStock = { id: lotId, source: e.id, t: e.t, where, ml };
   }
   if (commit(e, null, null, newStock)) {
+    draft34 = null;
     saved(e, null);
     if (where >= 0) {
       $('#toast button[onclick="revert()"]')?.remove();
@@ -4620,91 +4780,6 @@ function pumpStore(id) {
       );
     } else if (old) rollback.before = old;
   }
-}
-function medicineCards() {
-  const today = day(now());
-  const list = (d.meds || [])
-    .filter((m) => !m.archived && !(d.hideMom && m.owner === 1))
-    .map((m) => ({ m, x: d.alerts.find((a) => a.med === m.id) }))
-    .filter(
-      ({ m, x }) => x || ((!m.until || m.until >= today) && m.start <= today),
-    )
-    .sort((a, b) => (a.x?.t ?? Infinity) - (b.x?.t ?? Infinity));
-  if (!list.length) return "";
-  function card({ m, x }) {
-    const i = d.alerts.indexOf(x),
-      past = x && x.t <= now(),
-      prev = d.events.find((e) => e.med === m.id && !e.skipped);
-    const when = x
-      ? (day(x.t) === today ? "היום" : date(x.t)) +
-        " · <bdi>" +
-        time(x.t) +
-        "</bdi>"
-      : m.freq
-        ? "אין תזכורת פעילה"
-        : "לפי הצורך · ללא תזכורת";
-    return (
-      '<section class="medCard ' +
-      (past ? "dueMed" : "") +
-      '">' +
-      b(
-        "<strong>" +
-          symbol("med") +
-          esc(m.name) +
-          " · " +
-          ownerName(m.owner) +
-          "</strong><span>" +
-          when +
-          "</span>" +
-          (past
-            ? "<strong>מועד התזכורת הגיע</strong>"
-            : x
-              ? '<small>בעוד <bdi data-count="' +
-                x.t +
-                '">' +
-                clock(x.t - now()) +
-                "</bdi></small>"
-              : ""),
-        x ? "alertTools(" + i + ")" : "meds(" + m.owner + ")",
-        "medWhen",
-      ) +
-      (Number.isFinite(x?.originalTime) && Math.abs(x.originalTime) < 8e15
-        ? "<small>תזכורת נדחתה · מועד מקורי " +
-          date(x.originalTime) +
-          " " +
-          time(x.originalTime) +
-          "</small>"
-        : "") +
-      "<small>מנה שהוגדרה · " +
-      esc(m.amount) +
-      "</small>" +
-      "<small>" +
-      (prev
-        ? "מתן אחרון · " +
-          (day(prev.t) === today ? "היום" : date(prev.t)) +
-          " " +
-          time(prev.t)
-        : "טרם תועדה מנה") +
-      "</small>" +
-      '<div class="segments">' +
-      full("תיעוד מנה / דילוג", "dose(" + m.id + ")") +
-      (x
-        ? full("הזכר לי בעוד 10 דק׳", "snooze(" + i + ")")
-        : full("הגדרת תזכורת", "newMed(" + m.owner + "," + m.id + ")")) +
-      "</div></section>"
-    );
-  }
-  const n = Math.max(1, list.filter((a) => a.x && a.x.t <= now()).length);
-  return (
-    list.slice(0, n).map(card).join("") +
-    (list.length > n
-      ? "<details class=moreMeds><summary>עוד תרופות (" +
-        (list.length - n) +
-        ")</summary>" +
-        list.slice(n).map(card).join("") +
-        "</details>"
-      : "")
-  );
 }
 
 let milkWindow = 0;
@@ -5011,6 +5086,299 @@ function audit33() {
     el.textContent = "לא ניתן לאמת את היומן. הנתונים לא שונו.";
   }
 }
+
+const levels34 = ["רגילה", "גבוהה", "נעוצה"];
+const level34 = (x) => ([1, 2].includes(x.priority34) ? x.priority34 : 0);
+const rank34 = (x) => (Number.isSafeInteger(x.rank34) ? x.rank34 : Infinity);
+let selected34 = null,
+  first34 = null,
+  gesture34 = null,
+  hold34,
+  ignore34 = 0;
+function sorted34(all = false) {
+  const t = now();
+  return d.alerts
+    .filter((x) => all || !(d.hideMom && x.owner === 1))
+    .sort(
+      (a, b) =>
+        Number(b.t <= t) - Number(a.t <= t) ||
+        level34(b) - level34(a) ||
+        rank34(a) - rank34(b) ||
+        a.t - b.t,
+    );
+}
+function pin34(i, n) {
+  const x = d.alerts[i];
+  if (!x) return;
+  if (n === 2) for (const a of d.alerts) if (level34(a) === 2) a.priority34 = 1;
+  x.priority34 = n;
+  delete x.rank34;
+  selected34 = null;
+  if (save()) {
+    dlg.close();
+    draw();
+    toast("העדיפות נשמרה");
+  }
+}
+function order34() {
+  const list = sorted34(true);
+  sheet(
+    "סדר התזכורות",
+    "<small>מועד שהגיע קודם לתזכורת עתידית. אפשר לנעוץ תזכורת אחת ולשנות את הסדר בתוך כל רמת עדיפות.</small>" +
+      list
+        .map((a, j) => {
+          const i = d.alerts.indexOf(a);
+          return (
+            "<section><strong>" +
+            esc(a.name) +
+            "</strong> · " +
+            time(a.t) +
+            '<div class="rank34">' +
+            priorityButtons34(i) +
+            "</div><div class=line>" +
+            [-1, 1]
+              .map((v, h) =>
+                canMove34(a, list[j + v])
+                  ? link(
+                      h ? "↓ למטה" : "↑ למעלה",
+                      "move34(" + i + "," + v + ")",
+                    )
+                  : "",
+              )
+              .join("") +
+            "</div></section>"
+          );
+        })
+        .join("") +
+      full("סדר לפי שעה בכל רמה", "resetOrder34()") +
+      link("כל התזכורות", "reminders()"),
+  );
+}
+function canMove34(a, b) {
+  return b && level34(a) === level34(b) && a.t <= now() === b.t <= now();
+}
+function move34(i, v) {
+  const a = d.alerts[i],
+    list = sorted34(true),
+    j = list.indexOf(a);
+  if (!canMove34(a, list[j + v])) return order34();
+  [list[j], list[j + v]] = [list[j + v], list[j]];
+  list
+    .filter((x) => level34(x) === level34(a))
+    .forEach((x, n) => (x.rank34 = n));
+  selected34 = null;
+  if (save()) {
+    draw();
+    order34();
+  }
+}
+function resetOrder34() {
+  for (const x of d.alerts) delete x.rank34;
+  selected34 = null;
+  if (save()) {
+    draw();
+    order34();
+  }
+}
+function priorityButtons34(i) {
+  return levels34
+    .map((s, n) =>
+      b(
+        s,
+        "pin34(" + i + "," + n + ")",
+        "",
+        'aria-pressed="' + (n === level34(d.alerts[i])) + '"',
+      ),
+    )
+    .join("");
+}
+function priority34(i) {
+  const x = d.alerts[i];
+  if (!x) return;
+  sheet(
+    "עדיפות התזכורת",
+    "<h3>" +
+      esc(x.name) +
+      " · " +
+      time(x.t) +
+      "</h3><div class=rank34>" +
+      priorityButtons34(i) +
+      "</div><small>נעיצה מחליפה את הנעיצה הקודמת. תזכורות שהגיע זמנן מוצגות קודם.</small>" +
+      full("סידור כל התזכורות", "order34()"),
+  );
+}
+function unscheduled34() {
+  return (d.meds || []).filter(
+    (m) =>
+      !m.archived &&
+      !(d.hideMom && m.owner === 1) &&
+      m.start <= day(now()) &&
+      (!m.until || m.until >= day(now())) &&
+      !d.alerts.some((x) => x.med === m.id),
+  );
+}
+function strip34() {
+  const list = sorted34(),
+    others = unscheduled34();
+  if (!list.length)
+    return others.length
+      ? full(
+          symbol("med") +
+            " " +
+            esc(others[0].name) +
+            " · ללא תזכורת" +
+            (others.length > 1 ? " (+" + (others.length - 1) + ")" : ""),
+          "all34()",
+        )
+      : "";
+  const t = now();
+  if (first34 !== list[0] || !list.includes(selected34)) selected34 = list[0];
+  first34 = list[0];
+  const a = selected34,
+    i = d.alerts.indexOf(a),
+    count = list.length - 1 + others.length;
+  const due = a.t <= t,
+    qty = list.filter((x) => x.t <= t).length;
+  const mins = Math.ceil((a.t - t) / minute);
+  const left = due
+    ? "הגיע הזמן"
+    : mins < 60
+      ? "בעוד " + mins + " דק׳"
+      : mins < 1440
+        ? "בעוד " + Math.floor(mins / 60) + ":" + pad(mins % 60)
+        : date(a.t);
+  const title = esc(a.name);
+  return (
+    '<div id="strip34" class="' +
+    (due ? "due34" : "") +
+    '" data-due="' +
+    qty +
+    '">' +
+    b(
+      '<span class="clip34">' +
+        (level34(a) === 2 ? "📌 " : level34(a) === 1 ? "↑ " : "🔔 ") +
+        title +
+        "</span><bdi>" +
+        time(a.t) +
+        "</bdi><small>" +
+        left +
+        "</small>",
+      "open34(" + i + ")",
+      "main34",
+      'aria-label="' +
+        title +
+        " " +
+        date(a.t) +
+        " " +
+        time(a.t) +
+        " " +
+        left +
+        ' · פתיחה"',
+    ) +
+    (list.length > 1
+      ? b("‹", "slide34(1)", "arrow34", 'aria-label="התזכורת הבאה"')
+      : "") +
+    b(
+      count ? "+" + count : "⌄",
+      "all34()",
+      "count34",
+      'aria-label="כל התזכורות והעדיפויות"',
+    ) +
+    "</div>"
+  );
+}
+function open34(i) {
+  if (now() >= ignore34) alertTools(i);
+}
+function all34() {
+  sheet(
+    "תזכורות",
+    full("נעיצה וסדר עדיפויות", "order34()") +
+      sorted34()
+        .map((x) =>
+          full(
+            esc(x.name) +
+              " · " +
+              date(x.t) +
+              " " +
+              time(x.t) +
+              (x.t <= now() ? " · הגיע הזמן" : "") +
+              " · " +
+              levels34[level34(x)],
+            "alertTools(" + d.alerts.indexOf(x) + ")",
+          ),
+        )
+        .join("") +
+      unscheduled34()
+        .map((m) =>
+          full(
+            esc(m.name) + " · " + ownerName(m.owner) + " · ללא תזכורת",
+            "meds(" + m.owner + ")",
+          ),
+        )
+        .join("") +
+      link("ניהול והוספת תזכורת", "reminders()"),
+  );
+}
+function slide34(v) {
+  const list = sorted34(),
+    el = $("#strip34");
+  if (!el || !list.length) return;
+  selected34 = list[(list.indexOf(selected34) + v + list.length) % list.length];
+  el.outerHTML = strip34();
+}
+function tick34() {
+  const el = $("#strip34");
+  if (
+    el &&
+    !dlg.open &&
+    Number(el.dataset.due) !==
+      d.alerts.filter((x) => !(d.hideMom && x.owner === 1) && x.t <= now())
+        .length
+  ) {
+    selected34 = null;
+    el.outerHTML = strip34();
+  }
+}
+main.addEventListener("pointerdown", (e) => {
+  const btn = e.target.closest(".main34");
+  if (!btn || !e.isPrimary) return;
+  clearTimeout(hold34);
+  const x = selected34;
+  gesture34 = { x: e.clientX, y: e.clientY, id: e.pointerId };
+  btn.setPointerCapture?.(e.pointerId);
+  hold34 = setTimeout(() => {
+    if (!btn.isConnected || !gesture34) return;
+    ignore34 = now() + 700;
+    gesture34 = null;
+    priority34(d.alerts.indexOf(x));
+  }, 550);
+});
+main.addEventListener("pointermove", (e) => {
+  if (
+    gesture34 &&
+    Math.hypot(e.clientX - gesture34.x, e.clientY - gesture34.y) > 10
+  )
+    clearTimeout(hold34);
+});
+main.addEventListener("pointercancel", () => {
+  clearTimeout(hold34);
+  gesture34 = null;
+});
+main.addEventListener("pointerup", (e) => {
+  clearTimeout(hold34);
+  const g = gesture34;
+  gesture34 = null;
+  if (!g || g.id !== e.pointerId) return;
+  const dx = e.clientX - g.x;
+  if (Math.abs(dx) > 32 && Math.abs(dx) > Math.abs(e.clientY - g.y)) {
+    ignore34 = now() + 350;
+    slide34(dx > 0 ? 1 : -1);
+  }
+});
+main.addEventListener("contextmenu", (e) => {
+  if (e.target.closest(".main34")) e.preventDefault();
+});
 
 let waitingWorker;
 function offerUpdate(reg) {
